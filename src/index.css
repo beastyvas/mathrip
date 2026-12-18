@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3f6fa;
+  --color-sheet: #ffffff;
+  --color-grid: #dce3ee;
+  --color-ink: #1b2340;
+  --color-ink-soft: #5a6482;
+  --color-accent: #3654d9;
+  --color-accent-ink: #ffffff;
+  --color-good: #138a6b;
+  --color-good-wash: #e3f4ee;
+  --color-miss: #c2413a;
+  --color-miss-wash: #fbe9e7;
+  --font-round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #0f1424;
+    --color-sheet: #171e33;
+    --color-grid: #232c47;
+    --color-ink: #e7ecf5;
+    --color-ink-soft: #9aa4c0;
+    --color-accent: #7c93ff;
+    --color-accent-ink: #0f1424;
+    --color-good: #3ccf9f;
+    --color-good-wash: #11302a;
+    --color-miss: #ff7a70;
+    --color-miss-wash: #3a1c1d;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior: none; /* no rubber-band on the shell */
+  overflow: hidden;
+}
+
+/* Controls feel native: no tap flash, no accidental selection. */
+button,
+[role="button"],
+nav,
+.no-select {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.graph-paper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.scroll-area {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex {
+  font-size: 1.08em;
+}
+.katex-display {
+  margin: 0.6em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
