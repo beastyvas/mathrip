@@ -68,10 +68,11 @@ export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => voi
 }
 
 function Tile({ status, name, onOpen, testId }: { status: TileStatus; name: string; onOpen: () => void; testId: string }) {
-  const open = status === "done" || status === "available";
+  const open = status === "done" || status === "placed" || status === "available";
   const style: Record<TileStatus, string> = {
     available: "bg-accent text-accent-ink shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-accent)_22%,transparent)]",
     done: "bg-good text-white dark:text-paper",
+    placed: "bg-sheet text-good ring-2 ring-good",
     locked: "bg-sheet text-ink-soft ring-1 ring-grid",
     soon: "bg-paper text-ink-soft/60 ring-1 ring-dashed ring-grid",
   };
@@ -80,13 +81,13 @@ function Tile({ status, name, onOpen, testId }: { status: TileStatus; name: stri
       type="button"
       data-testid={testId}
       data-status={status}
-      aria-label={`${name}: ${status === "soon" ? "coming soon" : status}`}
+      aria-label={`${name}: ${status === "soon" ? "coming soon" : status === "placed" ? "already known" : status}`}
       disabled={!open}
       whileTap={open ? { scale: 0.92 } : undefined}
       onClick={onOpen}
       className={`grid h-16 w-16 shrink-0 place-items-center rounded-full ${style[status]}`}
     >
-      {status === "done" ? (
+      {status === "done" || status === "placed" ? (
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

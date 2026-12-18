@@ -102,3 +102,27 @@ nav,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* MathLive field: our keypad replaces its keyboard and menu. */
+math-field.axiom-math-field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 24px;
+  --caret-color: var(--color-accent);
+  --selection-background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --contains-highlight-background-color: transparent;
+  --placeholder-color: var(--color-ink-soft);
+}
+math-field.axiom-math-field::part(virtual-keyboard-toggle),
+math-field.axiom-math-field::part(menu-toggle) {
+  display: none;
+}
+math-field.axiom-math-field:focus-within {
+  outline: none;
+}

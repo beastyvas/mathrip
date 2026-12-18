@@ -10,4 +10,4 @@ Lessons: 5/5 verified.
 
 ## PASS integers-multiply-divide (11 steps, 9 gradable, 75 math strings)
 
-## PASS order-of-operations (11 steps, 9 gradable, 82 math strings)
+## PASS order-of-operations (12 steps, 10 gradable, 91 math strings)

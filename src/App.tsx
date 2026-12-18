@@ -1,16 +1,20 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { TabBar, TABS, type Tab } from "./components/TabBar";
 import { UpdateToast } from "./components/UpdateToast";
 import { completeLesson } from "./lib/progress";
 import { Home } from "./screens/Home";
 import { Learn } from "./screens/Learn";
 import { LessonComplete, summarize } from "./screens/LessonComplete";
-import { LessonPlayer, type LessonResult } from "./screens/LessonPlayer";
+import type { LessonResult } from "./screens/LessonPlayer";
 import { Profile } from "./screens/Profile";
 import { Review } from "./screens/Review";
 
-type Overlay = { kind: "lesson"; skillId: string } | { kind: "complete"; result: LessonResult } | null;
+// The player carries the math field and parser; it loads on first use and is precached for offline.
+const LessonPlayer = lazy(() => import("./screens/LessonPlayer").then((m) => ({ default: m.LessonPlayer })));
+const PlacementTest = lazy(() => import("./screens/PlacementTest").then((m) => ({ default: m.PlacementTest })));
+
+type Overlay = { kind: "lesson"; skillId: string } | { kind: "complete"; result: LessonResult } | { kind: "placement" } | null;
 
 export function App() {
   const [tab, setTab] = useState<Tab>("home");
@@ -22,6 +26,7 @@ export function App() {
     setTab(t);
   }
   const openLesson = (skillId: string) => setOverlay({ kind: "lesson", skillId });
+  const openPlacement = () => setOverlay({ kind: "placement" });
 
   async function finishLesson(result: LessonResult) {
     await completeLesson(result.skillId, summarize(result).accuracy, result.durationMs);
@@ -48,10 +53,10 @@ export function App() {
               transition={{ type: "spring", stiffness: 380, damping: 36 }}
               className="absolute inset-0 mx-auto max-w-xl"
             >
-              {tab === "home" && <Home onOpenLesson={openLesson} onOpenReview={() => go("review")} onOpenLearn={() => go("learn")} />}
+              {tab === "home" && <Home onOpenLesson={openLesson} onOpenReview={() => go("review")} onOpenLearn={() => go("learn")} onOpenPlacement={openPlacement} />}
               {tab === "learn" && <Learn onOpenLesson={openLesson} />}
               {tab === "review" && <Review />}
-              {tab === "profile" && <Profile />}
+              {tab === "profile" && <Profile onOpenPlacement={openPlacement} />}
             </motion.div>
           </AnimatePresence>
         </main>
@@ -61,7 +66,7 @@ export function App() {
       <AnimatePresence>
         {overlay && (
           <motion.div
-            key={overlay.kind === "lesson" ? `lesson-${overlay.skillId}` : "complete"}
+            key={overlay.kind === "lesson" ? `lesson-${overlay.skillId}` : overlay.kind}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
@@ -69,7 +74,19 @@ export function App() {
             className="absolute inset-0 z-20"
           >
             {overlay.kind === "lesson" ? (
-              <LessonPlayer skillId={overlay.skillId} onExit={() => setOverlay(null)} onDone={(r) => void finishLesson(r)} />
+              <Suspense fallback={<div className="graph-paper h-dvh" />}>
+                <LessonPlayer skillId={overlay.skillId} onExit={() => setOverlay(null)} onDone={(r) => void finishLesson(r)} />
+              </Suspense>
+            ) : overlay.kind === "placement" ? (
+              <Suspense fallback={<div className="graph-paper h-dvh" />}>
+                <PlacementTest
+                  onExit={() => setOverlay(null)}
+                  onDone={() => {
+                    setOverlay(null);
+                    go("learn");
+                  }}
+                />
+              </Suspense>
             ) : (
               <LessonComplete result={overlay.result} onDone={() => setOverlay(null)} />
             )}

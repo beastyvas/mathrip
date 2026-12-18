@@ -173,6 +173,11 @@ def order_of_operations() -> Lesson:
            (20, "Do the grouping first: $1 + 3 = 4$, then square it.")],
           ["Inside the parentheses first.", "$4^2 = 16$, then $2 \\times 16$."],
           "$(1 + 3) = 4$, $4^2 = 16$, $2 \\times 16 = 32$.")
+    L.order("Put the moves in order to evaluate $20 - (2 + 3)^2 \\div 5$.",
+            ["$2 + 3 = 5$", "$5^2 = 25$", "$25 \\div 5 = 5$", "$20 - 5 = 15$"],
+            [2, 0, 3, 1],
+            ["Grouping first, then exponents.", "After squaring, divide before you subtract."],
+            "Grouping $(2 + 3) = 5$, exponent $5^2 = 25$, divide $25 \\div 5 = 5$, subtract $20 - 5 = 15$.")
     L.num("**Transfer.** You buy $3$ notebooks at $4$ dollars each and one pen for $2$ dollars. Total cost: $3 \\times 4 + 2$. How many dollars?",
           14, "3*4 + 2",
           [(18, "That is $3 \\times (4 + 2)$, which would mean each notebook came with a pen."),

@@ -82,6 +82,11 @@ export const ProblemSchema = z.object({
   verified: z.boolean().optional(),
 });
 
+export const ProblemPoolSchema = z.object({
+  pool: z.string(),
+  problems: z.array(ProblemSchema),
+});
+
 export type Source = z.infer<typeof SourceSchema>;
 export type StepType = z.infer<typeof StepTypeSchema>;
 export type Choice = z.infer<typeof ChoiceSchema>;
@@ -92,3 +97,4 @@ export type Skill = z.infer<typeof SkillSchema>;
 export type Unit = z.infer<typeof UnitSchema>;
 export type Course = z.infer<typeof CourseSchema>;
 export type Problem = z.infer<typeof ProblemSchema>;
+export type ProblemPool = z.infer<typeof ProblemPoolSchema>;

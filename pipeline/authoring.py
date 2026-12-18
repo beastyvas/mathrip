@@ -57,6 +57,32 @@ class Lesson:
             commonWrongAnswers=[{"value": str(v), "feedback": f} for v, f in wrong],
             feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation, widget=widget)
 
+    def expr(self, prompt, value, sympy, wrong, hints, explanation, ok="Correct!", no="Not quite.",
+             form=None, equation=None):
+        """Algebraic answer in SymPy syntax. form: factored | expanded | simplified."""
+        params = {}
+        if form:
+            params["form"] = form
+        if equation:
+            params.update({"equation": equation, "variable": "x"})
+        widget = {"kind": "form" if form else "equation", "params": json.dumps(params)} if params else None
+        return self._add(
+            type="expressionInput", prompt=prompt,
+            answer={"kind": "expression", "value": value, "tolerance": None, "sympy": sympy},
+            commonWrongAnswers=[{"value": v, "feedback": f} for v, f in wrong],
+            feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation, widget=widget)
+
+    def order(self, prompt, items, shown, hints, explanation, ok="That's the order.", no="Not yet."):
+        """items: texts in the correct order. shown: the order to display them in, as indices into items."""
+        if sorted(shown) != list(range(len(items))):
+            raise ValueError("shown must be a permutation of item indices")
+        choices = [{"text": items[i], "isCorrect": False, "feedback": ""} for i in shown]
+        key = ",".join(str(shown.index(i)) for i in range(len(items)))
+        return self._add(
+            type="orderSteps", prompt=prompt, choices=choices,
+            answer={"kind": "sequence", "value": key, "tolerance": None, "sympy": None},
+            feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation)
+
     def to_dict(self) -> dict:
         return {"skillId": self.skill_id, "title": self.title, "objective": self.objective,
                 "source": self.source, "steps": self.steps}

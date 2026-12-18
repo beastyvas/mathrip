@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { typeOnKeypad } from "./keypad";
 
 interface Step {
   id: string;
@@ -31,14 +32,14 @@ test("plays the first lesson end to end at iPhone size", async ({ page }) => {
       // On the first numeric step, take a wrong path first and check its specific feedback.
       if (i === 0 && step.commonWrongAnswers?.length) {
         const wrong = step.commonWrongAnswers[0]!;
-        await page.getByTestId("numeric-input").fill(wrong.value);
+        await typeOnKeypad(page, wrong.value);
         await primary.click();
         await expect(page.getByTestId("feedback")).toHaveAttribute("data-correct", "false");
         await expect(primary).toHaveText("Try again");
         await page.getByTestId("hint").click();
         await primary.click();
       }
-      await page.getByTestId("numeric-input").fill(step.answer.value);
+      await typeOnKeypad(page, step.answer.value);
     } else {
       const idx = step.choices!.findIndex((c) => c.isCorrect);
       await page.getByTestId(`choice-${idx}`).click();
@@ -68,10 +69,10 @@ test("fails out after two misses and shows the explanation", async ({ page }) =>
   await page.getByTestId("continue-lesson").click();
   const first = lesson.steps[0]!;
   const primary = page.getByTestId("primary");
-  await page.getByTestId("numeric-input").fill("999");
+  await typeOnKeypad(page, "999");
   await primary.click();
   await primary.click(); // Try again
-  await page.getByTestId("numeric-input").fill("998");
+  await typeOnKeypad(page, "998");
   await primary.click();
   await expect(page.getByTestId("explanation")).toBeVisible();
   await expect(primary).toHaveText("Continue");

@@ -6,8 +6,19 @@ import { useCourseProgress } from "../lib/useProgress";
 import { db } from "../db/db";
 import { localDay } from "../lib/dates";
 
-export function Home({ onOpenLesson, onOpenReview, onOpenLearn }: { onOpenLesson: (id: string) => void; onOpenReview: () => void; onOpenLearn: () => void }) {
-  const { next, done, ordered } = useCourseProgress();
+export function Home({
+  onOpenLesson,
+  onOpenReview,
+  onOpenLearn,
+  onOpenPlacement,
+}: {
+  onOpenLesson: (id: string) => void;
+  onOpenReview: () => void;
+  onOpenLearn: () => void;
+  onOpenPlacement: () => void;
+}) {
+  const { next, done, ordered, placed, placement } = useCourseProgress();
+  const firstGap = ordered.find((s) => !done.has(s.id) && !placed.has(s.id));
   const streak = useLive(currentStreak, [], 0);
   const due = useLive(() => reviewsDue(), [], 0);
   const today = useLive(async () => (await db.dailyActivity.get(localDay())) ?? null, [], null);
@@ -39,7 +50,7 @@ export function Home({ onOpenLesson, onOpenReview, onOpenLearn }: { onOpenLesson
           onClick={() => onOpenLesson(next.id)}
           className="mt-8 block w-full rounded-3xl bg-accent p-6 text-left text-accent-ink"
         >
-          <span className="text-[15px] opacity-80">{done.size === 0 ? "Start here" : "Up next"}</span>
+          <span className="text-[15px] opacity-80">{done.size === 0 && placed.size === 0 ? "Start here" : "Up next"}</span>
           <span className="mt-1 block font-round text-[26px] font-bold leading-tight">{next.name}</span>
           <span className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-accent-ink/15 px-5 font-round text-[17px] font-semibold">
             {done.size === 0 ? "Start lesson" : "Continue"}
@@ -47,12 +58,50 @@ export function Home({ onOpenLesson, onOpenReview, onOpenLearn }: { onOpenLesson
         </motion.button>
       ) : (
         <div className="mt-8 rounded-3xl bg-sheet p-6 ring-1 ring-grid">
-          <p className="font-round text-[22px] font-bold">All {shipped} lessons done</p>
-          <p className="mt-1 text-ink-soft">New lessons arrive as they pass verification. Replay any lesson from Learn.</p>
+          {placed.size > 0 ? (
+            <>
+              <p className="font-round text-[22px] font-bold">You're past the lessons so far</p>
+              <p className="mt-1 text-ink-soft">
+                {firstGap ? (
+                  <>
+                    Your next skill is <b className="text-ink">{firstGap.name}</b>. Its lesson is still being written.
+                  </>
+                ) : (
+                  "The placement test marked every skill in this course as known."
+                )}{" "}
+                Replay any lesson from Learn.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="font-round text-[22px] font-bold">All {shipped} lessons done</p>
+              <p className="mt-1 text-ink-soft">New lessons arrive as they pass verification. Replay any lesson from Learn.</p>
+            </>
+          )}
           <button type="button" onClick={onOpenLearn} className="mt-4 min-h-[44px] font-round font-semibold text-accent">
             Open Learn
           </button>
         </div>
+      )}
+
+      {!placement && (
+        <motion.button
+          type="button"
+          data-testid="open-placement"
+          whileTap={{ scale: 0.98 }}
+          onClick={onOpenPlacement}
+          className="mt-4 flex w-full items-center gap-4 rounded-3xl bg-sheet p-5 text-left ring-2 ring-accent/40"
+        >
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent/12 text-accent">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 19h16M6 16l4-5 3 3 5-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span>
+            <span className="block font-round text-[19px] font-semibold">Find your level</span>
+            <span className="text-[15px] text-ink-soft">A short placement test. Skip what you already know.</span>
+          </span>
+        </motion.button>
       )}
 
       <button

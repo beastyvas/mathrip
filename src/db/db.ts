@@ -13,7 +13,7 @@ export interface Attempt {
   id?: number;
   skillId: string;
   stepId: string;
-  source: "lesson" | "review";
+  source: "lesson" | "review" | "placement";
   correct: boolean;
   response: string;
   hintsUsed: number;
@@ -58,6 +58,15 @@ export interface HintCache {
   at: number;
 }
 
+/** One placement test run. The latest one decides which skills count as already known. */
+export interface Placement {
+  id?: number;
+  at: number;
+  known: string[];
+  unknown: string[];
+  answers: { skillId: string; itemId: string; correct: boolean; skipped: boolean }[];
+}
+
 export class AxiomDB extends Dexie {
   lessonProgress!: EntityTable<LessonProgress, "skillId">;
   attempts!: EntityTable<Attempt, "id">;
@@ -66,6 +75,7 @@ export class AxiomDB extends Dexie {
   dailyActivity!: EntityTable<DailyActivity, "day">;
   streak!: EntityTable<Streak, "id">;
   hintCache!: EntityTable<HintCache, "key">;
+  placements!: EntityTable<Placement, "id">;
 
   constructor(name = "axiom") {
     super(name);
@@ -78,6 +88,7 @@ export class AxiomDB extends Dexie {
       streak: "id",
       hintCache: "key",
     });
+    this.version(2).stores({ placements: "++id, at" });
   }
 }
 

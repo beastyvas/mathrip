@@ -21,3 +21,15 @@ describe("tileStatuses", () => {
     expect(nextLesson(ordered, s)).toBeUndefined();
   });
 });
+
+describe("placement", () => {
+  it("skips known skills without locking what follows", () => {
+    const s = tileStatuses(ordered, has, new Set(), new Set(["a", "b"]));
+    expect([...s.values()]).toEqual(["placed", "placed", "available", "soon"]);
+    expect(nextLesson(ordered, s)?.id).toBe("c");
+  });
+  it("still starts at a gap before known skills", () => {
+    const s = tileStatuses(ordered, has, new Set(), new Set(["b", "c"]));
+    expect([...s.values()]).toEqual(["available", "placed", "placed", "soon"]);
+  });
+});

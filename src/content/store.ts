@@ -1,5 +1,5 @@
 import courseJson from "../../content/course.json";
-import { CourseSchema, LessonSchema, type Course, type Lesson, type Skill } from "./types";
+import { CourseSchema, LessonSchema, ProblemPoolSchema, type Course, type Lesson, type Problem, type Skill } from "./types";
 
 /** Bundled course map, validated once at startup. */
 export const course: Course = CourseSchema.parse(courseJson);
@@ -14,6 +14,7 @@ function loaderFor(skillId: string) {
 }
 
 const cache = new Map<string, Lesson>();
+let placementItems: Problem[] | null = null;
 
 export const ContentStore = {
   course,
@@ -36,5 +37,12 @@ export const ContentStore = {
     if (lesson.verified !== true) throw new Error(`Lesson ${skillId} is not verified`);
     cache.set(skillId, lesson);
     return lesson;
+  },
+  /** Placement items, one per skill. Only verified items are used. */
+  async placement(): Promise<Problem[]> {
+    if (placementItems) return placementItems;
+    const pool = ProblemPoolSchema.parse((await import("../../content/problems/placement.json")).default);
+    placementItems = pool.problems.filter((p) => p.verified === true);
+    return placementItems;
   },
 };

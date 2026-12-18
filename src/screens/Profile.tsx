@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
-import { importProgress, shareOrDownloadBackup } from "../lib/progress";
+import { importProgress, latestPlacement, shareOrDownloadBackup } from "../lib/progress";
 import { updateSettings, useSettings } from "../lib/settings";
 import { useLive } from "../lib/useLive";
 
-export function Profile() {
+export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
   const settings = useSettings();
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const placement = useLive(latestPlacement, [], null);
   const persisted = useLive(async () => (await navigator.storage?.persisted?.()) ?? false, [], false);
 
   async function onImport(file: File) {
@@ -33,6 +34,18 @@ export function Profile() {
             onChange={(e) => updateSettings({ muted: !e.target.checked })}
           />
         </label>
+      </section>
+
+      <h2 className="mt-8 font-round text-[20px] font-semibold">Placement</h2>
+      <p className="mt-1 text-[15px] text-ink-soft">
+        {placement
+          ? `Last taken ${new Date(placement.at).toLocaleDateString()}: ${placement.known.length} skills marked as known.`
+          : "Not taken yet. It marks the skills you already know so you can skip ahead."}
+      </p>
+      <section className="mt-3 overflow-hidden rounded-3xl bg-sheet ring-1 ring-grid">
+        <button type="button" data-testid="profile-placement" onClick={onOpenPlacement} className="flex min-h-[56px] w-full items-center px-5 text-left text-[17px] text-accent">
+          {placement ? "Retake placement test" : "Take placement test"}
+        </button>
       </section>
 
       <h2 className="mt-8 font-round text-[20px] font-semibold">Your progress</h2>

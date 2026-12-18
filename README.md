@@ -30,6 +30,8 @@ python pipeline\verify.py --drafts                      # promote passing drafts
 
 Unit 1 lessons are hand-written in `pipeline/lessons_src/unit1.py`.
 
+The placement test pool (one item per skill) is written in `pipeline/placement_src.py`. Regenerate it with `python pipeline/placement_src.py`, then check it with `python pipeline/verify.py --problems`.
+
 ## Deploy
 
 Vercel builds every push (`vercel.json`). On the iPhone: open the site in Safari, then Share > Add to Home Screen.

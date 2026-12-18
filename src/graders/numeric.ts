@@ -1,5 +1,8 @@
 import type { Step } from "../content/types";
-import { numbersMatch, parseNumber } from "./numbers";
+import { latexToNumberText, numbersMatch, parseNumber as parsePlain } from "./numbers";
+
+/** Accepts plain text ("-3/4") or what the math field produces ("-\\frac{3}{4}"). */
+const parseNumber = (s: string) => parsePlain(latexToNumberText(s));
 import type { StepGrader } from "./types";
 
 export const numericGrader: StepGrader<string> = {

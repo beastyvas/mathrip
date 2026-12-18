@@ -1,13 +1,16 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useAnimate } from "framer-motion";
+import type { MathfieldElement } from "mathlive";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "../components/Button";
+import { MathFieldContext } from "../components/MathInput";
+import { MathKeypad } from "../components/MathKeypad";
 import { MathText } from "../components/MathText";
 import { ContentStore } from "../content/store";
 import type { Lesson } from "../content/types";
 import { graders, isGradable, type GradeResult } from "../graders";
 import { recordAttempt } from "../lib/progress";
 import { sounds } from "../lib/sound";
-import { StepView } from "../steps/StepView";
+import { keypadFor, StepView } from "../steps/StepView";
 
 export interface StepOutcome {
   stepId: string;
@@ -57,8 +60,11 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
   const startedAt = useRef(Date.now());
   const stepStartedAt = useRef(Date.now());
   const scroller = useRef<HTMLDivElement>(null);
+  const mathField = useRef<MathfieldElement | null>(null);
+  const [shakeScope, animate] = useAnimate<HTMLDivElement>();
 
   const step = lesson.steps[index]!;
+  const keypad = keypadFor(step);
   const gradable = isGradable(step.type);
   const grader = graders[step.type];
   const canCheck = useMemo(() => (grader ? grader.canCheck(step, value as never) : false), [grader, step, value]);
@@ -72,7 +78,10 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
     setResult(r);
     setMisses(nextMisses);
     if (r.correct) sounds.correct();
-    else sounds.incorrect();
+    else {
+      sounds.incorrect();
+      if (shakeScope.current && !reducedMotion()) void animate(shakeScope.current, { x: [0, -9, 8, -5, 3, 0] }, { duration: 0.4, ease: "easeInOut" });
+    }
     if (!r.correct && nextMisses >= MAX_MISSES) setShowWhy(true);
     void recordAttempt({
       skillId: lesson.skillId,
@@ -87,7 +96,8 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
 
   function retry() {
     setResult(null);
-    if (step.type !== "numericInput") setValue(null);
+    // Typed answers stay so they can be fixed; picks are cleared.
+    if (!keypad && step.type !== "orderSteps") setValue(null);
   }
 
   function next() {
@@ -119,8 +129,9 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
   const progress = (index + (finished || !gradable ? 1 : 0)) / lesson.steps.length;
 
   return (
+    <MathFieldContext.Provider value={mathField}>
     <Shell progress={progress} onExit={onExit}>
-      <div ref={scroller} className="scroll-area flex-1 px-5 pt-4 pb-56">
+      <div ref={scroller} className={`scroll-area flex-1 px-5 pt-4 ${keypad ? "pb-8" : "pb-56"}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={step.id}
@@ -132,7 +143,9 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
             data-testid="step"
             data-step-id={step.id}
           >
-            <StepView step={step} value={value} onChange={setValue} result={result} />
+            <div ref={shakeScope}>
+              <StepView step={step} value={value} onChange={setValue} result={result} />
+            </div>
 
             {gradable && step.hints.length > 0 && (
               <div className="mt-5 space-y-2">
@@ -162,7 +175,7 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
         </AnimatePresence>
       </div>
 
-      <footer className="safe-bottom absolute inset-x-0 bottom-0 z-10">
+      <footer className="safe-bottom relative z-10">
         <AnimatePresence>
           {result && (
             <motion.section
@@ -175,13 +188,13 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 420, damping: 38 }}
-              className={`absolute inset-x-0 bottom-0 rounded-t-3xl px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+92px)] ${result.correct ? "bg-good-wash" : "bg-miss-wash"}`}
+              className={`absolute inset-x-0 bottom-0 min-h-full rounded-t-3xl px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[0_-8px_24px_rgba(15,20,36,0.08)] ${result.correct ? "bg-good-wash" : "bg-miss-wash"}`}
             >
               <div className="mx-auto max-w-xl">
                 <h2 className={`font-round text-[22px] font-bold ${result.correct ? "text-good" : "text-miss"}`}>
                   {result.correct ? "Correct" : failedOut ? "Let's look at it" : "Not quite"}
                 </h2>
-                {result.feedback && <MathText text={result.feedback} className="mt-1 text-[16px]" />}
+                {result.feedback && !isBareVerdict(result.feedback) && <MathText text={result.feedback} className="mt-1 text-[16px]" />}
                 {showWhy ? (
                   <div className="mt-3 max-h-[30dvh] overflow-y-auto rounded-2xl bg-sheet/70 p-3 text-[16px]" data-testid="explanation">
                     <MathText text={step.explanation} />
@@ -201,7 +214,12 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
             </motion.section>
           )}
         </AnimatePresence>
-        <div className="relative mx-auto max-w-xl px-5 pb-4 pt-3">
+        <div className="relative mx-auto max-w-xl px-4 pb-4 pt-3">
+          {keypad && (
+            <div className={`mb-3 ${result ? "invisible" : ""}`} aria-hidden={!!result}>
+              <MathKeypad kind={keypad} disabled={!!result} />
+            </div>
+          )}
           {!gradable ? (
             <Button testId="primary" onClick={next}>Continue</Button>
           ) : !result ? (
@@ -214,10 +232,20 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
         </div>
       </footer>
     </Shell>
+    </MathFieldContext.Provider>
   );
 }
 
-function Shell({ progress, onExit, children }: { progress: number; onExit: () => void; children: React.ReactNode }) {
+/** "Correct!" under a "Correct" heading says nothing new. */
+function isBareVerdict(text: string): boolean {
+  return /^(correct|right|yes|nice|great|exactly|not quite|incorrect|no)[.!]*$/i.test(text.trim());
+}
+
+export function reducedMotion(): boolean {
+  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+export function Shell({ progress, onExit, children }: { progress: number; onExit: () => void; children: React.ReactNode }) {
   return (
     <div className="graph-paper relative flex h-dvh flex-col">
       <header className="safe-top no-select z-10 bg-paper/90 backdrop-blur">

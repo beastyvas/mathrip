@@ -356,6 +356,8 @@ def main() -> int:
         for prob in pool["problems"]:
             r = Result(f"{p.stem}/{prob['id']}")
             check_problem(prob, prob["id"], r)
+            if prob.get("skillId") not in skill_ids:
+                r.errors.append(f"unknown skillId {prob.get('skillId')!r}")
             problem_results.append(r)
 
     run_katex(results + problem_results)

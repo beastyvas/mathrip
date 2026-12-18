@@ -282,6 +282,50 @@
     },
     {
       "id": "order-of-operations-s10",
+      "choices": [
+        {
+          "text": "$25 \\div 5 = 5$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$2 + 3 = 5$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$20 - 5 = 15$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$5^2 = 25$",
+          "isCorrect": false,
+          "feedback": ""
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the order.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Grouping first, then exponents.",
+        "After squaring, divide before you subtract."
+      ],
+      "explanation": "Grouping $(2 + 3) = 5$, exponent $5^2 = 25$, divide $25 \\div 5 = 5$, subtract $20 - 5 = 15$.",
+      "widget": null,
+      "answer": {
+        "kind": "sequence",
+        "value": "1,3,0,2",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "orderSteps",
+      "prompt": "Put the moves in order to evaluate $20 - (2 + 3)^2 \\div 5$."
+    },
+    {
+      "id": "order-of-operations-s11",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -313,7 +357,7 @@
       "prompt": "**Transfer.** You buy $3$ notebooks at $4$ dollars each and one pen for $2$ dollars. Total cost: $3 \\times 4 + 2$. How many dollars?"
     },
     {
-      "id": "order-of-operations-s11",
+      "id": "order-of-operations-s12",
       "choices": null,
       "commonWrongAnswers": [
         {

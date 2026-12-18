@@ -1,0 +1,1105 @@
+{
+  "pool": "placement",
+  "problems": [
+    {
+      "id": "pl-integers-add-subtract",
+      "skillId": "integers-add-subtract",
+      "difficulty": 1,
+      "step": {
+        "id": "pl-integers-add-subtract",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "2",
+            "feedback": "Subtracting $-3$ adds $3$."
+          },
+          {
+            "value": "-22",
+            "feedback": "Start at $-7$ and move $12$ to the right."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "8",
+          "tolerance": null,
+          "sympy": "-7 + 12 - (-3)"
+        },
+        "type": "numericInput",
+        "prompt": "Compute $-7 + 12 - (-3)$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-integers-multiply-divide",
+      "skillId": "integers-multiply-divide",
+      "difficulty": 1,
+      "step": {
+        "id": "pl-integers-multiply-divide",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-8",
+            "feedback": "Two negative signs make a positive."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "8",
+          "tolerance": null,
+          "sympy": "(-6)*4/(-3)"
+        },
+        "type": "numericInput",
+        "prompt": "Compute $(-6) \\times 4 \\div (-3)$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-order-of-operations",
+      "skillId": "order-of-operations",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-order-of-operations",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "135",
+            "feedback": "Multiply before subtracting."
+          },
+          {
+            "value": "9",
+            "feedback": "Square the $3$ inside the group before multiplying."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "-9",
+          "tolerance": null,
+          "sympy": "18 - 3*(4 - 1)**2"
+        },
+        "type": "numericInput",
+        "prompt": "Compute $18 - 3 \\times (4 - 1)^2$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-fractions-operations",
+      "skillId": "fractions-operations",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-fractions-operations",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "5/7",
+            "feedback": "Tops and bottoms can't be added straight across."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "17/12",
+          "tolerance": null,
+          "sympy": "Rational(2,3) + Rational(3,4)"
+        },
+        "type": "numericInput",
+        "prompt": "Compute $\\frac{2}{3} + \\frac{3}{4}$. Enter a fraction."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-decimals-percents",
+      "skillId": "decimals-percents",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-decimals-percents",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "1200",
+            "feedback": "Percent means out of $100$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "12",
+          "tolerance": null,
+          "sympy": "Rational(15,100)*80"
+        },
+        "type": "numericInput",
+        "prompt": "What is $15\\%$ of $80$?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-variables-expressions",
+      "skillId": "variables-expressions",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-variables-expressions",
+        "choices": [
+          {
+            "text": "$2n - 5$",
+            "isCorrect": true,
+            "feedback": ""
+          },
+          {
+            "text": "$5 - 2n$",
+            "isCorrect": false,
+            "feedback": "That is twice $n$ less than five."
+          },
+          {
+            "text": "$2(n - 5)$",
+            "isCorrect": false,
+            "feedback": "That doubles five less than $n$."
+          },
+          {
+            "text": "$2n + 5$",
+            "isCorrect": false,
+            "feedback": "Less than means subtract."
+          }
+        ],
+        "commonWrongAnswers": null,
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "choiceIndex",
+          "value": "0",
+          "tolerance": null,
+          "sympy": "2*n - 5"
+        },
+        "type": "multipleChoice",
+        "prompt": "Which expression means \"five less than twice a number $n$\"?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-evaluate-expressions",
+      "skillId": "evaluate-expressions",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-evaluate-expressions",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "8",
+            "feedback": "$-2x$ with $x = -2$ is $+4$."
+          },
+          {
+            "value": "40",
+            "feedback": "Only $x$ is squared, not $3x$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "16",
+          "tolerance": null,
+          "sympy": "3*(-2)**2 - 2*(-2)"
+        },
+        "type": "numericInput",
+        "prompt": "Evaluate $3x^2 - 2x$ when $x = -2$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-combine-like-terms",
+      "skillId": "combine-like-terms",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-combine-like-terms",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "4*x + 9",
+            "feedback": "$-x$ is $-1x$; combine it with $4x$."
+          },
+          {
+            "value": "5*x + 9",
+            "feedback": "Subtract $x$, don't add it."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"simplified\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "3*x + 9",
+          "tolerance": null,
+          "sympy": "4*x + 7 - x + 2"
+        },
+        "type": "expressionInput",
+        "prompt": "Simplify $4x + 7 - x + 2$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-distributive-property",
+      "skillId": "distributive-property",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-distributive-property",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-6*x - 15",
+            "feedback": "A negative times a negative is positive."
+          },
+          {
+            "value": "-6*x - 5",
+            "feedback": "Multiply both terms by $-3$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"expanded\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "-6*x + 15",
+          "tolerance": null,
+          "sympy": "expand(-3*(2*x - 5))"
+        },
+        "type": "expressionInput",
+        "prompt": "Expand $-3(2x - 5)$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-simplify-expressions",
+      "skillId": "simplify-expressions",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-simplify-expressions",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-x + 5",
+            "feedback": "$-3 \\times -1 = +3$."
+          },
+          {
+            "value": "5*x + 11",
+            "feedback": "$2x - 3x$ is $-x$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"simplified\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "-x + 11",
+          "tolerance": null,
+          "sympy": "expand(2*(x + 4) - 3*(x - 1))"
+        },
+        "type": "expressionInput",
+        "prompt": "Simplify $2(x + 4) - 3(x - 1)$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-one-step-add-subtract",
+      "skillId": "one-step-add-subtract",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-one-step-add-subtract",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-13",
+            "feedback": "Undo subtracting $9$ by adding $9$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "equation",
+          "params": "{\"equation\": \"Eq(x - 9, -4)\", \"variable\": \"x\"}"
+        },
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "tolerance": null,
+          "sympy": "solve(Eq(x - 9, -4), x)"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $x - 9 = -4$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-one-step-multiply-divide",
+      "skillId": "one-step-multiply-divide",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-one-step-multiply-divide",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "7",
+            "feedback": "Divide by $-4$, sign included."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "equation",
+          "params": "{\"equation\": \"Eq(-4*x, 28)\", \"variable\": \"x\"}"
+        },
+        "answer": {
+          "kind": "number",
+          "value": "-7",
+          "tolerance": null,
+          "sympy": "solve(Eq(-4*x, 28), x)"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $-4x = 28$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-two-step-equations",
+      "skillId": "two-step-equations",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-two-step-equations",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-5/3",
+            "feedback": "Subtract $5$ from both sides first: $3x = -15$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "equation",
+          "params": "{\"equation\": \"Eq(3*x + 5, -10)\", \"variable\": \"x\"}"
+        },
+        "answer": {
+          "kind": "number",
+          "value": "-5",
+          "tolerance": null,
+          "sympy": "solve(Eq(3*x + 5, -10), x)"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $3x + 5 = -10$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-multi-step-equations",
+      "skillId": "multi-step-equations",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-multi-step-equations",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "11/2",
+            "feedback": "Distribute the $2$ to both terms: $2x - 6$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "equation",
+          "params": "{\"equation\": \"Eq(2*(x - 3) + 4, 12)\", \"variable\": \"x\"}"
+        },
+        "answer": {
+          "kind": "number",
+          "value": "7",
+          "tolerance": null,
+          "sympy": "solve(Eq(2*(x - 3) + 4, 12), x)"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $2(x - 3) + 4 = 12$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-variables-both-sides",
+      "skillId": "variables-both-sides",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-variables-both-sides",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "4/3",
+            "feedback": "Add $7$ to both sides: $3x = 18$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "equation",
+          "params": "{\"equation\": \"Eq(5*x - 7, 2*x + 11)\", \"variable\": \"x\"}"
+        },
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "tolerance": null,
+          "sympy": "solve(Eq(5*x - 7, 2*x + 11), x)"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $5x - 7 = 2x + 11$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-literal-equations",
+      "skillId": "literal-equations",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-literal-equations",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "12 - 3*x",
+            "feedback": "Divide both terms by $2$."
+          },
+          {
+            "value": "(12 + 3*x)/2",
+            "feedback": "Subtract $3x$ from both sides."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "expression",
+          "value": "(12 - 3*x)/2",
+          "tolerance": null,
+          "sympy": "solve(Eq(3*x + 2*y, 12), y)"
+        },
+        "type": "expressionInput",
+        "prompt": "Solve $3x + 2y = 12$ for $y$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-inequality-notation",
+      "skillId": "inequality-notation",
+      "difficulty": 2,
+      "step": {
+        "id": "pl-inequality-notation",
+        "choices": [
+          {
+            "text": "$x \\ge -2$",
+            "isCorrect": true,
+            "feedback": ""
+          },
+          {
+            "text": "$x > -2$",
+            "isCorrect": false,
+            "feedback": "At least includes $-2$ itself."
+          },
+          {
+            "text": "$x \\le -2$",
+            "isCorrect": false,
+            "feedback": "At least means $-2$ or more."
+          },
+          {
+            "text": "$x < -2$",
+            "isCorrect": false,
+            "feedback": "That is less than $-2$."
+          }
+        ],
+        "commonWrongAnswers": null,
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "choiceIndex",
+          "value": "0",
+          "tolerance": null,
+          "sympy": null
+        },
+        "type": "multipleChoice",
+        "prompt": "Which inequality says \"$x$ is at least $-2$\"?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-solve-linear-inequalities",
+      "skillId": "solve-linear-inequalities",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-solve-linear-inequalities",
+        "choices": [
+          {
+            "text": "$x < -4$",
+            "isCorrect": true,
+            "feedback": ""
+          },
+          {
+            "text": "$x > -4$",
+            "isCorrect": false,
+            "feedback": "Dividing by a negative flips the sign."
+          },
+          {
+            "text": "$x < 4$",
+            "isCorrect": false,
+            "feedback": "Check the sign: $-2x > 8$."
+          },
+          {
+            "text": "$x > -7$",
+            "isCorrect": false,
+            "feedback": "Subtract $3$ before dividing."
+          }
+        ],
+        "commonWrongAnswers": null,
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "choiceIndex",
+          "value": "0",
+          "tolerance": null,
+          "sympy": null
+        },
+        "type": "multipleChoice",
+        "prompt": "Solve $-2x + 3 > 11$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-compound-inequalities",
+      "skillId": "compound-inequalities",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-compound-inequalities",
+        "choices": [
+          {
+            "text": "$-2 \\le x < 3$",
+            "isCorrect": true,
+            "feedback": ""
+          },
+          {
+            "text": "$-2 < x \\le 3$",
+            "isCorrect": false,
+            "feedback": "Keep each end's sign as written."
+          },
+          {
+            "text": "$-4 \\le x < 6$",
+            "isCorrect": false,
+            "feedback": "Divide every part by $2$ too."
+          },
+          {
+            "text": "$1 \\le x < 6$",
+            "isCorrect": false,
+            "feedback": "Subtract $3$ from every part."
+          }
+        ],
+        "commonWrongAnswers": null,
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "choiceIndex",
+          "value": "0",
+          "tolerance": null,
+          "sympy": null
+        },
+        "type": "multipleChoice",
+        "prompt": "Solve $-1 \\le 2x + 3 < 9$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-coordinate-plane",
+      "skillId": "coordinate-plane",
+      "difficulty": 1,
+      "step": {
+        "id": "pl-coordinate-plane",
+        "choices": [
+          {
+            "text": "I",
+            "isCorrect": false,
+            "feedback": "Quadrant I has both coordinates positive."
+          },
+          {
+            "text": "II",
+            "isCorrect": true,
+            "feedback": ""
+          },
+          {
+            "text": "III",
+            "isCorrect": false,
+            "feedback": "Quadrant III has both coordinates negative."
+          },
+          {
+            "text": "IV",
+            "isCorrect": false,
+            "feedback": "Quadrant IV has $x$ positive, $y$ negative."
+          }
+        ],
+        "commonWrongAnswers": null,
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "choiceIndex",
+          "value": "1",
+          "tolerance": null,
+          "sympy": null
+        },
+        "type": "multipleChoice",
+        "prompt": "In which quadrant is the point $(-3, 5)$?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-graph-by-points",
+      "skillId": "graph-by-points",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-graph-by-points",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "11",
+            "feedback": "The slope is $-2$, not $2$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "-5",
+          "tolerance": null,
+          "sympy": "-2*4 + 3"
+        },
+        "type": "numericInput",
+        "prompt": "The point $(4, k)$ is on the line $y = -2x + 3$. Find $k$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-intercepts",
+      "skillId": "intercepts",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-intercepts",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-3",
+            "feedback": "That is the $y$-intercept. Set $y = 0$ instead."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "equation",
+          "params": "{\"equation\": \"Eq(3*x, 12)\", \"variable\": \"x\"}"
+        },
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "tolerance": null,
+          "sympy": "solve(Eq(3*x, 12), x)"
+        },
+        "type": "numericInput",
+        "prompt": "What is the $x$-intercept of $3x - 4y = 12$? Enter the $x$-value."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-slope",
+      "skillId": "slope",
+      "difficulty": 3,
+      "step": {
+        "id": "pl-slope",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "1/2",
+            "feedback": "Slope is rise over run."
+          },
+          {
+            "value": "-2",
+            "feedback": "Both points rise from left to right."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "2",
+          "tolerance": null,
+          "sympy": "(6 - (-2))/(5 - 1)"
+        },
+        "type": "numericInput",
+        "prompt": "Find the slope of the line through $(1, -2)$ and $(5, 6)$."
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-slope-intercept-form",
+      "skillId": "slope-intercept-form",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-slope-intercept-form",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "2*x/3 + 2",
+            "feedback": "Subtract $2x$ from both sides first."
+          },
+          {
+            "value": "-2*x + 6",
+            "feedback": "Divide every term by $3$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "expression",
+          "value": "-2*x/3 + 2",
+          "tolerance": null,
+          "sympy": "solve(Eq(2*x + 3*y, 6), y)"
+        },
+        "type": "expressionInput",
+        "prompt": "Write $2x + 3y = 6$ in slope-intercept form: $y = \\ ?$"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-point-slope-form",
+      "skillId": "point-slope-form",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-point-slope-form",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "3*x - 5",
+            "feedback": "Start from $y - (-1) = 3(x - 2)$."
+          },
+          {
+            "value": "3*x + 7",
+            "feedback": "Check the point: at $x = 2$, $y$ must be $-1$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "expression",
+          "value": "3*x - 7",
+          "tolerance": null,
+          "sympy": "expand(3*(x - 2) - 1)"
+        },
+        "type": "expressionInput",
+        "prompt": "A line has slope $3$ and passes through $(2, -1)$. Write it as $y = \\ ?$"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-parallel-perpendicular",
+      "skillId": "parallel-perpendicular",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-parallel-perpendicular",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "2/5",
+            "feedback": "That slope is parallel."
+          },
+          {
+            "value": "5/2",
+            "feedback": "Flip it and change the sign."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "-5/2",
+          "tolerance": null,
+          "sympy": "-1/Rational(2,5)"
+        },
+        "type": "numericInput",
+        "prompt": "What is the slope of a line perpendicular to $y = \\frac{2}{5}x - 1$?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-systems-by-graphing",
+      "skillId": "systems-by-graphing",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-systems-by-graphing",
+        "choices": [
+          {
+            "text": "$(2, 3)$",
+            "isCorrect": true,
+            "feedback": ""
+          },
+          {
+            "text": "$(3, 2)$",
+            "isCorrect": false,
+            "feedback": "Check: at $x = 3$, $y = x + 1$ gives $4$."
+          },
+          {
+            "text": "$(0, 1)$",
+            "isCorrect": false,
+            "feedback": "That point is only on the first line."
+          },
+          {
+            "text": "$(5, 0)$",
+            "isCorrect": false,
+            "feedback": "That point is on neither line."
+          }
+        ],
+        "commonWrongAnswers": null,
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "choiceIndex",
+          "value": "0",
+          "tolerance": null,
+          "sympy": null
+        },
+        "type": "multipleChoice",
+        "prompt": "Where do the lines $y = x + 1$ and $y = -x + 5$ cross?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-systems-by-substitution",
+      "skillId": "systems-by-substitution",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-systems-by-substitution",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "13/5",
+            "feedback": "Substitute the whole $2x - 1$, including the $-1$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "equation",
+          "params": "{\"equation\": \"Eq(3*x + 2*x - 1, 14)\", \"variable\": \"x\"}"
+        },
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "tolerance": null,
+          "sympy": "solve(Eq(3*x + 2*x - 1, 14), x)"
+        },
+        "type": "numericInput",
+        "prompt": "Solve: $y = 2x - 1$ and $3x + y = 14$. What is $x$?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-systems-by-elimination",
+      "skillId": "systems-by-elimination",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-systems-by-elimination",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "7",
+            "feedback": "That is $x$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "tolerance": null,
+          "sympy": "(10 - 4)/2"
+        },
+        "type": "numericInput",
+        "prompt": "Solve: $x + y = 10$ and $x - y = 4$. What is $y$?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-systems-applications",
+      "skillId": "systems-applications",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-systems-applications",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "3",
+            "feedback": "That is the number of child tickets."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "7",
+          "tolerance": null,
+          "sympy": "solve(Eq(8*a + 5*(10 - a), 71), a)"
+        },
+        "type": "numericInput",
+        "prompt": "Adult tickets cost $8$ dollars and child tickets $5$ dollars. A group buys $10$ tickets for $71$ dollars. How many adult tickets?"
+      },
+      "verified": true
+    }
+  ]
+}

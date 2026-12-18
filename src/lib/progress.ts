@@ -1,4 +1,4 @@
-import { db, type Attempt, type LessonProgress } from "../db/db";
+import { db, type Attempt, type LessonProgress, type Placement } from "../db/db";
 import { localDay, streakFromDays } from "./dates";
 
 export async function recordAttempt(a: Omit<Attempt, "id" | "at">): Promise<void> {
@@ -46,13 +46,37 @@ export async function currentStreak(): Promise<number> {
   return streakFromDays(active, localDay());
 }
 
+/** Save a finished placement test; its answers are logged as attempts (they don't count toward the streak). */
+export async function savePlacement(p: Omit<Placement, "id" | "at">): Promise<void> {
+  const at = Date.now();
+  await db.transaction("rw", db.placements, db.attempts, async () => {
+    await db.placements.add({ ...p, at });
+    await db.attempts.bulkAdd(
+      p.answers.map((a, i) => ({
+        skillId: a.skillId,
+        stepId: a.itemId,
+        source: "placement" as const,
+        correct: a.correct,
+        response: a.skipped ? "skipped" : "",
+        hintsUsed: 0,
+        attemptNumber: 1,
+        at: at + i,
+      })),
+    );
+  });
+}
+
+export async function latestPlacement(): Promise<Placement | null> {
+  return (await db.placements.orderBy("at").last()) ?? null;
+}
+
 export async function reviewsDue(now = Date.now()): Promise<number> {
   return db.skillStates.where("due").belowOrEqual(now).count();
 }
 
 /* ---------- Backup ---------- */
 
-const TABLES = ["lessonProgress", "attempts", "skillStates", "reviewLogs", "dailyActivity", "streak", "hintCache"] as const;
+const TABLES = ["lessonProgress", "attempts", "skillStates", "reviewLogs", "dailyActivity", "streak", "hintCache", "placements"] as const;
 type TableName = (typeof TABLES)[number];
 
 export interface Backup {

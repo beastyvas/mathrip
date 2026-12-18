@@ -1,18 +1,25 @@
 import type { Skill } from "../content/types";
 
-export type TileStatus = "done" | "available" | "locked" | "soon";
+export type TileStatus = "done" | "placed" | "available" | "locked" | "soon";
 
 /**
- * Phase 2 gating: lessons unlock in course order. Done lessons stay open,
- * the first unfinished lesson is available, later ones are locked, and
- * skills without a shipped lesson show as "soon". (Mastery gating arrives in Phase 4.)
+ * Lessons unlock in course order. Done lessons stay open, skills the placement test
+ * showed you already know ("placed") stay open and don't block what follows, the first
+ * remaining lesson is available, later ones are locked, and skills without a shipped
+ * lesson show as "soon". (Mastery gating arrives in Phase 4.)
  */
-export function tileStatuses(ordered: Skill[], hasLesson: (id: string) => boolean, done: Set<string>): Map<string, TileStatus> {
+export function tileStatuses(
+  ordered: Skill[],
+  hasLesson: (id: string) => boolean,
+  done: Set<string>,
+  placed: Set<string> = new Set(),
+): Map<string, TileStatus> {
   const out = new Map<string, TileStatus>();
   let openGiven = false;
   for (const s of ordered) {
     if (!hasLesson(s.id)) out.set(s.id, "soon");
     else if (done.has(s.id)) out.set(s.id, "done");
+    else if (placed.has(s.id)) out.set(s.id, "placed");
     else if (!openGiven) {
       out.set(s.id, "available");
       openGiven = true;
