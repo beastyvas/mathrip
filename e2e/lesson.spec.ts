@@ -89,3 +89,14 @@ test("works offline after the first visit", async ({ page, context }) => {
   await page.getByTestId("continue-lesson").click();
   await expect(page.getByTestId("step")).toBeVisible();
 });
+
+test("a locked lesson can be opened after confirming skip-ahead", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("tab-learn").click();
+  const tile = page.getByTestId("tile-order-of-operations");
+  await expect(tile).toHaveAttribute("data-status", "locked");
+  await tile.click();
+  await expect(page.getByTestId("skip-ahead")).toContainText("Adding and subtracting integers");
+  await page.getByTestId("skip-ahead-start").click();
+  await expect(page.getByTestId("close-lesson")).toBeVisible();
+});

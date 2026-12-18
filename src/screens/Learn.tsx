@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 import { ContentStore } from "../content/store";
 import type { TileStatus } from "../lib/path";
 import { useCourseProgress } from "../lib/useProgress";
@@ -8,8 +9,9 @@ const ROW = 92;
 const X = [0.22, 0.42, 0.62, 0.78, 0.6, 0.38];
 
 export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => void }) {
-  const { statuses } = useCourseProgress();
+  const { statuses, next: current } = useCourseProgress();
   const { course } = ContentStore;
+  const [ahead, setAhead] = useState<string | null>(null);
 
   return (
     <div className="scroll-area h-full px-5 pb-8">
@@ -52,7 +54,7 @@ export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => voi
                       ...(labelLeft ? { transform: "translateX(calc(-100% + 32px))" } : {}),
                     }}
                   >
-                    <Tile status={status} name={skill.name} onOpen={() => onOpenLesson(id)} testId={`tile-${id}`} />
+                    <Tile status={status} name={skill.name} onOpen={() => (status === "locked" ? setAhead(id) : onOpenLesson(id))} testId={`tile-${id}`} />
                     <span className={`max-w-[9.5rem] text-[14px] leading-tight ${labelLeft ? "text-right" : ""} ${status === "locked" || status === "soon" ? "text-ink-soft" : "text-ink"}`}>
                       {skill.name}
                     </span>
@@ -63,12 +65,60 @@ export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => voi
           </section>
         );
       })}
+      <AnimatePresence>
+        {ahead && (
+          <SkipAhead
+            key="skip"
+            name={ContentStore.skill(ahead)!.name}
+            current={current?.name}
+            onStart={() => {
+              const id = ahead;
+              setAhead(null);
+              onOpenLesson(id);
+            }}
+            onClose={() => setAhead(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
+function SkipAhead({ name, current, onStart, onClose }: { name: string; current?: string; onStart: () => void; onClose: () => void }) {
+  return (
+    <motion.div className="fixed inset-0 z-40 flex items-end" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <button type="button" aria-label="Close" className="absolute inset-0 bg-black/30" onClick={onClose} />
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="skip-title"
+        data-testid="skip-ahead"
+        className="safe-bottom relative w-full rounded-t-3xl bg-sheet px-5 pt-5 shadow-2xl"
+        initial={{ y: "100%" }}
+        animate={{ y: 0 }}
+        exit={{ y: "100%" }}
+        transition={{ type: "spring", damping: 30, stiffness: 320 }}
+      >
+        <h2 id="skip-title" className="font-round text-[22px] font-semibold">Skip ahead to {name}?</h2>
+        <p className="mt-2 text-[16px] text-ink-soft">
+          {current ? `It builds on earlier lessons, starting with ${current}.` : "It builds on earlier lessons."} You can jump in now
+          and go back if it gets rough.
+        </p>
+        <div className="mt-5 flex flex-col gap-2 pb-4">
+          <button type="button" data-testid="skip-ahead-start" onClick={onStart} className="h-12 rounded-2xl bg-accent font-semibold text-accent-ink active:opacity-80">
+            Start anyway
+          </button>
+          <button type="button" onClick={onClose} className="h-12 rounded-2xl font-semibold text-accent active:opacity-70">
+            Not now
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 function Tile({ status, name, onOpen, testId }: { status: TileStatus; name: string; onOpen: () => void; testId: string }) {
-  const open = status === "done" || status === "placed" || status === "available";
+  const open = status !== "soon";
   const style: Record<TileStatus, string> = {
     available: "bg-accent text-accent-ink shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-accent)_22%,transparent)]",
     done: "bg-good text-white dark:text-paper",
