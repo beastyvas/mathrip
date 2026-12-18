@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "../db/db";
-import { completeLesson, currentStreak, exportProgress, finishReviewSession, importProgress, recordAttempt, reviewsDue, saveUnitReview, savePlacement, streakState, unitReviewBest } from "./progress";
+import { backfillSkillStates, completeLesson, currentStreak, exportProgress, finishReviewSession, importProgress, recordAttempt, reviewsDue, saveUnitReview, savePlacement, streakState, unitReviewBest } from "./progress";
 import { Rating } from "./srs";
 
 beforeEach(async () => {
@@ -100,5 +100,18 @@ describe("review scheduling", () => {
     await saveUnitReview("u1", 0.7, []);
     await saveUnitReview("u1", 0.9, []);
     expect((await unitReviewBest()).get("u1")).toBe(0.9);
+  });
+});
+
+describe("backfill", () => {
+  it("schedules lessons finished before review existed, once", async () => {
+    const finished = Date.now() - 5 * 86_400_000;
+    await db.lessonProgress.put({ skillId: "order-of-operations", status: "done", bestAccuracy: 2 / 9, completions: 1, lastCompletedAt: finished, lastDurationMs: 1 });
+    await db.lessonProgress.put({ skillId: "slope", status: "done", bestAccuracy: 1, completions: 1, lastCompletedAt: finished, lastDurationMs: 1 });
+    expect(await backfillSkillStates()).toBe(1);
+    expect(await backfillSkillStates()).toBe(0);
+    const st = await db.skillStates.get("order-of-operations");
+    expect(st!.due).toBeLessThanOrEqual(Date.now());
+    expect(await reviewsDue()).toBe(1);
   });
 });

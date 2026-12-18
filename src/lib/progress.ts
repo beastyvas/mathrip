@@ -81,6 +81,22 @@ export async function rateSkill(
   });
 }
 
+/**
+ * Lessons finished before review scheduling existed have no card. Rate them once from their
+ * best accuracy as of when they were finished, so they enter the review cycle on time.
+ */
+export async function backfillSkillStates(): Promise<number> {
+  const lessons = await db.lessonProgress.toArray();
+  let added = 0;
+  for (const l of lessons) {
+    if (!ContentStore.hasReview(l.skillId) || (await db.skillStates.get(l.skillId))) continue;
+    const rating = ratingFor({ accuracy: l.bestAccuracy, hintsUsed: 0, items: 1, durationMs: 0 });
+    await rateSkill(l.skillId, rating, { now: new Date(l.lastCompletedAt), startLevel: l.bestAccuracy >= 0.9 ? 3 : 2 });
+    added++;
+  }
+  return added;
+}
+
 export async function skillMastery(skillId: string): Promise<number> {
   return masteryScore(await db.attempts.where("skillId").equals(skillId).toArray());
 }
