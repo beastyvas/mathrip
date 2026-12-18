@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiom.local/schema/lesson.schema.json",
+  "title": "Lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skillId",
+    "title",
+    "objective",
+    "source",
+    "steps"
+  ],
+  "properties": {
+    "skillId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "url",
+        "license",
+        "adapted"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "adapted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "prompt",
+          "choices",
+          "answer",
+          "commonWrongAnswers",
+          "feedback",
+          "hints",
+          "explanation",
+          "widget"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "explainer",
+              "multipleChoice",
+              "numericInput",
+              "expressionInput",
+              "trueFalse",
+              "orderSteps",
+              "fillBlanks",
+              "sliderExplore",
+              "graphPlot",
+              "numberLine",
+              "matchPairs"
+            ]
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "choices": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "isCorrect",
+                "feedback"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "isCorrect": {
+                  "type": "boolean"
+                },
+                "feedback": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "answer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "value",
+              "tolerance",
+              "sympy"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "choiceIndex",
+                  "number",
+                  "expression",
+                  "sequence",
+                  "point",
+                  "set"
+                ]
+              },
+              "value": {
+                "type": "string"
+              },
+              "tolerance": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sympy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "commonWrongAnswers": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "feedback"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "feedback": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "feedback": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "correct",
+              "incorrect"
+            ],
+            "properties": {
+              "correct": {
+                "type": "string"
+              },
+              "incorrect": {
+                "type": "string"
+              }
+            }
+          },
+          "hints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "widget": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "params": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "Set by pipeline/verify.py only; stripped from the generation schema."
+    }
+  }
+}

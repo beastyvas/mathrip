@@ -1,0 +1,349 @@
+{
+  "id": "algebra-foundations",
+  "title": "Algebra Foundations",
+  "units": [
+    {
+      "id": "u1-numbers",
+      "title": "Numbers and Operations",
+      "skills": [
+        "integers-add-subtract",
+        "integers-multiply-divide",
+        "order-of-operations",
+        "fractions-operations",
+        "decimals-percents"
+      ]
+    },
+    {
+      "id": "u2-expressions",
+      "title": "Expressions",
+      "skills": [
+        "variables-expressions",
+        "evaluate-expressions",
+        "combine-like-terms",
+        "distributive-property",
+        "simplify-expressions"
+      ]
+    },
+    {
+      "id": "u3-equations",
+      "title": "Linear Equations",
+      "skills": [
+        "one-step-add-subtract",
+        "one-step-multiply-divide",
+        "two-step-equations",
+        "multi-step-equations",
+        "variables-both-sides",
+        "literal-equations"
+      ]
+    },
+    {
+      "id": "u4-inequalities",
+      "title": "Inequalities",
+      "skills": [
+        "inequality-notation",
+        "solve-linear-inequalities",
+        "compound-inequalities"
+      ]
+    },
+    {
+      "id": "u5-graphing",
+      "title": "Graphing Lines",
+      "skills": [
+        "coordinate-plane",
+        "graph-by-points",
+        "intercepts",
+        "slope",
+        "slope-intercept-form",
+        "point-slope-form",
+        "parallel-perpendicular"
+      ]
+    },
+    {
+      "id": "u6-systems",
+      "title": "Systems of Equations",
+      "skills": [
+        "systems-by-graphing",
+        "systems-by-substitution",
+        "systems-by-elimination",
+        "systems-applications"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "integers-add-subtract",
+      "name": "Adding and subtracting integers",
+      "prerequisites": [],
+      "ccss": "7.NS.A.1",
+      "hasLesson": true
+    },
+    {
+      "id": "integers-multiply-divide",
+      "name": "Multiplying and dividing integers",
+      "prerequisites": [
+        "integers-add-subtract"
+      ],
+      "ccss": "7.NS.A.2",
+      "hasLesson": true
+    },
+    {
+      "id": "order-of-operations",
+      "name": "Order of operations",
+      "prerequisites": [
+        "integers-multiply-divide"
+      ],
+      "ccss": "6.EE.A.2c",
+      "hasLesson": true
+    },
+    {
+      "id": "fractions-operations",
+      "name": "Operations with fractions",
+      "prerequisites": [
+        "integers-multiply-divide"
+      ],
+      "ccss": "7.NS.A.1",
+      "hasLesson": true
+    },
+    {
+      "id": "decimals-percents",
+      "name": "Decimals and percents",
+      "prerequisites": [
+        "fractions-operations"
+      ],
+      "ccss": "7.RP.A.3",
+      "hasLesson": true
+    },
+    {
+      "id": "variables-expressions",
+      "name": "Variables and expressions",
+      "prerequisites": [
+        "order-of-operations"
+      ],
+      "ccss": "6.EE.A.2",
+      "hasLesson": false
+    },
+    {
+      "id": "evaluate-expressions",
+      "name": "Evaluating expressions",
+      "prerequisites": [
+        "variables-expressions"
+      ],
+      "ccss": "6.EE.A.2c",
+      "hasLesson": false
+    },
+    {
+      "id": "combine-like-terms",
+      "name": "Combining like terms",
+      "prerequisites": [
+        "variables-expressions"
+      ],
+      "ccss": "7.EE.A.1",
+      "hasLesson": false
+    },
+    {
+      "id": "distributive-property",
+      "name": "The distributive property",
+      "prerequisites": [
+        "combine-like-terms"
+      ],
+      "ccss": "6.EE.A.3",
+      "hasLesson": false
+    },
+    {
+      "id": "simplify-expressions",
+      "name": "Simplifying expressions",
+      "prerequisites": [
+        "distributive-property"
+      ],
+      "ccss": "7.EE.A.1",
+      "hasLesson": false
+    },
+    {
+      "id": "one-step-add-subtract",
+      "name": "One-step equations (add and subtract)",
+      "prerequisites": [
+        "evaluate-expressions"
+      ],
+      "ccss": "6.EE.B.7",
+      "hasLesson": false
+    },
+    {
+      "id": "one-step-multiply-divide",
+      "name": "One-step equations (multiply and divide)",
+      "prerequisites": [
+        "one-step-add-subtract"
+      ],
+      "ccss": "6.EE.B.7",
+      "hasLesson": false
+    },
+    {
+      "id": "two-step-equations",
+      "name": "Two-step equations",
+      "prerequisites": [
+        "one-step-multiply-divide"
+      ],
+      "ccss": "7.EE.B.4a",
+      "hasLesson": false
+    },
+    {
+      "id": "multi-step-equations",
+      "name": "Multi-step equations",
+      "prerequisites": [
+        "two-step-equations",
+        "simplify-expressions"
+      ],
+      "ccss": "8.EE.C.7b",
+      "hasLesson": false
+    },
+    {
+      "id": "variables-both-sides",
+      "name": "Variables on both sides",
+      "prerequisites": [
+        "multi-step-equations"
+      ],
+      "ccss": "8.EE.C.7b",
+      "hasLesson": false
+    },
+    {
+      "id": "literal-equations",
+      "name": "Solving for a variable (literal equations)",
+      "prerequisites": [
+        "variables-both-sides"
+      ],
+      "ccss": "A-CED.A.4",
+      "hasLesson": false
+    },
+    {
+      "id": "inequality-notation",
+      "name": "Inequality notation and number lines",
+      "prerequisites": [
+        "integers-add-subtract"
+      ],
+      "ccss": "6.EE.B.8",
+      "hasLesson": false
+    },
+    {
+      "id": "solve-linear-inequalities",
+      "name": "Solving linear inequalities",
+      "prerequisites": [
+        "inequality-notation",
+        "two-step-equations"
+      ],
+      "ccss": "7.EE.B.4b",
+      "hasLesson": false
+    },
+    {
+      "id": "compound-inequalities",
+      "name": "Compound inequalities",
+      "prerequisites": [
+        "solve-linear-inequalities"
+      ],
+      "ccss": "A-REI.B.3",
+      "hasLesson": false
+    },
+    {
+      "id": "coordinate-plane",
+      "name": "The coordinate plane",
+      "prerequisites": [
+        "integers-add-subtract"
+      ],
+      "ccss": "6.NS.C.8",
+      "hasLesson": false
+    },
+    {
+      "id": "graph-by-points",
+      "name": "Graphing lines by plotting points",
+      "prerequisites": [
+        "coordinate-plane",
+        "evaluate-expressions"
+      ],
+      "ccss": "8.F.A.3",
+      "hasLesson": false
+    },
+    {
+      "id": "intercepts",
+      "name": "Intercepts",
+      "prerequisites": [
+        "graph-by-points",
+        "one-step-multiply-divide"
+      ],
+      "ccss": "F-IF.B.4",
+      "hasLesson": false
+    },
+    {
+      "id": "slope",
+      "name": "Slope",
+      "prerequisites": [
+        "graph-by-points",
+        "fractions-operations"
+      ],
+      "ccss": "8.EE.B.6",
+      "hasLesson": false
+    },
+    {
+      "id": "slope-intercept-form",
+      "name": "Slope-intercept form",
+      "prerequisites": [
+        "slope",
+        "intercepts"
+      ],
+      "ccss": "8.F.A.3",
+      "hasLesson": false
+    },
+    {
+      "id": "point-slope-form",
+      "name": "Point-slope form",
+      "prerequisites": [
+        "slope-intercept-form"
+      ],
+      "ccss": "F-LE.A.2",
+      "hasLesson": false
+    },
+    {
+      "id": "parallel-perpendicular",
+      "name": "Parallel and perpendicular lines",
+      "prerequisites": [
+        "slope-intercept-form"
+      ],
+      "ccss": "G-GPE.B.5",
+      "hasLesson": false
+    },
+    {
+      "id": "systems-by-graphing",
+      "name": "Solving systems by graphing",
+      "prerequisites": [
+        "slope-intercept-form"
+      ],
+      "ccss": "8.EE.C.8a",
+      "hasLesson": false
+    },
+    {
+      "id": "systems-by-substitution",
+      "name": "Solving systems by substitution",
+      "prerequisites": [
+        "systems-by-graphing",
+        "variables-both-sides"
+      ],
+      "ccss": "8.EE.C.8b",
+      "hasLesson": false
+    },
+    {
+      "id": "systems-by-elimination",
+      "name": "Solving systems by elimination",
+      "prerequisites": [
+        "systems-by-substitution"
+      ],
+      "ccss": "A-REI.C.5",
+      "hasLesson": false
+    },
+    {
+      "id": "systems-applications",
+      "name": "Applications of systems",
+      "prerequisites": [
+        "systems-by-elimination"
+      ],
+      "ccss": "8.EE.C.8c",
+      "hasLesson": false
+    }
+  ]
+}

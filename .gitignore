@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dev-dist/
+*.local
+.env
+.env.*
+pipeline/.venv/
+pipeline/drafts/
+pipeline/review_queue/
+__pycache__/
+test-results/
+playwright-report/
+.vercel

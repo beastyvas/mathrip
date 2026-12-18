@@ -1,0 +1,358 @@
+{
+  "skillId": "decimals-percents",
+  "title": "Out of a hundred",
+  "objective": "Convert between fractions, decimals and percents, and find a percent of a number.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "decimals-percents-s01",
+      "choices": [
+        {
+          "text": "$\\frac{18}{25}$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$\\frac{14}{20}$",
+          "isCorrect": false,
+          "feedback": "Compare them out of $100$: $\\frac{14}{20} = \\frac{70}{100}$ and $\\frac{18}{25} = \\frac{72}{100}$."
+        },
+        {
+          "text": "They are equal",
+          "isCorrect": false,
+          "feedback": "Rewrite both out of $100$ and compare."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rewrite each as a number out of $100$.",
+        "$\\frac{18}{25} = \\frac{72}{100}$. What about $\\frac{14}{20}$?"
+      ],
+      "explanation": "$\\frac{18}{25} = 72\\%$ and $\\frac{14}{20} = 70\\%$, so $\\frac{18}{25}$ is better.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which is the better test score: $\\frac{18}{25}$ or $\\frac{14}{20}$?"
+    },
+    {
+      "id": "decimals-percents-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Percent** means \"out of $100$\". So $37\\%$ is $\\frac{37}{100} = 0.37$.\n\nTo turn a decimal into a percent, move the decimal point two places right: $0.6 = 60\\%$."
+    },
+    {
+      "id": "decimals-percents-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4.5",
+          "feedback": "Percent means divide by $100$: move the point **two** places left."
+        },
+        {
+          "value": "45",
+          "feedback": "That is still the percent number. Divide by $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$45\\% = \\frac{45}{100}$.",
+        "Move the decimal point two places left in $45$."
+      ],
+      "explanation": "$45\\% = \\frac{45}{100} = 0.45$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "0.45",
+        "tolerance": null,
+        "sympy": "Rational(45,100)"
+      },
+      "type": "numericInput",
+      "prompt": "Write $45\\%$ as a decimal."
+    },
+    {
+      "id": "decimals-percents-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "0.375",
+          "feedback": "That is the decimal. Multiply by $100$ for a percent."
+        },
+        {
+          "value": "38",
+          "feedback": "Keep the exact value: $\\frac{3}{8} = 0.375$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "First divide: $3 \\div 8$.",
+        "$0.375 \\times 100 = ?$"
+      ],
+      "explanation": "$\\frac{3}{8} = 0.375 = 37.5\\%$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "37.5",
+        "tolerance": null,
+        "sympy": "Rational(3,8)*100"
+      },
+      "type": "numericInput",
+      "prompt": "Write $\\frac{3}{8}$ as a percent. (Type just the number, like 12.5)"
+    },
+    {
+      "id": "decimals-percents-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "To find a percent **of** a number, multiply by the decimal:\n\n$$20\\% \\text{ of } 50 = 0.2 \\times 50 = 10$$"
+    },
+    {
+      "id": "decimals-percents-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "120",
+          "feedback": "Use the decimal $0.15$, not $1.5$."
+        },
+        {
+          "value": "65",
+          "feedback": "That subtracts $15$. \"Of\" means multiply."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$15\\% = 0.15$.",
+        "$0.15 \\times 80$: $10\\%$ is $8$, $5\\%$ is $4$."
+      ],
+      "explanation": "$0.15 \\times 80 = 12$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "12",
+        "tolerance": null,
+        "sympy": "Rational(15,100)*80"
+      },
+      "type": "numericInput",
+      "prompt": "What is $15\\%$ of $80$?"
+    },
+    {
+      "id": "decimals-percents-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1.2",
+          "feedback": "Count decimal places: $0.4$ and $0.3$ have one each, so the answer has two."
+        },
+        {
+          "value": "0.7",
+          "feedback": "That is $0.4 + 0.3$. Multiply instead."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply $4 \\times 3$, then place the point.",
+        "Two decimal places in total: $0.12$ or $1.2$?"
+      ],
+      "explanation": "$4 \\times 3 = 12$; two decimal places gives $0.12$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "0.12",
+        "tolerance": null,
+        "sympy": "Rational(4,10)*Rational(3,10)"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $0.4 \\times 0.3$."
+    },
+    {
+      "id": "decimals-percents-s08",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: $0.50 > 0.45$."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Line up the places: $0.50$ versus $0.45$. Fifty hundredths beats forty-five."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Write both with two decimal places.",
+        "$0.50$ vs $0.45$."
+      ],
+      "explanation": "$0.5 = 0.50$, and $50$ hundredths is more than $45$ hundredths.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $0.5$ is greater than $0.45$."
+    },
+    {
+      "id": "decimals-percents-s09",
+      "choices": [
+        {
+          "text": "$10$ dollars",
+          "isCorrect": false,
+          "feedback": "That is the discount. Subtract it from the price."
+        },
+        {
+          "text": "$30$ dollars",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$15$ dollars",
+          "isCorrect": false,
+          "feedback": "$25\\%$ of $40$ is $10$, not $25$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Find $25\\%$ of $40$ first.",
+        "The discount is $10$ dollars. What's left?"
+      ],
+      "explanation": "Discount $= 0.25 \\times 40 = 10$, so the price is $40 - 10 = 30$ dollars.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": "40 - Rational(25,100)*40"
+      },
+      "type": "multipleChoice",
+      "prompt": "A shirt costs $40$ dollars and is $25\\%$ off. What is the sale price?"
+    },
+    {
+      "id": "decimals-percents-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "256",
+          "feedback": "Check the decimal: $64\\% = 0.64$."
+        },
+        {
+          "value": "1440",
+          "feedback": "That is the used part. The battery has $64\\%$ left."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Find $64\\%$ of $4000$.",
+        "$0.64 \\times 4000$: $1\\%$ is $40$."
+      ],
+      "explanation": "$0.64 \\times 4000 = 2560$ units.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "2560",
+        "tolerance": null,
+        "sympy": "Rational(64,100)*4000"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A phone battery is at $64\\%$ and holds $4000$ units when full. How many units are left?"
+    },
+    {
+      "id": "decimals-percents-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "200",
+          "feedback": "That is the growth. Add it to the old population."
+        },
+        {
+          "value": "2508",
+          "feedback": "$8\\%$ is not $8$ people. Find $8\\%$ of $2500$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Growth $= 8\\%$ of $2500$.",
+        "$0.08 \\times 2500 = 200$. New total?"
+      ],
+      "explanation": "Growth $= 200$, so $2500 + 200 = 2700$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "2700",
+        "tolerance": null,
+        "sympy": "2500*(1 + Rational(8,100))"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A town of $2500$ people grows by $8\\%$. What is the new population?"
+    }
+  ],
+  "verified": true
+}

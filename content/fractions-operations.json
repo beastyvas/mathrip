@@ -1,0 +1,378 @@
+{
+  "skillId": "fractions-operations",
+  "title": "Pieces of a whole",
+  "objective": "Add, subtract, multiply and divide fractions.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "fractions-operations-s01",
+      "choices": [
+        {
+          "text": "$\\frac{2}{6}$",
+          "isCorrect": false,
+          "feedback": "Adding tops and bottoms gives $\\frac{2}{6} = \\frac{1}{3}$, less than the $\\frac{1}{2}$ you started with!"
+        },
+        {
+          "text": "$\\frac{3}{4}$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$\\frac{1}{8}$",
+          "isCorrect": false,
+          "feedback": "That is $\\frac{1}{2} \\times \\frac{1}{4}$. You ate both pieces, so add."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Cut the half into quarters.",
+        "$\\frac{1}{2} = \\frac{2}{4}$. Add $\\frac{1}{4}$."
+      ],
+      "explanation": "$\\frac{1}{2} = \\frac{2}{4}$, and $\\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": "Rational(1,2) + Rational(1,4)"
+      },
+      "type": "multipleChoice",
+      "prompt": "You eat $\\frac{1}{2}$ of a pizza, then $\\frac{1}{4}$ of the same pizza. How much did you eat?"
+    },
+    {
+      "id": "fractions-operations-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "To add or subtract fractions, first make the **bottoms (denominators) match**. Then add or subtract the tops.\n\n$$\\frac{1}{3} + \\frac{1}{6} = \\frac{2}{6} + \\frac{1}{6} = \\frac{3}{6}$$"
+    },
+    {
+      "id": "fractions-operations-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3/9",
+          "feedback": "Tops and bottoms can't be added straight across. Rewrite $\\frac{2}{3}$ in sixths."
+        },
+        {
+          "value": "3/6",
+          "feedback": "$\\frac{2}{3}$ is $\\frac{4}{6}$, not $\\frac{2}{6}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rewrite $\\frac{2}{3}$ with denominator $6$.",
+        "$\\frac{2}{3} = \\frac{4}{6}$. Now add $\\frac{1}{6}$."
+      ],
+      "explanation": "$\\frac{2}{3} = \\frac{4}{6}$, and $\\frac{4}{6} + \\frac{1}{6} = \\frac{5}{6}$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "5/6",
+        "tolerance": null,
+        "sympy": "Rational(2,3) + Rational(1,6)"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $\\frac{2}{3} + \\frac{1}{6}$. (Type a fraction like 5/6.)"
+    },
+    {
+      "id": "fractions-operations-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2/1",
+          "feedback": "Subtract tops only after the bottoms match."
+        },
+        {
+          "value": "1/12",
+          "feedback": "$\\frac{3}{4} = \\frac{9}{12}$ and $\\frac{1}{3} = \\frac{4}{12}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "A common denominator of $4$ and $3$ is $12$.",
+        "$\\frac{9}{12} - \\frac{4}{12} = ?$"
+      ],
+      "explanation": "$\\frac{9}{12} - \\frac{4}{12} = \\frac{5}{12}$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "5/12",
+        "tolerance": null,
+        "sympy": "Rational(3,4) - Rational(1,3)"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $\\frac{3}{4} - \\frac{1}{3}$."
+    },
+    {
+      "id": "fractions-operations-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Multiplying is easier: **tops times tops, bottoms times bottoms**.\n\n$$\\frac{2}{3} \\times \\frac{4}{5} = \\frac{8}{15}$$\n\n\"Half of a third\" is $\\frac{1}{2} \\times \\frac{1}{3} = \\frac{1}{6}$."
+    },
+    {
+      "id": "fractions-operations-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5/12",
+          "feedback": "That adds tops and bottoms. For multiplying, multiply them."
+        },
+        {
+          "value": "21/10",
+          "feedback": "That is dividing (flip and multiply). Here just multiply straight across."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply the tops, then the bottoms.",
+        "$3 \\times 2 = 6$ and $5 \\times 7 = 35$."
+      ],
+      "explanation": "$\\frac{3 \\times 2}{5 \\times 7} = \\frac{6}{35}$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "6/35",
+        "tolerance": null,
+        "sympy": "Rational(3,5)*Rational(2,7)"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $\\frac{3}{5} \\times \\frac{2}{7}$."
+    },
+    {
+      "id": "fractions-operations-s07",
+      "choices": [
+        {
+          "text": "$\\frac{3}{4}$",
+          "isCorrect": false,
+          "feedback": "That is $3 \\times \\frac{1}{4}$, one scoop for each cup. Each cup holds several scoops."
+        },
+        {
+          "text": "$12$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$7$",
+          "isCorrect": false,
+          "feedback": "Each cup holds $4$ scoops, so it's $3$ groups of $4$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "How many quarter-cups are in one cup?",
+        "Four per cup, three cups."
+      ],
+      "explanation": "$3 \\div \\frac{1}{4} = 3 \\times 4 = 12$ scoops.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": "3 / Rational(1,4)"
+      },
+      "type": "multipleChoice",
+      "prompt": "How many $\\frac{1}{4}$-cup scoops fit in $3$ cups?"
+    },
+    {
+      "id": "fractions-operations-s08",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Dividing by a fraction is multiplying by its **flip** (reciprocal):\n\n$$\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}$$"
+    },
+    {
+      "id": "fractions-operations-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8/27",
+          "feedback": "That multiplies without flipping. Flip the second fraction first."
+        },
+        {
+          "value": "2/3",
+          "feedback": "Flip the **second** fraction, not the first."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rewrite as $\\frac{2}{3} \\times \\frac{9}{4}$.",
+        "$\\frac{18}{12}$ simplifies to?"
+      ],
+      "explanation": "$\\frac{2}{3} \\times \\frac{9}{4} = \\frac{18}{12} = \\frac{3}{2}$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3/2",
+        "tolerance": null,
+        "sympy": "Rational(2,3) / Rational(4,9)"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $\\frac{2}{3} \\div \\frac{4}{9}$."
+    },
+    {
+      "id": "fractions-operations-s10",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "$\\frac{2}{5}$ is less than $\\frac{1}{2}$, but you added something more. The real sum is $\\frac{5}{6}$."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right. The sum is $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Is $\\frac{2}{5}$ bigger or smaller than $\\frac{1}{2}$?",
+        "Use sixths: $\\frac{3}{6} + \\frac{2}{6}$."
+      ],
+      "explanation": "$\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$, not $\\frac{2}{5}$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $\\frac{1}{2} + \\frac{1}{3} = \\frac{2}{5}$."
+    },
+    {
+      "id": "fractions-operations-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1/4",
+          "feedback": "That subtracts $\\frac{1}{2}$. Half **of** something means multiply."
+        },
+        {
+          "value": "3/2",
+          "feedback": "That doubles it. Half the recipe means $\\times \\frac{1}{2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "\"Half of\" means multiply by $\\frac{1}{2}$.",
+        "$\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{?}$"
+      ],
+      "explanation": "$\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$ cup.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3/8",
+        "tolerance": null,
+        "sympy": "Rational(3,4)*Rational(1,2)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A recipe needs $\\frac{3}{4}$ cup of flour. You make half the recipe. How many cups of flour?"
+    },
+    {
+      "id": "fractions-operations-s12",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5/4",
+          "feedback": "That multiplies by $\\frac{1}{2}$. Counting pieces means dividing."
+        },
+        {
+          "value": "2",
+          "feedback": "Each metre gives two half-metre pieces, and there are $2.5$ metres."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "How many halves are in $\\frac{5}{2}$?",
+        "$\\frac{5}{2} \\div \\frac{1}{2} = \\frac{5}{2} \\times 2$."
+      ],
+      "explanation": "$\\frac{5}{2} \\times 2 = 5$ pieces.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "Rational(5,2) / Rational(1,2)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A ribbon is $\\frac{5}{2}$ metres long. How many $\\frac{1}{2}$-metre pieces can you cut?"
+    }
+  ],
+  "verified": true
+}

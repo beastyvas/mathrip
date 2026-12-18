@@ -1,0 +1,356 @@
+{
+  "skillId": "integers-add-subtract",
+  "title": "Walking the number line",
+  "objective": "Add and subtract positive and negative integers by thinking of moves on a number line.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "integers-add-subtract-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2",
+          "feedback": "That is $5 - 3$. The lift started at $3$ and went *down* $5$, past ground level."
+        },
+        {
+          "value": "8",
+          "feedback": "Going down means subtracting: $3 - 5$, not $3 + 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Floor $-2$: two below ground.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Count down from $3$ one floor at a time: $2, 1, 0, \\dots$",
+        "After $3$ floors down you reach $0$. Two more floors down."
+      ],
+      "explanation": "Down $3$ floors reaches $0$, then $2$ more reaches $-2$. So $3 - 5 = -2$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-2",
+        "tolerance": null,
+        "sympy": "3 - 5"
+      },
+      "type": "numericInput",
+      "prompt": "A lift starts on floor $3$. It goes down $5$ floors. Which floor is it on now? (Floors below ground are negative.)"
+    },
+    {
+      "id": "integers-add-subtract-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Think of every integer as a **position** on a number line, and adding as a **move**.\n\nAdding a positive number moves right. Adding a negative number moves left."
+    },
+    {
+      "id": "integers-add-subtract-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-11",
+          "feedback": "You moved left. Adding $+7$ moves **right** $7$ from $-4$."
+        },
+        {
+          "value": "-3",
+          "feedback": "Check the sign: from $-4$, moving right $7$ passes $0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Start at $-4$ and move $7$ steps to the right.",
+        "Four steps right gets you to $0$. Three more steps?"
+      ],
+      "explanation": "From $-4$, four steps right reach $0$, three more reach $3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "-4 + 7"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $-4 + 7$."
+    },
+    {
+      "id": "integers-add-subtract-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-3",
+          "feedback": "Adding a negative moves **left**, further from zero, so the size grows."
+        },
+        {
+          "value": "9",
+          "feedback": "Both numbers are negative, so the sum is negative."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Adding $-3$ means moving $3$ steps left.",
+        "From $-6$, three steps left is $-9$ or $-3$?"
+      ],
+      "explanation": "Two moves to the left: $6$ then $3$ more. Total $-9$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-9",
+        "tolerance": null,
+        "sympy": "-6 + (-3)"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $-6 + (-3)$."
+    },
+    {
+      "id": "integers-add-subtract-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Subtracting is the same as **adding the opposite**:\n\n$$a - b = a + (-b)$$\n\nSo $5 - 8 = 5 + (-8)$."
+    },
+    {
+      "id": "integers-add-subtract-s06",
+      "choices": [
+        {
+          "text": "$2 + 6$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$2 + (-6)$",
+          "isCorrect": false,
+          "feedback": "That keeps $-6$. Subtracting means adding the **opposite** of $-6$."
+        },
+        {
+          "text": "$-2 + 6$",
+          "isCorrect": false,
+          "feedback": "The first number stays $2$; only the subtracted number flips."
+        },
+        {
+          "text": "$2 - 6$",
+          "isCorrect": false,
+          "feedback": "Subtracting $-6$ is not the same as subtracting $6$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What is the opposite of $-6$?",
+        "$a - b = a + (\\text{opposite of } b)$, and the opposite of $-6$ is $6$."
+      ],
+      "explanation": "Subtracting $-6$ means adding its opposite, $6$. So $2 - (-6) = 2 + 6 = 8$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which sum means the same as $2 - (-6)$?"
+    },
+    {
+      "id": "integers-add-subtract-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-4",
+          "feedback": "That is $2 - 6$. Subtracting a negative flips to adding."
+        },
+        {
+          "value": "4",
+          "feedback": "Rewrite it first: $2 - (-6) = 2 + 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rewrite as adding the opposite.",
+        "$2 + 6 = ?$"
+      ],
+      "explanation": "$2 - (-6) = 2 + 6 = 8$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "2 - (-6)"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $2 - (-6)$."
+    },
+    {
+      "id": "integers-add-subtract-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-1",
+          "feedback": "That is $-5 + 4$. Subtracting $4$ moves left."
+        },
+        {
+          "value": "1",
+          "feedback": "Subtracting a positive moves left from $-5$, further below zero."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rewrite: $-5 - 4 = -5 + (-4)$.",
+        "Two moves left: $5$ and then $4$ more."
+      ],
+      "explanation": "$-5 - 4 = -5 + (-4) = -9$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-9",
+        "tolerance": null,
+        "sympy": "-5 - 4"
+      },
+      "type": "numericInput",
+      "prompt": "Compute $-5 - 4$."
+    },
+    {
+      "id": "integers-add-subtract-s09",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "Try $a = 5, b = 2$: $5 - 2 = 3$ but $2 - 5 = -3$."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right: they are opposites of each other."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Test it with small numbers, like $5$ and $2$.",
+        "$5 - 2 = 3$. What is $2 - 5$?"
+      ],
+      "explanation": "$a - b$ and $b - a$ are opposites: $5 - 2 = 3$ while $2 - 5 = -3$. They match only when $a = b$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $a - b$ and $b - a$ always give the same answer."
+    },
+    {
+      "id": "integers-add-subtract-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-19",
+          "feedback": "Rising means adding: $-8 + 11$, a move to the right."
+        },
+        {
+          "value": "-3",
+          "feedback": "From $-8$, eight degrees up reaches $0$, then $3$ more."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rising $11$ degrees means adding $11$.",
+        "$-8 + 8 = 0$, and $3$ is left over."
+      ],
+      "explanation": "$-8 + 11 = 3$ degrees.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "-8 + 11"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** At dawn the temperature is $-8$ degrees. By noon it has risen $11$ degrees. What is the noon temperature?"
+    },
+    {
+      "id": "integers-add-subtract-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-16",
+          "feedback": "Subtracting $-12$ means adding $12$: $-4 + 12$."
+        },
+        {
+          "value": "16",
+          "feedback": "The distance between $-12$ and $-4$ is less than $12$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rewrite as $-4 + 12$.",
+        "From $-4$, four steps right is $0$; eight steps are left over."
+      ],
+      "explanation": "$-4 - (-12) = -4 + 12 = 8$ metres.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "-4 - (-12)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A diver is at $-12$ m. A fish swims at $-4$ m. How many metres higher is the fish than the diver? (Compute $-4 - (-12)$.)"
+    }
+  ],
+  "verified": true
+}
