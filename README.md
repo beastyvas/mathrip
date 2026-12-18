@@ -32,6 +32,8 @@ Unit 1 lessons are hand-written in `pipeline/lessons_src/unit1.py`.
 
 The placement test pool (one item per skill) is written in `pipeline/placement_src.py`. Regenerate it with `python pipeline/placement_src.py`, then check it with `python pipeline/verify.py --problems`.
 
+Review problems (four difficulty levels per skill) are generated from templates in `pipeline/pools_src.py` into `content/problems/review.json`: run `python pipeline/pools_src.py`, then `python pipeline/verify.py --problems`.
+
 ## Deploy
 
 Vercel builds every push (`vercel.json`). On the iPhone: open the site in Safari, then Share > Add to Home Screen.

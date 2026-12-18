@@ -1,7 +1,8 @@
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "../db/db";
-import { completeLesson, currentStreak, exportProgress, importProgress, recordAttempt } from "./progress";
+import { completeLesson, currentStreak, exportProgress, finishReviewSession, importProgress, recordAttempt, reviewsDue, saveUnitReview, savePlacement, streakState, unitReviewBest } from "./progress";
+import { Rating } from "./srs";
 
 beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()));
@@ -41,5 +42,63 @@ describe("progress", () => {
 
   it("rejects files that aren't backups", async () => {
     await expect(importProgress({ hello: 1 })).rejects.toThrow("isn't an Axiom progress backup");
+  });
+});
+
+describe("review scheduling", () => {
+  const perf = { accuracy: 2 / 9, hintsUsed: 0, items: 9, durationMs: 90_000 };
+
+  it("schedules a skill when its lesson is completed", async () => {
+    await completeLesson("order-of-operations", perf.accuracy, 1000, perf);
+    const st = await db.skillStates.get("order-of-operations");
+    expect(st).toBeDefined();
+    expect(st!.difficulty).toBe(2);
+    expect(st!.due).toBeGreaterThan(Date.now());
+    expect(await db.reviewLogs.count()).toBe(1);
+  });
+
+  it("counts due skills that have review problems", async () => {
+    await completeLesson("order-of-operations", 1, 1000, { ...perf, accuracy: 1 });
+    expect(await reviewsDue()).toBe(0);
+    expect(await reviewsDue(Date.now() + 400 * 86_400_000)).toBe(1);
+  });
+
+  it("finishes a review session: levels, ratings, a charge", async () => {
+    await completeLesson("order-of-operations", 1, 1000, { ...perf, accuracy: 1 });
+    const a = { skillId: "order-of-operations", problemId: "p", difficulty: 3, hintsUsed: 0, ms: 5000 };
+    const ratings = await finishReviewSession([
+      { ...a, correct: true },
+      { ...a, correct: true },
+      { ...a, correct: true },
+    ]);
+    expect(ratings.get("order-of-operations")).toBe(Rating.Easy);
+    const st = await db.skillStates.get("order-of-operations");
+    expect(st!.difficulty).toBe(4);
+    expect(st!.run).toBe(1);
+    expect((await streakState()).charges).toBe(1);
+  });
+
+  it("drops a level on misses and rates Again", async () => {
+    await completeLesson("order-of-operations", 1, 1000, { ...perf, accuracy: 1 });
+    const a = { skillId: "order-of-operations", problemId: "p", difficulty: 3, hintsUsed: 0, ms: 5000 };
+    const ratings = await finishReviewSession([
+      { ...a, correct: false },
+      { ...a, correct: false },
+      { ...a, correct: true },
+    ]);
+    expect(ratings.get("order-of-operations")).toBe(Rating.Again);
+    expect((await db.skillStates.get("order-of-operations"))!.difficulty).toBe(1);
+  });
+
+  it("puts known placement skills with problems into review", async () => {
+    await savePlacement({ known: ["integers-add-subtract", "slope"], unknown: [], answers: [] });
+    expect(await db.skillStates.get("integers-add-subtract")).toBeDefined();
+    expect(await db.skillStates.get("slope")).toBeUndefined();
+  });
+
+  it("keeps the best unit review score", async () => {
+    await saveUnitReview("u1", 0.7, []);
+    await saveUnitReview("u1", 0.9, []);
+    expect((await unitReviewBest()).get("u1")).toBe(0.9);
   });
 });

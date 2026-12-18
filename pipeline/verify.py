@@ -317,7 +317,8 @@ def run_katex(results: list[Result]) -> None:
         r.errors.append(f"{where}: KaTeX error in {tex!r}: {fail['error']}")
 
 
-def build_course(skills: dict, verified_ids: set[str]) -> dict:
+def build_course(skills: dict, verified_ids: set[str], review_ids: set[str] | None = None) -> dict:
+    review_ids = review_ids or set()
     return {
         "id": skills["course"]["id"],
         "title": skills["course"]["title"],
@@ -327,7 +328,8 @@ def build_course(skills: dict, verified_ids: set[str]) -> dict:
         ],
         "skills": [
             {"id": s["id"], "name": s["name"], "prerequisites": s.get("prerequisites", []),
-             "ccss": s.get("ccss"), "hasLesson": s["id"] in verified_ids}
+             "ccss": s.get("ccss"), "hasLesson": s["id"] in verified_ids,
+             "hasReview": s["id"] in review_ids}
             for s in skills["skills"]
         ],
     }
@@ -397,7 +399,12 @@ def main() -> int:
     verified = {json.loads(p.read_text(encoding="utf-8"))["skillId"]
                 for p in CONTENT.glob("*.json") if p.name != "course.json"
                 and json.loads(p.read_text(encoding="utf-8")).get("verified")}
-    write_json(CONTENT / "course.json", build_course(skills, verified))
+    review_file = PROBLEMS / "review.json"
+    review_ids = set()
+    if review_file.exists():
+        review_ids = {p["skillId"] for p in json.loads(review_file.read_text(encoding="utf-8"))["problems"]
+                      if p.get("verified")}
+    write_json(CONTENT / "course.json", build_course(skills, verified, review_ids))
 
     passed = sum(r.ok for r in results)
     lines.insert(2, f"Lessons: {passed}/{len(results)} verified.\n")

@@ -15,6 +15,7 @@ function loaderFor(skillId: string) {
 
 const cache = new Map<string, Lesson>();
 let placementItems: Problem[] | null = null;
+let reviewItems: Problem[] | null = null;
 
 export const ContentStore = {
   course,
@@ -37,6 +38,16 @@ export const ContentStore = {
     if (lesson.verified !== true) throw new Error(`Lesson ${skillId} is not verified`);
     cache.set(skillId, lesson);
     return lesson;
+  },
+  hasReview(skillId: string): boolean {
+    return !!skillById.get(skillId)?.hasReview;
+  },
+  /** Review problems for every skill that has them. Only verified items are used. */
+  async reviewPool(): Promise<Problem[]> {
+    if (reviewItems) return reviewItems;
+    const pool = ProblemPoolSchema.parse((await import("../../content/problems/review.json")).default);
+    reviewItems = pool.problems.filter((p) => p.verified === true);
+    return reviewItems;
   },
   /** Placement items, one per skill. Only verified items are used. */
   async placement(): Promise<Problem[]> {

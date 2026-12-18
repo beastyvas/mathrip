@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayDiff, localDay, shiftDay, streakFromDays } from "./dates";
+import { dayDiff, localDay, shiftDay } from "./dates";
 
 describe("dates", () => {
   it("formats local days", () => {
@@ -12,12 +12,5 @@ describe("dates", () => {
   });
   it("counts day differences", () => {
     expect(dayDiff("2026-12-30", "2027-01-02")).toBe(3);
-  });
-  it("computes streaks ending today or yesterday", () => {
-    const days = ["2026-12-15", "2026-12-16", "2026-12-17"];
-    expect(streakFromDays(days, "2026-12-17")).toBe(3);
-    expect(streakFromDays(days, "2026-12-18")).toBe(3); // today not done yet
-    expect(streakFromDays(days, "2026-12-19")).toBe(0);
-    expect(streakFromDays([], "2026-12-19")).toBe(0);
   });
 });

@@ -33,3 +33,11 @@ describe("placement", () => {
     expect([...s.values()]).toEqual(["available", "placed", "placed", "soon"]);
   });
 });
+
+describe("unit gating", () => {
+  it("keeps the frontier locked inside a closed unit", () => {
+    const s = tileStatuses(ordered, has, new Set(["a", "b"]), new Set(), new Set(["c", "d"]));
+    expect([...s.values()]).toEqual(["done", "done", "locked", "soon"]);
+    expect(nextLesson(ordered, s)).toBeUndefined();
+  });
+});

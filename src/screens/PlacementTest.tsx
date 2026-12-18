@@ -53,7 +53,9 @@ export function PlacementTest({ onExit, onDone }: { onExit: () => void; onDone: 
 
   function finish(final: PlacementState) {
     const r = placementResult(final, ordered);
-    void savePlacement({ known: r.known, unknown: r.unknown, answers: final.answers });
+    void savePlacement({ known: r.known, unknown: r.unknown, answers: final.answers }, (itemId) =>
+      [...(items?.values() ?? [])].find((p) => p.id === itemId)?.difficulty,
+    );
     sounds.complete();
     setPhase("results");
   }

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "../components/Button";
 import { MathFieldContext } from "../components/MathInput";
 import { MathKeypad } from "../components/MathKeypad";
-import { MathText } from "../components/MathText";
+import { FeedbackSheet, Hints } from "../components/StepChrome";
 import { ContentStore } from "../content/store";
 import type { Lesson } from "../content/types";
 import { graders, isGradable, type GradeResult } from "../graders";
@@ -147,73 +147,19 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
               <StepView step={step} value={value} onChange={setValue} result={result} />
             </div>
 
-            {gradable && step.hints.length > 0 && (
-              <div className="mt-5 space-y-2">
-                {step.hints.slice(0, hintsShown).map((h, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="rounded-2xl bg-accent/10 px-4 py-3 text-[16px]"
-                  >
-                    <MathText text={h} />
-                  </motion.div>
-                ))}
-                {hintsShown < step.hints.length && !finished && (
-                  <button
-                    type="button"
-                    data-testid="hint"
-                    onClick={() => setHintsShown(hintsShown + 1)}
-                    className="min-h-[44px] rounded-full px-4 font-round text-[16px] font-semibold text-accent"
-                  >
-                    {hintsShown === 0 ? "Hint" : "Another hint"}
-                  </button>
-                )}
-              </div>
-            )}
+            {gradable && <Hints hints={step.hints} shown={hintsShown} onMore={() => setHintsShown(hintsShown + 1)} locked={finished} />}
           </motion.div>
         </AnimatePresence>
       </div>
 
       <footer className="safe-bottom relative z-10">
-        <AnimatePresence>
-          {result && (
-            <motion.section
-              key="sheet"
-              role="status"
-              aria-live="polite"
-              data-testid="feedback"
-              data-correct={result.correct}
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", stiffness: 420, damping: 38 }}
-              className={`absolute inset-x-0 bottom-0 min-h-full rounded-t-3xl px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[0_-8px_24px_rgba(15,20,36,0.08)] ${result.correct ? "bg-good-wash" : "bg-miss-wash"}`}
-            >
-              <div className="mx-auto max-w-xl">
-                <h2 className={`font-round text-[22px] font-bold ${result.correct ? "text-good" : "text-miss"}`}>
-                  {result.correct ? "Correct" : failedOut ? "Let's look at it" : "Not quite"}
-                </h2>
-                {result.feedback && !isBareVerdict(result.feedback) && <MathText text={result.feedback} className="mt-1 text-[16px]" />}
-                {showWhy ? (
-                  <div className="mt-3 max-h-[30dvh] overflow-y-auto rounded-2xl bg-sheet/70 p-3 text-[16px]" data-testid="explanation">
-                    <MathText text={step.explanation} />
-                  </div>
-                ) : (
-                  step.explanation && (
-                    <button
-                      type="button"
-                      onClick={() => setShowWhy(true)}
-                      className="mt-2 min-h-[44px] font-round text-[16px] font-semibold text-ink-soft underline underline-offset-4"
-                    >
-                      Why?
-                    </button>
-                  )
-                )}
-              </div>
-            </motion.section>
-          )}
-        </AnimatePresence>
+        <FeedbackSheet
+          result={result}
+          title={result?.correct ? "Correct" : failedOut ? "Let's look at it" : "Not quite"}
+          explanation={step.explanation}
+          showWhy={showWhy}
+          onWhy={() => setShowWhy(true)}
+        />
         <div className="relative mx-auto max-w-xl px-4 pb-4 pt-3">
           {keypad && (
             <div className={`mb-3 ${result ? "invisible" : ""}`} aria-hidden={!!result}>
@@ -234,11 +180,6 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
     </Shell>
     </MathFieldContext.Provider>
   );
-}
-
-/** "Correct!" under a "Correct" heading says nothing new. */
-function isBareVerdict(text: string): boolean {
-  return /^(correct|right|yes|nice|great|exactly|not quite|incorrect|no)[.!]*$/i.test(text.trim());
 }
 
 export function reducedMotion(): boolean {

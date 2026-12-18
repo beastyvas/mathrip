@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { ContentStore } from "../content/store";
+import type { UnitGate } from "../lib/gating";
 import type { TileStatus } from "../lib/path";
 import { useCourseProgress } from "../lib/useProgress";
 
@@ -8,8 +9,8 @@ const ROW = 92;
 // Lessons are plotted as points on a gently rising line across the grid.
 const X = [0.22, 0.42, 0.62, 0.78, 0.6, 0.38];
 
-export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => void }) {
-  const { statuses, next: current } = useCourseProgress();
+export function Learn({ onOpenLesson, onOpenUnitReview }: { onOpenLesson: (skillId: string) => void; onOpenUnitReview: (unitId: string) => void }) {
+  const { statuses, next: current, gates } = useCourseProgress();
   const { course } = ContentStore;
   const [ahead, setAhead] = useState<string | null>(null);
 
@@ -24,6 +25,7 @@ export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => voi
             <h2 id={`unit-${unit.id}`} className="font-round text-[20px] font-semibold">
               {unit.title}
             </h2>
+            <UnitGateNote gate={gates.get(unit.id)} hasLessons={unit.skills.some((id) => ContentStore.hasLesson(id))} onReview={onOpenUnitReview} />
             <div className="relative mt-2" style={{ height }}>
               <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden="true">
                 <polyline
@@ -71,6 +73,7 @@ export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => voi
             key="skip"
             name={ContentStore.skill(ahead)!.name}
             current={current?.name}
+            unitClosed={ContentStore.course.units.some((u) => u.skills.includes(ahead) && gates.get(u.id)?.open === false)}
             onStart={() => {
               const id = ahead;
               setAhead(null);
@@ -84,7 +87,38 @@ export function Learn({ onOpenLesson }: { onOpenLesson: (skillId: string) => voi
   );
 }
 
-function SkipAhead({ name, current, onStart, onClose }: { name: string; current?: string; onStart: () => void; onClose: () => void }) {
+function UnitGateNote({ gate, hasLessons, onReview }: { gate: UnitGate | undefined; hasLessons: boolean; onReview: (unitId: string) => void }) {
+  if (!gate || gate.open || !hasLessons) return null;
+  const names = gate.missing.map((id) => ContentStore.skill(id)?.name ?? id);
+  const prev = ContentStore.course.units.find((u) => u.id === gate.previousUnitId);
+  return (
+    <div className="mt-2 rounded-2xl bg-sheet p-4 text-[15px] ring-1 ring-grid" data-testid={`unit-gate-${gate.unitId}`}>
+      <p className="text-ink-soft">
+        Opens when you've mastered {names.length <= 2 ? names.join(" and ") : `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`} in review
+        {prev ? `, or score 85% on the ${prev.title} unit review` : ""}.
+      </p>
+      {prev && (
+        <button type="button" onClick={() => onReview(prev.id)} className="mt-2 min-h-[44px] font-round font-semibold text-accent">
+          Take the unit review
+        </button>
+      )}
+    </div>
+  );
+}
+
+function SkipAhead({
+  name,
+  current,
+  unitClosed,
+  onStart,
+  onClose,
+}: {
+  name: string;
+  current?: string;
+  unitClosed: boolean;
+  onStart: () => void;
+  onClose: () => void;
+}) {
   return (
     <motion.div className="fixed inset-0 z-40 flex items-end" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <button type="button" aria-label="Close" className="absolute inset-0 bg-black/30" onClick={onClose} />
@@ -101,8 +135,12 @@ function SkipAhead({ name, current, onStart, onClose }: { name: string; current?
       >
         <h2 id="skip-title" className="font-round text-[22px] font-semibold">Skip ahead to {name}?</h2>
         <p className="mt-2 text-[16px] text-ink-soft">
-          {current ? `It builds on earlier lessons, starting with ${current}.` : "It builds on earlier lessons."} You can jump in now
-          and go back if it gets rough.
+          {unitClosed
+            ? "This unit opens once the one before it is solid in review."
+            : current
+              ? `It builds on earlier lessons, starting with ${current}.`
+              : "It builds on earlier lessons."}{" "}
+          You can jump in now and go back if it gets rough.
         </p>
         <div className="mt-5 flex flex-col gap-2 pb-4">
           <button type="button" data-testid="skip-ahead-start" onClick={onStart} className="h-12 rounded-2xl bg-accent font-semibold text-accent-ink active:opacity-80">

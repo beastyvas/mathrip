@@ -63,6 +63,8 @@ export const SkillSchema = z.object({
   prerequisites: z.array(z.string()),
   ccss: z.string().nullable().optional(),
   hasLesson: z.boolean(),
+  /** Has verified review problems (content/problems/review.json). */
+  hasReview: z.boolean().optional(),
 });
 
 export const UnitSchema = z.object({ id: z.string(), title: z.string(), skills: z.array(z.string()) });
