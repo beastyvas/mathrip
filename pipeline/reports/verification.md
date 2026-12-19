@@ -61,3 +61,5 @@ Lessons: 30/30 verified.
 ## PASS variables-both-sides (8 steps, 7 gradable, 75 math strings)
 
 ## PASS variables-expressions (10 steps, 8 gradable, 122 math strings)
+
+## Problems: 510/510 pass

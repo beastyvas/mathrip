@@ -32,7 +32,7 @@ Lessons are hand-written in `pipeline/lessons_src/unit1.py` … `unit6.py` (run 
 
 The placement test pool (one item per skill) is written in `pipeline/placement_src.py`. Regenerate it with `python pipeline/placement_src.py`, then check it with `python pipeline/verify.py --problems`.
 
-Review problems (four difficulty levels per skill) are generated from templates in `pipeline/pools_src.py` into `content/problems/review.json`: run `python pipeline/pools_src.py`, then `python pipeline/verify.py --problems`.
+Review problems (four difficulty levels, four problems each, for every skill) are generated from templates in `pipeline/pools_src.py` (unit 1) and `pipeline/pools_more.py` (units 2–6) into `content/problems/review.json`: run `python pipeline/pools_src.py`, then `python pipeline/verify.py --problems`.
 
 Pictures (number lines, sign trackers, boxed order-of-operations steps, fraction bars, percent bars) are never written by hand: `verify.py` derives each step's `visual` from its SymPy answer with `pipeline/visuals.py` and checks that the picture lands on the answer. Sanity checks: `python pipeline/test_visuals.py`.
 

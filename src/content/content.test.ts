@@ -31,6 +31,22 @@ describe("bundled content", () => {
       expectKeyAccepted(p.step);
     }
   });
+
+  it("review problems cover every lesson skill at all four levels, and grade their own keys as correct", () => {
+    const course = CourseSchema.parse(JSON.parse(readFileSync(join(dir, "course.json"), "utf8")));
+    const pool = ProblemPoolSchema.parse(JSON.parse(readFileSync(join(dir, "problems/review.json"), "utf8")));
+    for (const s of course.skills.filter((k) => k.hasLesson)) {
+      expect(s.hasReview, s.id).toBe(true);
+      const levels = new Set(pool.problems.filter((p) => p.skillId === s.id).map((p) => p.difficulty));
+      expect([...levels].sort(), s.id).toEqual([1, 2, 3, 4]);
+    }
+    expect(new Set(pool.problems.map((p) => p.id)).size).toBe(pool.problems.length);
+    for (const p of pool.problems) {
+      expect(p.verified, p.id).toBe(true);
+      expect(SUPPORTED_TYPES).toContain(p.step.type);
+      expectKeyAccepted(p.step);
+    }
+  });
 });
 
 /** The app's own grader must accept the verified key (catches SymPy/TS syntax drift). */

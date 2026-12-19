@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import math
 import random
+import re
 import sys
+
+import sympy
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -18,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from authoring import Lesson  # noqa: E402
 from common import PROBLEMS, write_json  # noqa: E402
+from pools_more import GENERATORS_MORE  # noqa: E402
 
 PER_LEVEL = 4
 LEVELS = (1, 2, 3, 4)
@@ -53,6 +57,24 @@ def nz(r: random.Random, lo: int, hi: int) -> int:
             return v
 
 
+ONE_COEF = re.compile(r"(?<![\d.\\a-z])1([xy])\b")
+ZERO_TERM = re.compile(r" [+-] 0(?=\s*(?:[=$,]|\.(?:\s|$)))")
+
+
+def tidy(text: str) -> str:
+    """Generated math text: 1x -> x and drop "+ 0" terms."""
+    return ZERO_TERM.sub("", ONE_COEF.sub(r"\1", text))
+
+
+def tidy_step(step: dict) -> dict:
+    step["prompt"] = tidy(step["prompt"])
+    step["explanation"] = tidy(step["explanation"])
+    step["hints"] = [tidy(h) for h in step["hints"]]
+    for w in step.get("commonWrongAnswers") or []:
+        w["feedback"] = tidy(w["feedback"])
+    return step
+
+
 class Pool:
     def __init__(self) -> None:
         self.items: list[tuple[str, int, dict]] = []
@@ -67,7 +89,40 @@ class Pool:
         dedup = {w: fb for w, fb in wrong}
         L = Lesson(skill, "review", "review")
         L.num(prompt, value, sympy, list(dedup.items()), hints, explanation)
-        self.items.append((skill, level, L.steps[0]))
+        self.items.append((skill, level, tidy_step(L.steps[0])))
+        return True
+
+    def num(self, skill, level, prompt, value, sympy, wrong, hints, explanation, equation=None) -> bool:
+        """Numeric item; value may be a Fraction. equation: an expression in x equal to 0 at the answer."""
+        if (skill, prompt) in self.seen:
+            return False
+        self.seen.add((skill, prompt))
+        value = ftext(F(value))
+        dedup = {}
+        for w, fb in wrong:
+            w = ftext(F(w))
+            if F(w) != F(value):
+                dedup.setdefault(w, fb)
+        L = Lesson(skill, "review", "review")
+        L.num(prompt, value, sympy, list(dedup.items()), hints, explanation, equation=equation)
+        self.items.append((skill, level, tidy_step(L.steps[0])))
+        return True
+
+    def expr(self, skill, level, prompt, value, sympy_src, wrong, hints, explanation, form=None) -> bool:
+        """Algebraic item in SymPy syntax (variables x and y, which the keypad has)."""
+        if (skill, prompt) in self.seen:
+            return False
+        self.seen.add((skill, prompt))
+        key = sympy.sympify(value)
+        value = str(key)  # tidy "(12)*x + (6)" -> "12*x + 6"
+        dedup = {}
+        for w, fb in wrong:
+            wv = sympy.sympify(w)
+            if sympy.simplify(wv - key) != 0:
+                dedup.setdefault(str(wv), fb)
+        L = Lesson(skill, "review", "review")
+        L.expr(prompt, value, sympy_src, list(dedup.items()), hints, explanation, form=form)
+        self.items.append((skill, level, tidy_step(L.steps[0])))
         return True
 
 
@@ -277,7 +332,7 @@ def decimals(p: Pool, r: random.Random, level: int) -> bool:
                  f"${pct}\\%$ of ${price}$ is ${dec(price * F(pct, 100))}$, so the price is ${price} - {dec(price * F(pct, 100))} = {dec(v)}$.")
 
 
-GENERATORS = [int_add, int_mul, ooo, fractions, decimals]
+GENERATORS = [int_add, int_mul, ooo, fractions, decimals, *GENERATORS_MORE]
 
 
 def build() -> list[dict]:

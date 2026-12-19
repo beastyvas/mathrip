@@ -91,9 +91,9 @@ describe("review scheduling", () => {
   });
 
   it("puts known placement skills with problems into review", async () => {
-    await savePlacement({ known: ["integers-add-subtract", "slope"], unknown: [], answers: [] });
+    await savePlacement({ known: ["integers-add-subtract", "no-such-skill"], unknown: [], answers: [] });
     expect(await db.skillStates.get("integers-add-subtract")).toBeDefined();
-    expect(await db.skillStates.get("slope")).toBeUndefined();
+    expect(await db.skillStates.get("no-such-skill")).toBeUndefined();
   });
 
   it("keeps the best unit review score", async () => {
@@ -107,7 +107,7 @@ describe("backfill", () => {
   it("schedules lessons finished before review existed, once", async () => {
     const finished = Date.now() - 5 * 86_400_000;
     await db.lessonProgress.put({ skillId: "order-of-operations", status: "done", bestAccuracy: 2 / 9, completions: 1, lastCompletedAt: finished, lastDurationMs: 1 });
-    await db.lessonProgress.put({ skillId: "slope", status: "done", bestAccuracy: 1, completions: 1, lastCompletedAt: finished, lastDurationMs: 1 });
+    await db.lessonProgress.put({ skillId: "no-such-skill", status: "done", bestAccuracy: 1, completions: 1, lastCompletedAt: finished, lastDurationMs: 1 });
     expect(await backfillSkillStates()).toBe(1);
     expect(await backfillSkillStates()).toBe(0);
     const st = await db.skillStates.get("order-of-operations");

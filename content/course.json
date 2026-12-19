@@ -126,7 +126,7 @@
       ],
       "ccss": "6.EE.A.2",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "evaluate-expressions",
@@ -136,7 +136,7 @@
       ],
       "ccss": "6.EE.A.2c",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "combine-like-terms",
@@ -146,7 +146,7 @@
       ],
       "ccss": "7.EE.A.1",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "distributive-property",
@@ -156,7 +156,7 @@
       ],
       "ccss": "6.EE.A.3",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "simplify-expressions",
@@ -166,7 +166,7 @@
       ],
       "ccss": "7.EE.A.1",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "one-step-add-subtract",
@@ -176,7 +176,7 @@
       ],
       "ccss": "6.EE.B.7",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "one-step-multiply-divide",
@@ -186,7 +186,7 @@
       ],
       "ccss": "6.EE.B.7",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "two-step-equations",
@@ -196,7 +196,7 @@
       ],
       "ccss": "7.EE.B.4a",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "multi-step-equations",
@@ -207,7 +207,7 @@
       ],
       "ccss": "8.EE.C.7b",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "variables-both-sides",
@@ -217,7 +217,7 @@
       ],
       "ccss": "8.EE.C.7b",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "literal-equations",
@@ -227,7 +227,7 @@
       ],
       "ccss": "A-CED.A.4",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "inequality-notation",
@@ -237,7 +237,7 @@
       ],
       "ccss": "6.EE.B.8",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "solve-linear-inequalities",
@@ -248,7 +248,7 @@
       ],
       "ccss": "7.EE.B.4b",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "compound-inequalities",
@@ -258,7 +258,7 @@
       ],
       "ccss": "A-REI.B.3",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "coordinate-plane",
@@ -268,7 +268,7 @@
       ],
       "ccss": "6.NS.C.8",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "graph-by-points",
@@ -279,7 +279,7 @@
       ],
       "ccss": "8.F.A.3",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "intercepts",
@@ -290,7 +290,7 @@
       ],
       "ccss": "F-IF.B.4",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "slope",
@@ -301,7 +301,7 @@
       ],
       "ccss": "8.EE.B.6",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "slope-intercept-form",
@@ -312,7 +312,7 @@
       ],
       "ccss": "8.F.A.3",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "point-slope-form",
@@ -322,7 +322,7 @@
       ],
       "ccss": "F-LE.A.2",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "parallel-perpendicular",
@@ -332,7 +332,7 @@
       ],
       "ccss": "G-GPE.B.5",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "systems-by-graphing",
@@ -342,7 +342,7 @@
       ],
       "ccss": "8.EE.C.8a",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "systems-by-substitution",
@@ -353,7 +353,7 @@
       ],
       "ccss": "8.EE.C.8b",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "systems-by-elimination",
@@ -363,7 +363,7 @@
       ],
       "ccss": "A-REI.C.5",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     },
     {
       "id": "systems-applications",
@@ -373,7 +373,7 @@
       ],
       "ccss": "8.EE.C.8c",
       "hasLesson": true,
-      "hasReview": false
+      "hasReview": true
     }
   ]
 }
