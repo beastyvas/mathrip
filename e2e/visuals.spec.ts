@@ -78,5 +78,6 @@ test("theme setting overrides the phone and sources are listed", async ({ page }
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.getByTestId("sources").locator("li")).toHaveCount(5);
+  const course = JSON.parse(readFileSync("content/course.json", "utf8")) as { skills: { hasLesson: boolean }[] };
+  await expect(page.getByTestId("sources").locator("li")).toHaveCount(course.skills.filter((s) => s.hasLesson).length);
 });

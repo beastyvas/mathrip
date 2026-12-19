@@ -1,8 +1,14 @@
 # Verification report
 
-Lessons: 5/5 verified.
+Lessons: 10/10 verified.
+
+## PASS combine-like-terms (10 steps, 9 gradable, 94 math strings)
 
 ## PASS decimals-percents (11 steps, 9 gradable, 97 math strings)
+
+## PASS distributive-property (10 steps, 8 gradable, 74 math strings)
+
+## PASS evaluate-expressions (10 steps, 9 gradable, 95 math strings)
 
 ## PASS fractions-operations (12 steps, 9 gradable, 76 math strings)
 
@@ -12,4 +18,6 @@ Lessons: 5/5 verified.
 
 ## PASS order-of-operations (12 steps, 10 gradable, 116 math strings)
 
-## Problems: 110/110 pass
+## PASS simplify-expressions (10 steps, 9 gradable, 85 math strings)
+
+## PASS variables-expressions (10 steps, 8 gradable, 122 math strings)

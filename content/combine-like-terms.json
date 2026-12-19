@@ -1,0 +1,354 @@
+{
+  "skillId": "combine-like-terms",
+  "title": "Like with like",
+  "objective": "Simplify expressions by adding and subtracting terms that have the same variable part.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "combine-like-terms-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "10",
+          "feedback": "Pears aren't apples. Count only the apples."
+        },
+        {
+          "value": "5",
+          "feedback": "You had $3$ apples already."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Apples: $3$ and $5$.",
+        "Leave the pears out."
+      ],
+      "explanation": "$3 + 5 = 8$ apples. The pears stay separate.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "3 + 5"
+      },
+      "type": "numericInput",
+      "prompt": "You have $3$ apples, then get $5$ apples and $2$ pears. How many apples do you have?"
+    },
+    {
+      "id": "combine-like-terms-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Like terms** have exactly the same variable part: $3x$ and $5x$ are like terms; $3x$ and $2y$ are not, and neither are $x$ and $x^2$.\n\nCombine like terms by adding their numbers (**coefficients**): $3x + 5x = 8x$."
+    },
+    {
+      "id": "combine-like-terms-s03",
+      "choices": [
+        {
+          "text": "$4x$ and $-7x$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$4x$ and $4y$",
+          "isCorrect": false,
+          "feedback": "Same number, but different letters: not like terms."
+        },
+        {
+          "text": "$x$ and $x^2$",
+          "isCorrect": false,
+          "feedback": "The powers differ, so these are different kinds of terms."
+        },
+        {
+          "text": "$3$ and $3x$",
+          "isCorrect": false,
+          "feedback": "One has $x$ and one doesn't."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Look only at the letters and powers.",
+        "The numbers in front can be different."
+      ],
+      "explanation": "$4x$ and $-7x$ both have exactly $x$, so they are like terms.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which pair are like terms?"
+    },
+    {
+      "id": "combine-like-terms-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8*x**2",
+          "feedback": "Adding $x$'s doesn't change them into $x^2$: three $x$ plus five $x$ is eight $x$."
+        },
+        {
+          "value": "15*x",
+          "feedback": "Add the coefficients, don't multiply them."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "How many $x$'s altogether?",
+        "$3 + 5 = 8$."
+      ],
+      "explanation": "$3x + 5x = (3 + 5)x = 8x$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "8*x",
+        "tolerance": null,
+        "sympy": "8*x"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $3x + 5x$."
+    },
+    {
+      "id": "combine-like-terms-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5",
+          "feedback": "The $y$ stays: seven $y$ take away two $y$ leaves five $y$."
+        },
+        {
+          "value": "9*y",
+          "feedback": "It's subtraction: $7 - 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$7 - 2 = ?$",
+        "Keep the $y$."
+      ],
+      "explanation": "$7y - 2y = 5y$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*y",
+        "tolerance": null,
+        "sympy": "5*y"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $7y - 2y$."
+    },
+    {
+      "id": "combine-like-terms-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "15*x",
+          "feedback": "$3$ and $6$ have no $x$, so they can't join the $x$ terms."
+        },
+        {
+          "value": "6*x + 3",
+          "feedback": "Add the plain numbers too: $3 + 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Group the $x$ terms: $4x + 2x$.",
+        "Group the numbers: $3 + 6$."
+      ],
+      "explanation": "$x$ terms: $4x + 2x = 6x$. Numbers: $3 + 6 = 9$. Result: $6x + 9$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "6*x + 9",
+        "tolerance": null,
+        "sympy": "6*x + 9"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $4x + 3 + 2x + 6$."
+    },
+    {
+      "id": "combine-like-terms-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2*x - 10",
+          "feedback": "The $+2$ goes with the $-8$: $-8 + 2 = -6$."
+        },
+        {
+          "value": "8*x - 6",
+          "feedback": "The $3x$ is subtracted: $5x - 3x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Each term keeps the sign in front of it.",
+        "$5x - 3x = 2x$ and $-8 + 2 = -6$."
+      ],
+      "explanation": "$5x - 3x = 2x$, and $-8 + 2 = -6$. Result: $2x - 6$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "2*x - 6",
+        "tolerance": null,
+        "sympy": "2*x - 6"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $5x - 8 - 3x + 2$."
+    },
+    {
+      "id": "combine-like-terms-s08",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "They are not like terms, so they can't be combined."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right: different letters stay apart."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Are $2x$ and $3y$ like terms?",
+        "Try $x = 1, y = 1$: $2 + 3 = 5$, but try $x = 2, y = 1$."
+      ],
+      "explanation": "$2x$ and $3y$ have different variables, so $2x + 3y$ is already as simple as it gets.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $2x + 3y$ simplifies to $5xy$."
+    },
+    {
+      "id": "combine-like-terms-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x",
+          "feedback": "That is only two sides. Add all four."
+        },
+        {
+          "value": "4*x**2",
+          "feedback": "Perimeter adds the sides; nothing is multiplied together."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add all four sides.",
+        "$1 + 2 + 1 + 2 = 6$."
+      ],
+      "explanation": "$x + 2x + x + 2x = 6x$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "6*x",
+        "tolerance": null,
+        "sympy": "x + 2*x + x + 2*x"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A rectangle has sides $x$, $2x$, $x$ and $2x$. Write its perimeter, simplified."
+    },
+    {
+      "id": "combine-like-terms-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9*n",
+          "feedback": "The pen isn't a notebook, so its $4$ stays separate."
+        },
+        {
+          "value": "6*n",
+          "feedback": "$3 + 2 = 5$ notebooks; then add the pen."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Notebooks: $3n + 2n$.",
+        "Then add $4$ for the pen."
+      ],
+      "explanation": "$3n + 2n + 4 = 5n + 4$ dollars.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*n + 4",
+        "tolerance": null,
+        "sympy": "3*n + 2*n + 4"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** You buy $3$ notebooks at $n$ dollars and $2$ more notebooks at $n$ dollars, plus a $4$ dollar pen. Write the total, simplified."
+    }
+  ],
+  "verified": true
+}

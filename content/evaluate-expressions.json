@@ -1,0 +1,322 @@
+{
+  "skillId": "evaluate-expressions",
+  "title": "Plug it in",
+  "objective": "Evaluate an expression by replacing each variable with its value, then following order of operations.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "evaluate-expressions-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "59",
+          "feedback": "Replace $x$ with $5$ and add, don't write the digits side by side."
+        },
+        {
+          "value": "4",
+          "feedback": "That is $9 - 5$. The expression adds."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Swap $x$ for $5$.",
+        "$5 + 9 = ?$"
+      ],
+      "explanation": "$x + 9$ becomes $5 + 9 = 14$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "14",
+        "tolerance": null,
+        "sympy": "5 + 9"
+      },
+      "type": "numericInput",
+      "prompt": "If $x = 5$, what is $x + 9$?"
+    },
+    {
+      "id": "evaluate-expressions-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "To **evaluate** an expression, replace each variable with its value, in brackets, then work it out with the order of operations.\n\nFor $3x$ with $x = 4$: $3(4) = 12$, not $34$."
+    },
+    {
+      "id": "evaluate-expressions-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "34",
+          "feedback": "$3x$ means $3$ times $x$, so $3 \\times 4$."
+        },
+        {
+          "value": "7",
+          "feedback": "$3x$ is multiplication, not addition."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Write it as $3(4)$.",
+        "$3 \\times 4 = ?$"
+      ],
+      "explanation": "$3x = 3(4) = 12$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "12",
+        "tolerance": null,
+        "sympy": "3*4"
+      },
+      "type": "numericInput",
+      "prompt": "If $x = 4$, what is $3x$?"
+    },
+    {
+      "id": "evaluate-expressions-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-4",
+          "feedback": "Multiply first: $2 \\times 6 = 12$, then subtract $5$."
+        },
+        {
+          "value": "17",
+          "feedback": "The expression subtracts $5$: $12 - 5$, not $12 + 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2n = 2(6)$.",
+        "$12 - 5 = ?$"
+      ],
+      "explanation": "$2(6) - 5 = 12 - 5 = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "2*6 - 5"
+      },
+      "type": "numericInput",
+      "prompt": "If $n = 6$, what is $2n - 5$?"
+    },
+    {
+      "id": "evaluate-expressions-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-9",
+          "feedback": "Square the whole $-3$: $(-3)(-3)$. Two negatives make a positive."
+        },
+        {
+          "value": "-6",
+          "feedback": "Squaring is multiplying by itself, not by $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Put $-3$ in brackets: $(-3)^2$.",
+        "$(-3) \\times (-3) = ?$"
+      ],
+      "explanation": "$(-3)^2 = (-3)(-3) = 9$. Brackets keep the negative sign with the number.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "9",
+        "tolerance": null,
+        "sympy": "(-3)**2"
+      },
+      "type": "numericInput",
+      "prompt": "If $x = -3$, what is $x^2$?"
+    },
+    {
+      "id": "evaluate-expressions-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "13",
+          "feedback": "$b$ is $-5$, so you add a negative: $8 + (-5)$."
+        },
+        {
+          "value": "-3",
+          "feedback": "$4a = 4 \\times 2 = 8$. Then $8 + (-5)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$4a = 4(2) = 8$.",
+        "$8 + (-5) = ?$"
+      ],
+      "explanation": "$4(2) + (-5) = 8 - 5 = 3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "4*2 + (-5)"
+      },
+      "type": "numericInput",
+      "prompt": "If $a = 2$ and $b = -5$, what is $4a + b$?"
+    },
+    {
+      "id": "evaluate-expressions-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "10",
+          "feedback": "The $2$ multiplies the whole bracket: $2 \\times 7$, not $2 \\times 3 + 4$."
+        },
+        {
+          "value": "11",
+          "feedback": "The $2$ multiplies the $x$ too: $2 \\times (3 + 4)$, not $3 + 2 \\times 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Brackets first: $x + 4 = 7$.",
+        "$2 \\times 7 = ?$"
+      ],
+      "explanation": "$2(3 + 4) = 2(7) = 14$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "14",
+        "tolerance": null,
+        "sympy": "2*(3 + 4)"
+      },
+      "type": "numericInput",
+      "prompt": "If $x = 3$, what is $2(x + 4)$?"
+    },
+    {
+      "id": "evaluate-expressions-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6.67",
+          "feedback": "The fraction bar groups the top: add first, $4 + 8 = 12$, then divide the whole thing by $3$."
+        },
+        {
+          "value": "12",
+          "feedback": "Don't forget to divide by $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The top is $4 + 8$.",
+        "$12 \\div 3 = ?$"
+      ],
+      "explanation": "$\\frac{4 + 8}{3} = \\frac{12}{3} = 4$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "(4 + 8)/3"
+      },
+      "type": "numericInput",
+      "prompt": "If $y = 4$, what is $\\frac{y + 8}{3}$?"
+    },
+    {
+      "id": "evaluate-expressions-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "45",
+          "feedback": "That is $1.8 \\times 25$ alone. Add the $32$."
+        },
+        {
+          "value": "102.6",
+          "feedback": "Multiply first: $1.8 \\times 25 = 45$, then add $32$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$1.8 \\times 25 = 45$.",
+        "$45 + 32 = ?$"
+      ],
+      "explanation": "$1.8(25) + 32 = 45 + 32 = 77$ degrees.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "77",
+        "tolerance": null,
+        "sympy": "Rational(18,10)*25 + 32"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** The temperature in Fahrenheit is $1.8C + 32$. What is it when $C = 25$?"
+    },
+    {
+      "id": "evaluate-expressions-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "225",
+          "feedback": "Square only the $t$: $3^2 = 9$, then times $5$."
+        },
+        {
+          "value": "30",
+          "feedback": "$t^2$ means $3 \\times 3$, not $3 \\times 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$t^2 = 3^2 = 9$.",
+        "$5 \\times 9 = ?$"
+      ],
+      "explanation": "$5(3)^2 = 5 \\times 9 = 45$ metres.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "45",
+        "tolerance": null,
+        "sympy": "5*3**2"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A ball dropped from a height falls $5t^2$ metres in $t$ seconds. How far does it fall in $3$ seconds?"
+    }
+  ],
+  "verified": true
+}

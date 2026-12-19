@@ -125,7 +125,7 @@
         "order-of-operations"
       ],
       "ccss": "6.EE.A.2",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -135,7 +135,7 @@
         "variables-expressions"
       ],
       "ccss": "6.EE.A.2c",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -145,7 +145,7 @@
         "variables-expressions"
       ],
       "ccss": "7.EE.A.1",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -155,7 +155,7 @@
         "combine-like-terms"
       ],
       "ccss": "6.EE.A.3",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -165,7 +165,7 @@
         "distributive-property"
       ],
       "ccss": "7.EE.A.1",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {

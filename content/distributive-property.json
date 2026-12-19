@@ -1,0 +1,337 @@
+{
+  "skillId": "distributive-property",
+  "title": "Share the multiply",
+  "objective": "Use the distributive property to multiply a number into a bracket.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "distributive-property-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "11",
+          "feedback": "Each of the $3$ friends pays $2 + 5$. Multiply by $3$."
+        },
+        {
+          "value": "15",
+          "feedback": "Don't forget the drinks: each friend pays $2 + 5 = 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "One friend pays $2 + 5 = 7$.",
+        "Three friends: $3 \\times 7$."
+      ],
+      "explanation": "$3 \\times (2 + 5) = 3 \\times 7 = 21$. Also $3 \\times 2 + 3 \\times 5 = 6 + 15 = 21$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "21",
+        "tolerance": null,
+        "sympy": "3*(2 + 5)"
+      },
+      "type": "numericInput",
+      "prompt": "Three friends each buy a $2$ dollar drink and a $5$ dollar sandwich. What is the total?"
+    },
+    {
+      "id": "distributive-property-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "That's the **distributive property**: multiplying a sum is the same as multiplying each part.\n\n$$a(b + c) = ab + ac$$\n\nThe number outside reaches **every** term inside."
+    },
+    {
+      "id": "distributive-property-s03",
+      "choices": [
+        {
+          "text": "$4x + 12$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$4x + 3$",
+          "isCorrect": false,
+          "feedback": "The $4$ must multiply the $3$ too."
+        },
+        {
+          "text": "$x + 12$",
+          "isCorrect": false,
+          "feedback": "The $4$ must multiply the $x$ too."
+        },
+        {
+          "text": "$4x + 7$",
+          "isCorrect": false,
+          "feedback": "$4 \\times 3 = 12$, not $4 + 3$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply $4$ by $x$, then $4$ by $3$.",
+        "$4 \\times 3 = 12$."
+      ],
+      "explanation": "$4(x + 3) = 4 \\cdot x + 4 \\cdot 3 = 4x + 12$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which is equal to $4(x + 3)$?"
+    },
+    {
+      "id": "distributive-property-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5*x + 2",
+          "feedback": "The $5$ multiplies the $2$ as well."
+        },
+        {
+          "value": "5*x + 7",
+          "feedback": "Multiply $5 \\times 2$, don't add."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$5 \\times x = 5x$.",
+        "$5 \\times 2 = 10$."
+      ],
+      "explanation": "$5(x + 2) = 5x + 10$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*x + 10",
+        "tolerance": null,
+        "sympy": "5*(x + 2)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $5(x + 2)$."
+    },
+    {
+      "id": "distributive-property-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6*x - 4",
+          "feedback": "The $3$ multiplies the $-4$ too."
+        },
+        {
+          "value": "5*x - 12",
+          "feedback": "$3 \\times 2x = 6x$: multiply the coefficient."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$3 \\times 2x = 6x$.",
+        "$3 \\times (-4) = -12$."
+      ],
+      "explanation": "$3(2x - 4) = 6x - 12$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "6*x - 12",
+        "tolerance": null,
+        "sympy": "3*(2*x - 4)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $3(2x - 4)$."
+    },
+    {
+      "id": "distributive-property-s06",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "A negative outside flips the sign of **every** term inside:\n\n$$-2(x - 5) = -2x + 10$$\n\nbecause $-2 \\times (-5) = +10$."
+    },
+    {
+      "id": "distributive-property-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-2*x - 10",
+          "feedback": "$-2 \\times (-5)$ is positive: two negatives make a positive."
+        },
+        {
+          "value": "-2*x - 5",
+          "feedback": "The $-2$ multiplies the $-5$ too."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$-2 \\times x = -2x$.",
+        "$-2 \\times (-5) = ?$"
+      ],
+      "explanation": "$-2(x - 5) = -2x + 10$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "-2*x + 10",
+        "tolerance": null,
+        "sympy": "-2*(x - 5)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $-2(x - 5)$."
+    },
+    {
+      "id": "distributive-property-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-x + 7",
+          "feedback": "The minus sign reaches the $7$ as well."
+        },
+        {
+          "value": "x - 7",
+          "feedback": "The minus sign reaches the $x$ as well."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$-(x + 7)$ means $-1 \\times (x + 7)$.",
+        "Flip the sign of both terms."
+      ],
+      "explanation": "$-(x + 7) = -x - 7$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "-x - 7",
+        "tolerance": null,
+        "sympy": "-(x + 7)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $-(x + 7)$."
+    },
+    {
+      "id": "distributive-property-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "603",
+          "feedback": "Multiply $6$ by the $3$ too: $6 \\times 3 = 18$."
+        },
+        {
+          "value": "609",
+          "feedback": "$6 \\times 100 = 600$ and $6 \\times 3 = 18$; add them."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$6 \\times 100 = 600$.",
+        "$6 \\times 3 = 18$."
+      ],
+      "explanation": "$6(100 + 3) = 600 + 18 = 618$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "618",
+        "tolerance": null,
+        "sympy": "6*(100 + 3)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Use the distributive property to compute $6 \\times 103$ in your head as $6(100 + 3)$."
+    },
+    {
+      "id": "distributive-property-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4*x + 6",
+          "feedback": "The width multiplies the whole length, including the $6$."
+        },
+        {
+          "value": "x + 24",
+          "feedback": "The width multiplies the $x$ too."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Area is width times length: $4(x + 6)$.",
+        "Distribute the $4$."
+      ],
+      "explanation": "$4(x + 6) = 4x + 24$ square metres.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "4*x + 24",
+        "tolerance": null,
+        "sympy": "4*(x + 6)"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A garden is $4$ m wide and $x + 6$ m long. Write its area, expanded."
+    }
+  ],
+  "verified": true
+}

@@ -1,0 +1,349 @@
+{
+  "skillId": "simplify-expressions",
+  "title": "Clean it up",
+  "objective": "Simplify expressions by distributing first, then combining like terms.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "simplify-expressions-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "11",
+          "feedback": "Bracket first: $x + 1 = 3$, then $3 \\times 3 = 9$, then add $2x = 4$."
+        },
+        {
+          "value": "10",
+          "feedback": "$3(x + 1)$ with $x = 2$ is $3 \\times 3 = 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$3(2 + 1) = 9$.",
+        "$2x = 4$. Add them."
+      ],
+      "explanation": "$3(3) + 4 = 9 + 4 = 13$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "13",
+        "tolerance": null,
+        "sympy": "3*(2 + 1) + 2*2"
+      },
+      "type": "numericInput",
+      "prompt": "If $x = 2$, what is $3(x + 1) + 2x$?"
+    },
+    {
+      "id": "simplify-expressions-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "To **simplify**, work in two moves:\n\n1. **Distribute** to clear the brackets.\n2. **Combine** like terms.\n\n$3(x + 1) + 2x = 3x + 3 + 2x = 5x + 3$. Check with $x = 2$: $5(2) + 3 = 13$. Same answer."
+    },
+    {
+      "id": "simplify-expressions-s03",
+      "choices": [
+        {
+          "text": "$5x + 8$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$2(x + 4) + 3x$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$2x + 8 + 3x$",
+          "isCorrect": false,
+          "feedback": ""
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the order.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Distribute before combining.",
+        "Start from the original expression."
+      ],
+      "explanation": "Start with $2(x + 4) + 3x$, distribute to $2x + 8 + 3x$, then combine to $5x + 8$.",
+      "widget": null,
+      "answer": {
+        "kind": "sequence",
+        "value": "1,2,0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "orderSteps",
+      "prompt": "Put the steps for simplifying $2(x + 4) + 3x$ in order."
+    },
+    {
+      "id": "simplify-expressions-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5*x + 4",
+          "feedback": "The $2$ multiplies the $4$ too: $2 \\times 4 = 8$."
+        },
+        {
+          "value": "6*x + 8",
+          "feedback": "$2x + 3x = 5x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Distribute: $2x + 8 + 3x$.",
+        "Combine $2x + 3x$."
+      ],
+      "explanation": "$2x + 8 + 3x = 5x + 8$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*x + 8",
+        "tolerance": null,
+        "sympy": "2*(x + 4) + 3*x"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $2(x + 4) + 3x$."
+    },
+    {
+      "id": "simplify-expressions-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8*x - 4",
+          "feedback": "Don't forget the $-3$ at the end: $-4 - 3 = -7$."
+        },
+        {
+          "value": "8*x - 1 - 3",
+          "feedback": "The $4$ multiplies the $-1$ too, and then combine the numbers."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Distribute: $8x - 4 - 3$.",
+        "$-4 - 3 = -7$."
+      ],
+      "explanation": "$8x - 4 - 3 = 8x - 7$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "8*x - 7",
+        "tolerance": null,
+        "sympy": "4*(2*x - 1) - 3"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $4(2x - 1) - 3$."
+    },
+    {
+      "id": "simplify-expressions-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x + 6",
+          "feedback": "The $-2$ multiplies the $+3$, giving $-6$."
+        },
+        {
+          "value": "3*x + 3",
+          "feedback": "Distribute the $-2$ to both terms in the bracket."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$-2(x + 3) = -2x - 6$.",
+        "$5x - 2x = 3x$."
+      ],
+      "explanation": "$5x - 2x - 6 = 3x - 6$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "3*x - 6",
+        "tolerance": null,
+        "sympy": "5*x - 2*(x + 3)"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $5x - 2(x + 3)$."
+    },
+    {
+      "id": "simplify-expressions-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5*x + 1",
+          "feedback": "Distribute both: $3 \\times 2 = 6$ and $2 \\times (-1) = -2$."
+        },
+        {
+          "value": "5*x + 8",
+          "feedback": "$2(x - 1)$ gives $-2$, not $+2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$3x + 6 + 2x - 2$.",
+        "$x$ terms: $5x$. Numbers: $6 - 2$."
+      ],
+      "explanation": "$3x + 6 + 2x - 2 = 5x + 4$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*x + 4",
+        "tolerance": null,
+        "sympy": "3*(x + 2) + 2*(x - 1)"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $3(x + 2) + 2(x - 1)$."
+    },
+    {
+      "id": "simplify-expressions-s08",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: $2x + 6 - 2x = 6$. The $x$'s cancel."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Distribute: $2x + 6 - 2x$. What happens to $2x - 2x$?"
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Distribute first.",
+        "$2x - 2x = 0$."
+      ],
+      "explanation": "$2(x + 3) - 2x = 2x + 6 - 2x = 6$, for every $x$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $2(x + 3) - 2x$ simplifies to $6$."
+    },
+    {
+      "id": "simplify-expressions-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "25*x",
+          "feedback": "The delivery $5x$ is subtracted."
+        },
+        {
+          "value": "15",
+          "feedback": "The $x$ stays: it's per item."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$12 + 8 - 5 = ?$",
+        "Keep the $x$."
+      ],
+      "explanation": "$12x + 8x - 5x = 15x$ dollars.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "15*x",
+        "tolerance": null,
+        "sympy": "12*x + 8*x - 5*x"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A shop sells $x$ shirts at $12$ dollars and $x$ hats at $8$ dollars, then pays $5$ dollars delivery on each shirt. Simplify the money left: $12x + 8x - 5x$."
+    },
+    {
+      "id": "simplify-expressions-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6*x + 3",
+          "feedback": "Distribute: $2(x + 3) = 2x + 6$."
+        },
+        {
+          "value": "4*x + 6",
+          "feedback": "$2(2x) = 4x$; add it to $2x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2x + 6 + 4x$.",
+        "Combine $2x + 4x$."
+      ],
+      "explanation": "$2x + 6 + 4x = 6x + 6$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "6*x + 6",
+        "tolerance": null,
+        "sympy": "2*(x + 3) + 2*(2*x)"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A frame is a rectangle $x + 3$ wide and $2x$ tall. Write its perimeter $2(x + 3) + 2(2x)$, simplified."
+    }
+  ],
+  "verified": true
+}
