@@ -35,6 +35,36 @@ export const AnswerKeySchema = z.object({
   sympy: z.string().nullable(),
 });
 
+const Frac = z.tuple([z.number().int(), z.number().int()]);
+
+/** A picture derived by pipeline/visuals.py from the verified answer; never written by hand. */
+export const VisualSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("numberLine"),
+    params: z.object({
+      start: z.number(),
+      moves: z.array(z.object({ op: z.enum(["+", "-"]), value: z.number(), delta: z.number() })),
+    }),
+  }),
+  z.object({
+    kind: z.literal("signs"),
+    params: z.object({ terms: z.array(z.object({ op: z.enum(["*", "/"]).nullable(), value: z.number() })) }),
+  }),
+  z.object({ kind: z.literal("exprSteps"), params: z.object({ steps: z.array(z.string()) }) }),
+  z.object({
+    kind: z.literal("fractionBars"),
+    params: z.object({ a: Frac, b: Frac, op: z.enum(["+", "-", "*", "/"]) }),
+  }),
+  z.object({
+    kind: z.literal("percentBar"),
+    params: z.union([
+      z.object({ mode: z.enum(["of", "off", "up"]), pct: z.number(), base: z.number() }),
+      z.object({ mode: z.literal("toPercent"), n: z.number().int(), d: z.number().int() }),
+    ]),
+  }),
+]);
+export type Visual = z.infer<typeof VisualSchema>;
+
 export const StepSchema = z.object({
   id: z.string(),
   type: StepTypeSchema,
@@ -46,6 +76,7 @@ export const StepSchema = z.object({
   hints: z.array(z.string()),
   explanation: z.string(),
   widget: z.object({ kind: z.string(), params: z.string() }).nullable(),
+  visual: VisualSchema.nullable().optional(),
 });
 
 export const LessonSchema = z.object({

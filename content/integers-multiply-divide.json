@@ -39,7 +39,22 @@
         "sympy": "3*(-1)"
       },
       "type": "numericInput",
-      "prompt": "Look at the pattern: $3 \\times 2 = 6$, $3 \\times 1 = 3$, $3 \\times 0 = 0$. Each answer drops by $3$. What should $3 \\times (-1)$ be?"
+      "prompt": "Look at the pattern: $3 \\times 2 = 6$, $3 \\times 1 = 3$, $3 \\times 0 = 0$. Each answer drops by $3$. What should $3 \\times (-1)$ be?",
+      "visual": {
+        "kind": "signs",
+        "params": {
+          "terms": [
+            {
+              "op": null,
+              "value": 3
+            },
+            {
+              "op": "*",
+              "value": -1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-multiply-divide-s02",
@@ -91,7 +106,22 @@
         "sympy": "4*(-5)"
       },
       "type": "numericInput",
-      "prompt": "Compute $4 \\times (-5)$."
+      "prompt": "Compute $4 \\times (-5)$.",
+      "visual": {
+        "kind": "signs",
+        "params": {
+          "terms": [
+            {
+              "op": null,
+              "value": 4
+            },
+            {
+              "op": "*",
+              "value": -5
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-multiply-divide-s04",
@@ -123,7 +153,22 @@
         "sympy": "(-3)*(-1)"
       },
       "type": "numericInput",
-      "prompt": "Now continue a new pattern: $(-3) \\times 1 = -3$, $(-3) \\times 0 = 0$. Each answer goes **up** by $3$. What is $(-3) \\times (-1)$?"
+      "prompt": "Now continue a new pattern: $(-3) \\times 1 = -3$, $(-3) \\times 0 = 0$. Each answer goes **up** by $3$. What is $(-3) \\times (-1)$?",
+      "visual": {
+        "kind": "signs",
+        "params": {
+          "terms": [
+            {
+              "op": null,
+              "value": -3
+            },
+            {
+              "op": "*",
+              "value": -1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-multiply-divide-s05",
@@ -175,7 +220,22 @@
         "sympy": "(-6)*(-7)"
       },
       "type": "numericInput",
-      "prompt": "Compute $(-6) \\times (-7)$."
+      "prompt": "Compute $(-6) \\times (-7)$.",
+      "visual": {
+        "kind": "signs",
+        "params": {
+          "terms": [
+            {
+              "op": null,
+              "value": -6
+            },
+            {
+              "op": "*",
+              "value": -7
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-multiply-divide-s07",
@@ -207,7 +267,22 @@
         "sympy": "-36/4"
       },
       "type": "numericInput",
-      "prompt": "Compute $-36 \\div 4$."
+      "prompt": "Compute $-36 \\div 4$.",
+      "visual": {
+        "kind": "signs",
+        "params": {
+          "terms": [
+            {
+              "op": null,
+              "value": -36
+            },
+            {
+              "op": "/",
+              "value": 4
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-multiply-divide-s08",
@@ -312,7 +387,22 @@
         "sympy": "5*(-3)"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A phone battery loses $3$ percent every hour. What is the total change after $5$ hours? (Compute $5 \\times (-3)$.)"
+      "prompt": "**Transfer.** A phone battery loses $3$ percent every hour. What is the total change after $5$ hours? (Compute $5 \\times (-3)$.)",
+      "visual": {
+        "kind": "signs",
+        "params": {
+          "terms": [
+            {
+              "op": null,
+              "value": 5
+            },
+            {
+              "op": "*",
+              "value": -3
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-multiply-divide-s11",
@@ -344,7 +434,22 @@
         "sympy": "-24/6"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A stock fell a total of $-24$ points over $6$ equal days. What was the change each day?"
+      "prompt": "**Transfer.** A stock fell a total of $-24$ points over $6$ equal days. What was the change each day?",
+      "visual": {
+        "kind": "signs",
+        "params": {
+          "terms": [
+            {
+              "op": null,
+              "value": -24
+            },
+            {
+              "op": "/",
+              "value": 6
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

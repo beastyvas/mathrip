@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import type { GradeResult } from "../graders";
+import type { Visual } from "../content/types";
+import { Walkthrough } from "../visuals/Visual";
 import { MathText } from "./MathText";
 
 /** Hints revealed one at a time, with a button for the next one. */
@@ -34,6 +36,7 @@ export function FeedbackSheet({
   showWhy,
   onWhy,
   note,
+  visual,
 }: {
   result: GradeResult | null;
   title: string;
@@ -41,6 +44,8 @@ export function FeedbackSheet({
   showWhy: boolean;
   onWhy: () => void;
   note?: string;
+  /** Picture to step through above the explanation. */
+  visual?: Visual | null;
 }) {
   return (
     <AnimatePresence>
@@ -61,8 +66,11 @@ export function FeedbackSheet({
             <h2 className={`font-round text-[22px] font-bold ${result.correct ? "text-good" : "text-miss"}`}>{title}</h2>
             {result.feedback && !isBareVerdict(result.feedback) && <MathText text={result.feedback} className="mt-1 text-[16px]" />}
             {showWhy ? (
-              <div className="mt-3 max-h-[30dvh] overflow-y-auto rounded-2xl bg-sheet/70 p-3 text-[16px]" data-testid="explanation">
-                <MathText text={explanation} />
+              <div className={`mt-3 overflow-y-auto ${visual ? "max-h-[56dvh]" : "max-h-[30dvh]"} space-y-2`}>
+                {visual && <Walkthrough visual={visual} />}
+                <div className="rounded-2xl bg-sheet/70 p-3 text-[16px]" data-testid="explanation">
+                  <MathText text={explanation} />
+                </div>
               </div>
             ) : (
               explanation && (

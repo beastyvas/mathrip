@@ -1,0 +1,83 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { LessonSchema, ProblemPoolSchema, type Step, type Visual } from "../content/types";
+import { fmt, fracTex, frames, finalValue, positions, running, showsInQuestion } from "./frames";
+
+const dir = join(__dirname, "../../content");
+
+function allSteps(): Step[] {
+  const lessons = readdirSync(dir)
+    .filter((f) => f.endsWith(".json") && f !== "course.json")
+    .flatMap((f) => LessonSchema.parse(JSON.parse(readFileSync(join(dir, f), "utf8"))).steps);
+  const pools = readdirSync(join(dir, "problems")).flatMap(
+    (f) => ProblemPoolSchema.parse(JSON.parse(readFileSync(join(dir, "problems", f), "utf8"))).problems.map((p) => p.step),
+  );
+  return [...lessons, ...pools];
+}
+
+function toNumber(value: string): number {
+  const [n, d] = value.trim().split("/");
+  return Number(n) / (d === undefined ? 1 : Number(d));
+}
+
+describe("visual frames", () => {
+  const withVisual = allSteps().filter((s): s is Step & { visual: Visual } => !!s.visual);
+
+  it("every unit 1 picture kind ships", () => {
+    expect(new Set(withVisual.map((s) => s.visual.kind))).toEqual(new Set(["numberLine", "signs", "exprSteps", "fractionBars", "percentBar"]));
+  });
+
+  it("every shipped picture lands on its step's answer", () => {
+    for (const s of withVisual) {
+      const got = finalValue(s.visual);
+      if (got === null) continue;
+      expect(got, s.id).toBeCloseTo(toNumber(s.answer.value), 6);
+    }
+  });
+
+  it("every shipped picture has a setup frame and at least one step after it", () => {
+    for (const s of withVisual) {
+      const caps = frames(s.visual);
+      expect(caps.length, s.id).toBeGreaterThanOrEqual(2);
+      expect(caps.every((c) => c.length > 0), s.id).toBe(true);
+    }
+  });
+
+  it("number line: one frame per move", () => {
+    const v: Visual = { kind: "numberLine", params: { start: 3, moves: [{ op: "-", value: -4, delta: 4 }] } };
+    const caps = frames(v);
+    expect(caps).toHaveLength(2);
+    expect(caps[1]).toContain("move $4$ right to $7$");
+    expect(caps[1]).toContain("Subtracting a negative moves right");
+    expect(positions(3, [{ delta: 4 }, { delta: -10 }])).toEqual([3, 7, -3]);
+  });
+
+  it("signs: running products and the odd/even rule", () => {
+    const v: Visual = { kind: "signs", params: { terms: [{ op: null, value: -6 }, { op: "*", value: -4 }, { op: "/", value: 3 }] } };
+    expect(running(v.params.terms)).toEqual([-6, 24, 8]);
+    const caps = frames(v);
+    expect(caps[1]).toBe("$(-6) \\times (-4) = 24$");
+    expect(caps.at(-1)).toBe("$24 \\div 3 = 8$. 2 negatives: even, so they cancel and the answer is positive.");
+  });
+
+  it("fractions: common pieces and simplified results", () => {
+    const v: Visual = { kind: "fractionBars", params: { a: [2, 3], b: [1, 6], op: "+" } };
+    const caps = frames(v);
+    expect(caps[1]).toContain("Cut both into $6$ equal pieces");
+    expect(caps[2]).toContain("\\frac{5}{6}");
+    expect(fracTex(4, 6)).toBe("\\frac{2}{3}");
+    expect(fracTex(-3, 1)).toBe("-3");
+  });
+
+  it("percent: 1% first, then scale up", () => {
+    const v: Visual = { kind: "percentBar", params: { mode: "off", pct: 20, base: 45 } };
+    expect(finalValue(v)).toBe(36);
+    expect(frames(v)[2]).toBe("Take that off: $45 - 9 = 36$.");
+  });
+
+  it("order of operations is only shown after answering", () => {
+    expect(showsInQuestion({ kind: "exprSteps", params: { steps: ["\\boxed{1+1}", "2"] } })).toBe(false);
+    expect(fmt(0.1 + 0.2)).toBe("0.3");
+  });
+});

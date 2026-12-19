@@ -98,7 +98,17 @@
         "sympy": "10 - 2*3"
       },
       "type": "numericInput",
-      "prompt": "Compute $10 - 2 \\times 3$."
+      "prompt": "Compute $10 - 2 \\times 3$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "10 - \\boxed{2 \\times 3}",
+            "\\boxed{10 - 6}",
+            "4"
+          ]
+        }
+      }
     },
     {
       "id": "order-of-operations-s04",
@@ -130,7 +140,17 @@
         "sympy": "(10 - 2)*3"
       },
       "type": "numericInput",
-      "prompt": "Compute $(10 - 2) \\times 3$."
+      "prompt": "Compute $(10 - 2) \\times 3$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{10 - 2} \\times 3",
+            "\\boxed{8 \\times 3}",
+            "24"
+          ]
+        }
+      }
     },
     {
       "id": "order-of-operations-s05",
@@ -162,7 +182,17 @@
         "sympy": "3 + 2**3"
       },
       "type": "numericInput",
-      "prompt": "Compute $3 + 2^3$."
+      "prompt": "Compute $3 + 2^3$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "3 + \\boxed{2^{3}}",
+            "\\boxed{3 + 8}",
+            "11"
+          ]
+        }
+      }
     },
     {
       "id": "order-of-operations-s06",
@@ -214,7 +244,17 @@
         "sympy": "24/4*2"
       },
       "type": "numericInput",
-      "prompt": "Compute $24 \\div 4 \\times 2$."
+      "prompt": "Compute $24 \\div 4 \\times 2$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{24 \\div 4} \\times 2",
+            "\\boxed{6 \\times 2}",
+            "12"
+          ]
+        }
+      }
     },
     {
       "id": "order-of-operations-s08",
@@ -246,7 +286,17 @@
         "sympy": "8 - 3 + 2"
       },
       "type": "numericInput",
-      "prompt": "Compute $8 - 3 + 2$."
+      "prompt": "Compute $8 - 3 + 2$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{8 - 3} + 2",
+            "\\boxed{5 + 2}",
+            "7"
+          ]
+        }
+      }
     },
     {
       "id": "order-of-operations-s09",
@@ -278,7 +328,18 @@
         "sympy": "2*(1 + 3)**2"
       },
       "type": "numericInput",
-      "prompt": "Compute $2 \\times (1 + 3)^2$."
+      "prompt": "Compute $2 \\times (1 + 3)^2$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "2 \\times \\boxed{1 + 3}^{2}",
+            "2 \\times \\boxed{4^{2}}",
+            "\\boxed{2 \\times 16}",
+            "32"
+          ]
+        }
+      }
     },
     {
       "id": "order-of-operations-s10",
@@ -354,7 +415,17 @@
         "sympy": "3*4 + 2"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** You buy $3$ notebooks at $4$ dollars each and one pen for $2$ dollars. Total cost: $3 \\times 4 + 2$. How many dollars?"
+      "prompt": "**Transfer.** You buy $3$ notebooks at $4$ dollars each and one pen for $2$ dollars. Total cost: $3 \\times 4 + 2$. How many dollars?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{3 \\times 4} + 2",
+            "\\boxed{12 + 2}",
+            "14"
+          ]
+        }
+      }
     },
     {
       "id": "order-of-operations-s12",
@@ -386,7 +457,17 @@
         "sympy": "(30 + 6)/4"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** Four friends split a bill of $30$ dollars plus a $6$ dollar tip equally. Each pays $(30 + 6) \\div 4$. How many dollars?"
+      "prompt": "**Transfer.** Four friends split a bill of $30$ dollars plus a $6$ dollar tip equally. Each pays $(30 + 6) \\div 4$. How many dollars?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{30 + 6} \\div 4",
+            "\\boxed{36 \\div 4}",
+            "9"
+          ]
+        }
+      }
     }
   ],
   "verified": true

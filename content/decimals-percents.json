@@ -98,7 +98,15 @@
         "sympy": "Rational(45,100)"
       },
       "type": "numericInput",
-      "prompt": "Write $45\\%$ as a decimal."
+      "prompt": "Write $45\\%$ as a decimal.",
+      "visual": {
+        "kind": "percentBar",
+        "params": {
+          "mode": "of",
+          "pct": 45,
+          "base": 1
+        }
+      }
     },
     {
       "id": "decimals-percents-s04",
@@ -130,7 +138,15 @@
         "sympy": "Rational(3,8)*100"
       },
       "type": "numericInput",
-      "prompt": "Write $\\frac{3}{8}$ as a percent. (Type just the number, like 12.5)"
+      "prompt": "Write $\\frac{3}{8}$ as a percent. (Type just the number, like 12.5)",
+      "visual": {
+        "kind": "percentBar",
+        "params": {
+          "mode": "toPercent",
+          "n": 3,
+          "d": 8
+        }
+      }
     },
     {
       "id": "decimals-percents-s05",
@@ -182,7 +198,15 @@
         "sympy": "Rational(15,100)*80"
       },
       "type": "numericInput",
-      "prompt": "What is $15\\%$ of $80$?"
+      "prompt": "What is $15\\%$ of $80$?",
+      "visual": {
+        "kind": "percentBar",
+        "params": {
+          "mode": "of",
+          "pct": 15,
+          "base": 80
+        }
+      }
     },
     {
       "id": "decimals-percents-s07",
@@ -319,7 +343,15 @@
         "sympy": "Rational(64,100)*4000"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A phone battery is at $64\\%$ and holds $4000$ units when full. How many units are left?"
+      "prompt": "**Transfer.** A phone battery is at $64\\%$ and holds $4000$ units when full. How many units are left?",
+      "visual": {
+        "kind": "percentBar",
+        "params": {
+          "mode": "of",
+          "pct": 64,
+          "base": 4000
+        }
+      }
     },
     {
       "id": "decimals-percents-s11",
@@ -351,7 +383,15 @@
         "sympy": "2500*(1 + Rational(8,100))"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A town of $2500$ people grows by $8\\%$. What is the new population?"
+      "prompt": "**Transfer.** A town of $2500$ people grows by $8\\%$. What is the new population?",
+      "visual": {
+        "kind": "percentBar",
+        "params": {
+          "mode": "up",
+          "pct": 8,
+          "base": 2500
+        }
+      }
     }
   ],
   "verified": true

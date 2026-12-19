@@ -32,7 +32,25 @@
           "sympy": "-7 + 12 - (-3)"
         },
         "type": "numericInput",
-        "prompt": "Compute $-7 + 12 - (-3)$."
+        "prompt": "Compute $-7 + 12 - (-3)$.",
+        "visual": {
+          "kind": "numberLine",
+          "params": {
+            "start": -7,
+            "moves": [
+              {
+                "op": "+",
+                "value": 12,
+                "delta": 12
+              },
+              {
+                "op": "-",
+                "value": -3,
+                "delta": 3
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -63,7 +81,26 @@
           "sympy": "(-6)*4/(-3)"
         },
         "type": "numericInput",
-        "prompt": "Compute $(-6) \\times 4 \\div (-3)$."
+        "prompt": "Compute $(-6) \\times 4 \\div (-3)$.",
+        "visual": {
+          "kind": "signs",
+          "params": {
+            "terms": [
+              {
+                "op": null,
+                "value": -6
+              },
+              {
+                "op": "*",
+                "value": 4
+              },
+              {
+                "op": "/",
+                "value": -3
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -98,7 +135,19 @@
           "sympy": "18 - 3*(4 - 1)**2"
         },
         "type": "numericInput",
-        "prompt": "Compute $18 - 3 \\times (4 - 1)^2$."
+        "prompt": "Compute $18 - 3 \\times (4 - 1)^2$.",
+        "visual": {
+          "kind": "exprSteps",
+          "params": {
+            "steps": [
+              "18 - 3 \\times \\boxed{4 - 1}^{2}",
+              "18 - 3 \\times \\boxed{3^{2}}",
+              "18 - \\boxed{3 \\times 9}",
+              "\\boxed{18 - 27}",
+              "-9"
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -129,7 +178,21 @@
           "sympy": "Rational(2,3) + Rational(3,4)"
         },
         "type": "numericInput",
-        "prompt": "Compute $\\frac{2}{3} + \\frac{3}{4}$. Enter a fraction."
+        "prompt": "Compute $\\frac{2}{3} + \\frac{3}{4}$. Enter a fraction.",
+        "visual": {
+          "kind": "fractionBars",
+          "params": {
+            "a": [
+              2,
+              3
+            ],
+            "b": [
+              3,
+              4
+            ],
+            "op": "+"
+          }
+        }
       },
       "verified": true
     },
@@ -160,7 +223,15 @@
           "sympy": "Rational(15,100)*80"
         },
         "type": "numericInput",
-        "prompt": "What is $15\\%$ of $80$?"
+        "prompt": "What is $15\\%$ of $80$?",
+        "visual": {
+          "kind": "percentBar",
+          "params": {
+            "mode": "of",
+            "pct": 15,
+            "base": 80
+          }
+        }
       },
       "verified": true
     },

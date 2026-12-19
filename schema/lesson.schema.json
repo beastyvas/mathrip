@@ -215,6 +215,33 @@
                 "type": "string"
               }
             }
+          },
+          "visual": {
+            "description": "Set by pipeline/verify.py from answer.sympy (pipeline/visuals.py); stripped from the generation schema.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "numberLine",
+                  "signs",
+                  "exprSteps",
+                  "fractionBars",
+                  "percentBar"
+                ]
+              },
+              "params": {
+                "type": "object"
+              }
+            }
           }
         }
       }

@@ -39,7 +39,20 @@
         "sympy": "3 - 5"
       },
       "type": "numericInput",
-      "prompt": "A lift starts on floor $3$. It goes down $5$ floors. Which floor is it on now? (Floors below ground are negative.)"
+      "prompt": "A lift starts on floor $3$. It goes down $5$ floors. Which floor is it on now? (Floors below ground are negative.)",
+      "visual": {
+        "kind": "numberLine",
+        "params": {
+          "start": 3,
+          "moves": [
+            {
+              "op": "-",
+              "value": 5,
+              "delta": -5
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-add-subtract-s02",
@@ -91,7 +104,20 @@
         "sympy": "-4 + 7"
       },
       "type": "numericInput",
-      "prompt": "Compute $-4 + 7$."
+      "prompt": "Compute $-4 + 7$.",
+      "visual": {
+        "kind": "numberLine",
+        "params": {
+          "start": -4,
+          "moves": [
+            {
+              "op": "+",
+              "value": 7,
+              "delta": 7
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-add-subtract-s04",
@@ -123,7 +149,20 @@
         "sympy": "-6 + (-3)"
       },
       "type": "numericInput",
-      "prompt": "Compute $-6 + (-3)$."
+      "prompt": "Compute $-6 + (-3)$.",
+      "visual": {
+        "kind": "numberLine",
+        "params": {
+          "start": -6,
+          "moves": [
+            {
+              "op": "+",
+              "value": -3,
+              "delta": -3
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-add-subtract-s05",
@@ -219,7 +258,20 @@
         "sympy": "2 - (-6)"
       },
       "type": "numericInput",
-      "prompt": "Compute $2 - (-6)$."
+      "prompt": "Compute $2 - (-6)$.",
+      "visual": {
+        "kind": "numberLine",
+        "params": {
+          "start": 2,
+          "moves": [
+            {
+              "op": "-",
+              "value": -6,
+              "delta": 6
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-add-subtract-s08",
@@ -251,7 +303,20 @@
         "sympy": "-5 - 4"
       },
       "type": "numericInput",
-      "prompt": "Compute $-5 - 4$."
+      "prompt": "Compute $-5 - 4$.",
+      "visual": {
+        "kind": "numberLine",
+        "params": {
+          "start": -5,
+          "moves": [
+            {
+              "op": "-",
+              "value": 4,
+              "delta": -4
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-add-subtract-s09",
@@ -317,7 +382,20 @@
         "sympy": "-8 + 11"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** At dawn the temperature is $-8$ degrees. By noon it has risen $11$ degrees. What is the noon temperature?"
+      "prompt": "**Transfer.** At dawn the temperature is $-8$ degrees. By noon it has risen $11$ degrees. What is the noon temperature?",
+      "visual": {
+        "kind": "numberLine",
+        "params": {
+          "start": -8,
+          "moves": [
+            {
+              "op": "+",
+              "value": 11,
+              "delta": 11
+            }
+          ]
+        }
+      }
     },
     {
       "id": "integers-add-subtract-s11",
@@ -349,7 +427,20 @@
         "sympy": "-4 - (-12)"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A diver is at $-12$ m. A fish swims at $-4$ m. How many metres higher is the fish than the diver? (Compute $-4 - (-12)$.)"
+      "prompt": "**Transfer.** A diver is at $-12$ m. A fish swims at $-4$ m. How many metres higher is the fish than the diver? (Compute $-4 - (-12)$.)",
+      "visual": {
+        "kind": "numberLine",
+        "params": {
+          "start": -4,
+          "moves": [
+            {
+              "op": "-",
+              "value": -12,
+              "delta": 12
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

@@ -34,6 +34,8 @@ The placement test pool (one item per skill) is written in `pipeline/placement_s
 
 Review problems (four difficulty levels per skill) are generated from templates in `pipeline/pools_src.py` into `content/problems/review.json`: run `python pipeline/pools_src.py`, then `python pipeline/verify.py --problems`.
 
+Pictures (number lines, sign trackers, boxed order-of-operations steps, fraction bars, percent bars) are never written by hand: `verify.py` derives each step's `visual` from its SymPy answer with `pipeline/visuals.py` and checks that the picture lands on the answer. Sanity checks: `python pipeline/test_visuals.py`.
+
 ## Deploy
 
 Vercel builds every push (`vercel.json`). On the iPhone: open the site in Safari, then Share > Add to Home Screen.

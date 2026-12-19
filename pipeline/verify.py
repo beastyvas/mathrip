@@ -29,6 +29,7 @@ from sympy.parsing.sympy_parser import (
     standard_transformations,
 )
 
+import visuals  # noqa: E402
 from common import CONTENT, PIPELINE, PROBLEMS, REVIEW_QUEUE, ROOT, load_schema, load_skills, write_json
 
 TRANSFORMS = standard_transformations + (implicit_multiplication_application, convert_xor)
@@ -279,6 +280,7 @@ def check_lesson(lesson: dict, name: str, validator, skill_ids: set[str]) -> Res
         res.errors.append("duplicate step ids")
     for step in steps:
         check_step(step, res)
+        attach_visual(step, lesson["skillId"], res)
         for where, text in collect_text(step):
             singles = text.replace("\\$", "").replace("$$", "").count("$")
             if text.replace("\\$", "").count("$$") % 2 or singles % 2:
@@ -287,9 +289,22 @@ def check_lesson(lesson: dict, name: str, validator, skill_ids: set[str]) -> Res
     return res
 
 
+def attach_visual(step: dict, skill_id: str, res: Result) -> None:
+    """Derive the step's picture from its SymPy answer and check it lands on the answer."""
+    v = visuals.derive(step, skill_id)
+    if v:
+        step["visual"] = v
+    else:
+        step.pop("visual", None)
+    res.errors += visuals.check(step)
+    if v and v["kind"] == "exprSteps":
+        res.katex += [(f"{step['id']}.visual", t, False) for t in v["params"]["steps"]]
+
+
 def check_problem(problem: dict, name: str, res: Result) -> None:
     step = problem["step"]
     check_step(step, res)
+    attach_visual(step, problem["skillId"], res)
     for where, text in collect_text(step):
         res.katex += [(where, tex, disp) for tex, disp in math_segments(text)]
 
@@ -353,8 +368,8 @@ def main() -> int:
 
     problem_files = sorted(PROBLEMS.glob("*.json")) if args.problems else []
     problem_results: list[Result] = []
-    for p in problem_files:
-        pool = json.loads(p.read_text(encoding="utf-8"))
+    pools = {p: json.loads(p.read_text(encoding="utf-8")) for p in problem_files}
+    for p, pool in pools.items():
         for prob in pool["problems"]:
             r = Result(f"{p.stem}/{prob['id']}")
             check_problem(prob, prob["id"], r)
@@ -390,8 +405,7 @@ def main() -> int:
         for r in problem_results:
             if r.ok:
                 by_file.setdefault(r.name.split("/")[0], set()).add(r.name.split("/")[1])
-        for p in problem_files:
-            pool = json.loads(p.read_text(encoding="utf-8"))
+        for p, pool in pools.items():
             for prob in pool["problems"]:
                 prob["verified"] = prob["id"] in by_file.get(p.stem, set())
             write_json(p, pool)

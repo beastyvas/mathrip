@@ -174,7 +174,7 @@ function Session({ mode, plan: initial, onExit }: { mode: ReviewMode; plan: Plan
 
   return (
     <MathFieldContext.Provider value={mathField}>
-      <Shell progress={progress} onExit={onExit}>
+      <Shell progress={progress} onExit={onExit} scratch={{ key: `${problem.id}-${index}`, prompt: step.prompt }}>
         <div ref={scroller} className={`scroll-area flex-1 px-5 pt-4 ${keypad ? "pb-8" : "pb-56"}`}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -202,11 +202,12 @@ function Session({ mode, plan: initial, onExit }: { mode: ReviewMode; plan: Plan
             result={result}
             title={result?.correct ? "Correct" : "Let's look at it"}
             explanation={step.explanation}
+            visual={step.visual}
             showWhy={showWhy}
             onWhy={() => setShowWhy(true)}
             note={note}
           />
-          <div className="relative mx-auto max-w-xl px-4 pb-4 pt-3">
+          <div className="pointer-events-none relative mx-auto max-w-xl px-4 pb-4 pt-3 [&>*]:pointer-events-auto">
             {keypad && (
               <div className={`mb-3 ${result ? "invisible" : ""}`} aria-hidden={!!result}>
                 <MathKeypad kind={keypad} disabled={!!result} />

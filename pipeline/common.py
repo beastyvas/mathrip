@@ -25,6 +25,7 @@ def generation_schema() -> dict:
     schema.pop("$schema", None)
     schema.pop("$id", None)
     schema["properties"].pop("verified", None)
+    schema["properties"]["steps"]["items"]["properties"].pop("visual", None)
     return schema
 
 

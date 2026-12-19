@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "../components/Button";
 import { MathFieldContext } from "../components/MathInput";
 import { MathKeypad } from "../components/MathKeypad";
+import { ScratchPad, type Stroke } from "../components/ScratchPad";
 import { FeedbackSheet, Hints } from "../components/StepChrome";
 import { ContentStore } from "../content/store";
 import type { Lesson } from "../content/types";
@@ -130,7 +131,7 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
 
   return (
     <MathFieldContext.Provider value={mathField}>
-    <Shell progress={progress} onExit={onExit}>
+    <Shell progress={progress} onExit={onExit} scratch={gradable ? { key: step.id, prompt: step.prompt } : undefined}>
       <div ref={scroller} className={`scroll-area flex-1 px-5 pt-4 ${keypad ? "pb-8" : "pb-56"}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -157,10 +158,11 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
           result={result}
           title={result?.correct ? "Correct" : failedOut ? "Let's look at it" : "Not quite"}
           explanation={step.explanation}
+          visual={step.visual}
           showWhy={showWhy}
           onWhy={() => setShowWhy(true)}
         />
-        <div className="relative mx-auto max-w-xl px-4 pb-4 pt-3">
+        <div className="pointer-events-none relative mx-auto max-w-xl px-4 pb-4 pt-3 [&>*]:pointer-events-auto">
           {keypad && (
             <div className={`mb-3 ${result ? "invisible" : ""}`} aria-hidden={!!result}>
               <MathKeypad kind={keypad} disabled={!!result} />
@@ -186,7 +188,22 @@ export function reducedMotion(): boolean {
   return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function Shell({ progress, onExit, children }: { progress: number; onExit: () => void; children: React.ReactNode }) {
+export function Shell({
+  progress,
+  onExit,
+  scratch,
+  children,
+}: {
+  progress: number;
+  onExit: () => void;
+  /** The current problem; shows the scratch-pad button. Ink is kept per problem key. */
+  scratch?: { key: string; prompt: string };
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const [ink, setInk] = useState<{ key: string; strokes: Stroke[] }>({ key: "", strokes: [] });
+  const strokes = scratch && ink.key === scratch.key ? ink.strokes : [];
+  const used = strokes.length > 0;
   return (
     <div className="graph-paper relative flex h-dvh flex-col">
       <header className="safe-top no-select z-10 bg-paper/90 backdrop-blur">
@@ -205,10 +222,42 @@ export function Shell({ progress, onExit, children }: { progress: number; onExit
           <div className="h-3 flex-1 overflow-hidden rounded-full bg-grid" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
             <motion.div className="h-full rounded-full bg-accent" animate={{ width: `${progress * 100}%` }} transition={{ type: "spring", stiffness: 200, damping: 30 }} />
           </div>
-          <div className="w-11" />
+          {scratch ? (
+            <button
+              type="button"
+              aria-label="Scratch pad"
+              data-testid="open-scratch"
+              onClick={() => setOpen(true)}
+              className={`relative grid h-11 w-11 place-items-center rounded-full ${used ? "bg-accent/12 text-accent" : "text-ink-soft"}`}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19zM14.5 6.5l3 3"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          ) : (
+            <div className="w-11" />
+          )}
         </div>
       </header>
       {children}
+      <AnimatePresence>
+        {open && scratch && (
+          <ScratchPad
+            key="scratch"
+            prompt={scratch.prompt}
+            strokes={strokes}
+            onChange={(next) => setInk({ key: scratch.key, strokes: next })}
+            onClose={() => setOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
