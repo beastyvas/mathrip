@@ -1,0 +1,320 @@
+{
+  "skillId": "inequality-notation",
+  "title": "More than, less than",
+  "objective": "Read and write inequalities and match them to number lines.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "inequality-notation-s01",
+      "choices": [
+        {
+          "text": "$h \\ge 120$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$h > 120$",
+          "isCorrect": false,
+          "feedback": "\"At least\" includes exactly $120$ cm."
+        },
+        {
+          "text": "$h \\le 120$",
+          "isCorrect": false,
+          "feedback": "That allows short riders and blocks tall ones."
+        },
+        {
+          "text": "$h < 120$",
+          "isCorrect": false,
+          "feedback": "That is the opposite: shorter than $120$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Is a rider of exactly $120$ cm allowed?",
+        "\"At least\" means $120$ or more."
+      ],
+      "explanation": "At least $120$ means $120$ or more: $h \\ge 120$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "A ride says riders must be **at least** $120$ cm tall. Which heights $h$ are allowed?"
+    },
+    {
+      "id": "inequality-notation-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Four symbols compare numbers:\n\n- $x < 3$: less than $3$\n- $x \\le 3$: less than **or equal to** $3$\n- $x > 3$: greater than $3$\n- $x \\ge 3$: greater than or equal to $3$\n\nOn a number line, an **open** dot means the end number is not included ($<$, $>$), and a **filled** dot means it is ($\\le$, $\\ge$)."
+    },
+    {
+      "id": "inequality-notation-s03",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "On the number line $-5$ is to the left of $-2$, so it is smaller."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right: $-5$ is further left, so $-5 < -2$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Picture both on a number line.",
+        "Further left means smaller."
+      ],
+      "explanation": "$-5$ is to the left of $-2$, so $-5 < -2$. Owing $5$ dollars is worse than owing $2$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $-5 > -2$."
+    },
+    {
+      "id": "inequality-notation-s04",
+      "choices": [
+        {
+          "text": "$x < 4$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x \\le 4$",
+          "isCorrect": false,
+          "feedback": "A filled dot would include $4$; this dot is open."
+        },
+        {
+          "text": "$x > 4$",
+          "isCorrect": false,
+          "feedback": "Shading to the left means smaller numbers."
+        },
+        {
+          "text": "$x \\ge 4$",
+          "isCorrect": false,
+          "feedback": "Left means less than, and open means $4$ is not included."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Open dot: is $4$ included?",
+        "Left means smaller."
+      ],
+      "explanation": "Open dot (not included) and shading left (smaller): $x < 4$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "A number line has an **open** dot at $4$ and shading to the **left**. Which inequality is it?"
+    },
+    {
+      "id": "inequality-notation-s05",
+      "choices": [
+        {
+          "text": "$-1$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$-3$",
+          "isCorrect": false,
+          "feedback": "$-3$ is less than $-1$."
+        },
+        {
+          "text": "$-1.5$",
+          "isCorrect": false,
+          "feedback": "$-1.5$ is left of $-1$, so it's less."
+        },
+        {
+          "text": "$-2$",
+          "isCorrect": false,
+          "feedback": "$-2$ is less than $-1$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$\\ge$ includes the end number.",
+        "Which choice is $-1$ or bigger?"
+      ],
+      "explanation": "$x \\ge -1$ includes $-1$ itself, and every number to its right.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which number is a solution of $x \\ge -1$?"
+    },
+    {
+      "id": "inequality-notation-s06",
+      "choices": [
+        {
+          "text": "$t < 0$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$t \\le 0$",
+          "isCorrect": false,
+          "feedback": "\"Below\" doesn't include $0$ itself."
+        },
+        {
+          "text": "$t > 0$",
+          "isCorrect": false,
+          "feedback": "Below zero means negative."
+        },
+        {
+          "text": "$t \\ge 0$",
+          "isCorrect": false,
+          "feedback": "That is zero or warmer."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Below means less than.",
+        "Is exactly $0$ below $0$?"
+      ],
+      "explanation": "Below $0$, not counting $0$: $t < 0$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "\"The temperature stayed **below** $0$ degrees.\" Which inequality fits?"
+    },
+    {
+      "id": "inequality-notation-s07",
+      "choices": [
+        {
+          "text": "$s \\le 25$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$s < 25$",
+          "isCorrect": false,
+          "feedback": "Spending exactly $25$ is allowed."
+        },
+        {
+          "text": "$s \\ge 25$",
+          "isCorrect": false,
+          "feedback": "That means $25$ or more: the opposite."
+        },
+        {
+          "text": "$s > 25$",
+          "isCorrect": false,
+          "feedback": "That would be over budget."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Can you spend exactly $25$?",
+        "No more than means at most."
+      ],
+      "explanation": "No more than $25$ means $25$ or less: $s \\le 25$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "**Transfer.** You can spend **no more than** $25$ dollars. Which inequality shows the amount $s$ you spend?"
+    },
+    {
+      "id": "inequality-notation-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "$6 > 6$ is false: $6$ is equal, not greater."
+        },
+        {
+          "value": "5",
+          "feedback": "$5$ is less than $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Is $6$ itself greater than $6$?",
+        "Try the next whole number."
+      ],
+      "explanation": "$6$ is not greater than itself, so the smallest whole number is $7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "7"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** What is the **smallest whole number** that makes $x > 6$ true?"
+    }
+  ],
+  "verified": true
+}

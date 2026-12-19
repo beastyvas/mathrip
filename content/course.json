@@ -236,7 +236,7 @@
         "integers-add-subtract"
       ],
       "ccss": "6.EE.B.8",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -247,7 +247,7 @@
         "two-step-equations"
       ],
       "ccss": "7.EE.B.4b",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -257,7 +257,7 @@
         "solve-linear-inequalities"
       ],
       "ccss": "A-REI.B.3",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {

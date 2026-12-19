@@ -1,0 +1,314 @@
+{
+  "skillId": "solve-linear-inequalities",
+  "title": "Solve it like an equation (almost)",
+  "objective": "Solve linear inequalities, flipping the sign when multiplying or dividing by a negative.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "solve-linear-inequalities-s01",
+      "choices": [
+        {
+          "text": "$x > 4$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x > 14$",
+          "isCorrect": false,
+          "feedback": "Undo $+5$ by subtracting $5$."
+        },
+        {
+          "text": "$x < 4$",
+          "isCorrect": false,
+          "feedback": "Subtracting doesn't flip the sign."
+        },
+        {
+          "text": "$x = 4$",
+          "isCorrect": false,
+          "feedback": "An inequality has many solutions; the sign stays."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $5$ from both sides.",
+        "$9 - 5 = 4$; the $>$ stays."
+      ],
+      "explanation": "Subtract $5$: $x > 4$. Adding or subtracting never changes the direction.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Solve $x + 5 > 9$."
+    },
+    {
+      "id": "solve-linear-inequalities-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Solve inequalities with the same moves as equations, with **one new rule**:\n\nWhen you **multiply or divide by a negative number, flip the sign.**\n\nWhy? $2 < 3$, but $-2 > -3$. Multiplying by $-1$ reverses the order."
+    },
+    {
+      "id": "solve-linear-inequalities-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "36",
+          "feedback": "Divide by $3$, don't multiply."
+        },
+        {
+          "value": "9",
+          "feedback": "$3x$ means $3$ times $x$; divide."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Divide both sides by $3$.",
+        "$3$ is positive, so the sign stays."
+      ],
+      "explanation": "$x \\le 4$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*x) - (12)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "12/3"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $3x \\le 12$. The answer is $x \\le \\, ?$"
+    },
+    {
+      "id": "solve-linear-inequalities-s04",
+      "choices": [
+        {
+          "text": "$x > -5$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x < -5$",
+          "isCorrect": false,
+          "feedback": "Dividing by $-2$ flips the sign."
+        },
+        {
+          "text": "$x > 5$",
+          "isCorrect": false,
+          "feedback": "$10 \\div (-2) = -5$."
+        },
+        {
+          "text": "$x < 5$",
+          "isCorrect": false,
+          "feedback": "Divide by $-2$ and flip."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Divide both sides by $-2$.",
+        "Dividing by a negative flips $<$ to $>$."
+      ],
+      "explanation": "Divide by $-2$ and flip: $x > -5$. Check $x = 0$: $-2(0) = 0 < 10$. True.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Solve $-2x < 10$."
+    },
+    {
+      "id": "solve-linear-inequalities-s05",
+      "choices": [
+        {
+          "text": "$x \\ge 5$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x \\ge 2$",
+          "isCorrect": false,
+          "feedback": "Add $3$ first: $2x \\ge 10$."
+        },
+        {
+          "text": "$x \\le 5$",
+          "isCorrect": false,
+          "feedback": "Dividing by positive $2$ keeps the sign."
+        },
+        {
+          "text": "$x \\ge 10$",
+          "isCorrect": false,
+          "feedback": "That's $2x$. Divide by $2$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add $3$: $2x \\ge 10$.",
+        "Divide by $2$."
+      ],
+      "explanation": "$2x \\ge 10$, so $x \\ge 5$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Solve $2x - 3 \\ge 7$."
+    },
+    {
+      "id": "solve-linear-inequalities-s06",
+      "choices": [
+        {
+          "text": "$x < 3$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x > 3$",
+          "isCorrect": false,
+          "feedback": "You divide by $-1$ to get $x$, which flips the sign."
+        },
+        {
+          "text": "$x > -3$",
+          "isCorrect": false,
+          "feedback": "$5 - x > 2$ gives $-x > -3$, then flip: $x < 3$."
+        },
+        {
+          "text": "$x < 7$",
+          "isCorrect": false,
+          "feedback": "Subtract $5$, don't add."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $5$: $-x > -3$.",
+        "Multiply by $-1$ and flip."
+      ],
+      "explanation": "$-x > -3$; multiply by $-1$ and flip: $x < 3$. Check $x = 0$: $5 > 2$. True.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Solve $5 - x > 2$."
+    },
+    {
+      "id": "solve-linear-inequalities-s07",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: $4(6) - 1 = 23 > 20$."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Substitute: $4(6) - 1 = 23$. Is $23 > 20$?"
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Put $6$ in for $x$.",
+        "$24 - 1 = 23$."
+      ],
+      "explanation": "$4(6) - 1 = 23$, and $23 > 20$, so yes.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $x = 6$ is a solution of $4x - 1 > 20$."
+    },
+    {
+      "id": "solve-linear-inequalities-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8",
+          "feedback": "$3 \\times 8 + 4 = 28$, over $25$."
+        },
+        {
+          "value": "21",
+          "feedback": "That's the money for distance; divide by $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$3k \\le 21$.",
+        "$k \\le 7$."
+      ],
+      "explanation": "$3k \\le 21$, so $k \\le 7$ km.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*x + 4) - (25)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "(25 - 4)/3"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A taxi costs $4$ dollars plus $3$ per km. With $25$ dollars, $3k + 4 \\le 25$. What's the most whole km you can ride?"
+    }
+  ],
+  "verified": true
+}
