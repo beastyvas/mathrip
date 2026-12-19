@@ -64,3 +64,19 @@ test("number line shows with the question and steps through in Why?", async ({ p
   await expect(page.getByTestId("walkthrough-next")).toBeDisabled();
   await expect(page.getByTestId("explanation")).toBeVisible();
 });
+
+test("theme setting overrides the phone and sources are listed", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.getByTestId("tab-profile").click();
+  await page.getByTestId("theme-dark").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByTestId("tab-profile").click();
+  await page.getByTestId("theme-system").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByTestId("sources").locator("li")).toHaveCount(5);
+});

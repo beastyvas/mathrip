@@ -1,6 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ContentStore } from "../content/store";
+import type { Source } from "../content/types";
 import { importProgress, latestPlacement, shareOrDownloadBackup } from "../lib/progress";
-import { updateSettings, useSettings } from "../lib/settings";
+import { updateSettings, useSettings, type Theme } from "../lib/settings";
 import { useLive } from "../lib/useLive";
 
 export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
@@ -35,6 +37,25 @@ export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
           />
         </label>
       </section>
+
+      <h2 className="mt-8 font-round text-[20px] font-semibold">Appearance</h2>
+      <div role="radiogroup" aria-label="Theme" className="mt-3 grid grid-cols-3 gap-1 rounded-2xl bg-grid/60 p-1">
+        {THEMES.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={settings.theme === value}
+            data-testid={`theme-${value}`}
+            onClick={() => updateSettings({ theme: value })}
+            className={`min-h-[44px] rounded-xl font-round text-[16px] font-semibold transition-colors ${
+              settings.theme === value ? "bg-sheet text-ink shadow-sm" : "text-ink-soft"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       <h2 className="mt-8 font-round text-[20px] font-semibold">Placement</h2>
       <p className="mt-1 text-[15px] text-ink-soft">
@@ -77,6 +98,59 @@ export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
           {message}
         </p>
       )}
+
+      <Sources />
     </div>
+  );
+}
+
+const THEMES: [Theme, string][] = [
+  ["system", "System"],
+  ["light", "Light"],
+  ["dark", "Dark"],
+];
+
+/** Where every lesson comes from, with its license (required for adapted open content). */
+function Sources() {
+  const [rows, setRows] = useState<{ skill: string; source: Source }[]>([]);
+  useEffect(() => {
+    let live = true;
+    const skills = ContentStore.orderedSkills().filter((s) => ContentStore.hasLesson(s.id));
+    void Promise.all(skills.map(async (s) => ({ skill: s.name, source: (await ContentStore.lesson(s.id)).source }))).then((r) => {
+      if (live) setRows(r);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return (
+    <>
+      <h2 className="mt-8 font-round text-[20px] font-semibold">Sources &amp; licenses</h2>
+      <p className="mt-1 text-[15px] text-ink-soft">
+        Lessons are original or adapted from openly licensed material. Every answer is checked by a computer algebra system before it ships.
+      </p>
+      <ul className="mt-3 divide-y divide-grid overflow-hidden rounded-3xl bg-sheet ring-1 ring-grid" data-testid="sources">
+        {rows.map(({ skill, source }) => (
+          <li key={skill} className="px-5 py-3">
+            <div className="text-[16px] font-medium">{skill}</div>
+            <div className="text-[14px] text-ink-soft">
+              {source.url ? (
+                <a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                  {source.title}
+                </a>
+              ) : (
+                source.title
+              )}
+              {" · "}
+              {source.license}
+              {source.adapted ? " · adapted" : ""}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 pb-4 text-[13px] text-ink-soft">
+        Math typesetting by KaTeX (MIT), math input by MathLive (MIT), scheduling by ts-fsrs (MIT).
+      </p>
+    </>
   );
 }
