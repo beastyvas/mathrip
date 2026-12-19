@@ -1,0 +1,287 @@
+{
+  "skillId": "systems-applications",
+  "title": "Two unknowns, two facts",
+  "objective": "Set up and solve systems of equations for real situations.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "systems-applications-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "That's the chickens."
+        },
+        {
+          "value": "7",
+          "feedback": "If all $10$ were chickens: $20$ legs. Each cow adds $2$ more."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$c + w = 10$ and $2c + 4w = 28$.",
+        "Substitute $c = 10 - w$."
+      ],
+      "explanation": "$2(10 - w) + 4w = 28 \\Rightarrow 2w = 8 \\Rightarrow w = 4$ cows, $6$ chickens.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*(10 - x) + 4*x) - (28)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "(28 - 2*10)/2"
+      },
+      "type": "numericInput",
+      "prompt": "A farm has chickens and cows: $10$ animals and $28$ legs. How many cows? (Chickens have $2$ legs, cows $4$.)"
+    },
+    {
+      "id": "systems-applications-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Recipe for word problems with two unknowns:\n\n1. Name the two unknowns.\n2. Write **one equation per fact** (usually a count and a total).\n3. Solve by substitution or elimination.\n4. Check the answer in the story."
+    },
+    {
+      "id": "systems-applications-s03",
+      "choices": [
+        {
+          "text": "$p + n = 8$ and $2p + 5n = 28$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$p + n = 28$ and $2p + 5n = 8$",
+          "isCorrect": false,
+          "feedback": "The count is $8$ and the money is $28$."
+        },
+        {
+          "text": "$2p + n = 8$ and $p + 5n = 28$",
+          "isCorrect": false,
+          "feedback": "Prices belong in the money equation only."
+        },
+        {
+          "text": "$p + n = 8$ and $5p + 2n = 28$",
+          "isCorrect": false,
+          "feedback": "Pens cost $2$, notebooks $5$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "One equation counts items.",
+        "The other adds up money."
+      ],
+      "explanation": "Count: $p + n = 8$. Money: $2p + 5n = 28$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "A shop sells pens for $2$ dollars and notebooks for $5$ dollars. You buy $8$ items for $28$ dollars. Which system fits?"
+    },
+    {
+      "id": "systems-applications-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "With $6$ notebooks and $2$ pens: $4 + 30 = 34$ dollars, not $28$."
+        },
+        {
+          "value": "12",
+          "feedback": "That's the extra money; each notebook costs $3$ more than a pen."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$p = 8 - n$.",
+        "$2(8 - n) + 5n = 28 \\Rightarrow 3n = 12$."
+      ],
+      "explanation": "$16 + 3n = 28 \\Rightarrow n = 4$ notebooks and $4$ pens.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*(8 - x) + 5*x) - (28)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "(28 - 2*8)/3"
+      },
+      "type": "numericInput",
+      "prompt": "Solve it: how many notebooks did you buy?"
+    },
+    {
+      "id": "systems-applications-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "11",
+          "feedback": "That's the smaller one."
+        },
+        {
+          "value": "38",
+          "feedback": "Divide by $2$ after adding."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x + y = 30$, $x - y = 8$.",
+        "Add: $2x = 38$."
+      ],
+      "explanation": "$2x = 38 \\Rightarrow x = 19$, $y = 11$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x) - (38)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "19",
+        "tolerance": null,
+        "sympy": "(30 + 8)/2"
+      },
+      "type": "numericInput",
+      "prompt": "Two numbers have a sum of $30$ and a difference of $8$. What is the larger number?"
+    },
+    {
+      "id": "systems-applications-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "300",
+          "feedback": "Too many: the total is only $200$ tickets."
+        },
+        {
+          "value": "50",
+          "feedback": "Set up $a + s = 200$, $15a + 10s = 2500$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$a = 200 - s$.",
+        "$15(200 - s) + 10s = 2500 \\Rightarrow 5s = 500$."
+      ],
+      "explanation": "$3000 - 5s = 2500 \\Rightarrow s = 100$ students and $100$ adults.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(15*(200 - x) + 10*x) - (2500)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "100",
+        "tolerance": null,
+        "sympy": "(15*200 - 2500)/5"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A concert sold $200$ tickets. Adults paid $15$ dollars, students $10$ dollars, total $2500$ dollars. How many student tickets?"
+    },
+    {
+      "id": "systems-applications-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "10",
+          "feedback": "That's the boat's speed."
+        },
+        {
+          "value": "4",
+          "feedback": "Subtract the equations: $2c = 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract: $2c = 12 - 8$.",
+        "$c = 2$."
+      ],
+      "explanation": "$2c = 4 \\Rightarrow c = 2$ km/h; the boat does $10$ km/h in still water.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x) - (4)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "2",
+        "tolerance": null,
+        "sympy": "(12 - 8)/2"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A boat goes $24$ km downstream in $2$ hours and back upstream in $3$ hours. Speeds: $b + c = 12$, $b - c = 8$. What is the current $c$ in km/h?"
+    },
+    {
+      "id": "systems-applications-s08",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: it catches setup mistakes the algebra can't."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "A check catches mixed-up equations. $4$ cows and $6$ chickens: $10$ animals, $16 + 12 = 28$ legs. ✓"
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Does your answer fit every fact?",
+        "Count and total."
+      ],
+      "explanation": "Plug back into the story: it catches mistakes in setting up, not just in solving.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: you should always check a system's answer in the original story."
+    }
+  ],
+  "verified": true
+}

@@ -1,0 +1,258 @@
+{
+  "skillId": "slope-intercept-form",
+  "title": "y = mx + b",
+  "objective": "Read slope and y-intercept from y = mx + b and write equations in that form.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "slope-intercept-form-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5",
+          "feedback": "At $0$ km you don't pay any per-km charge."
+        },
+        {
+          "value": "2",
+          "feedback": "That's per km."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set $x = 0$.",
+        "$2(0) + 3$."
+      ],
+      "explanation": "$y = 3$: the start fee is the $y$-intercept.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "2*0 + 3"
+      },
+      "type": "numericInput",
+      "prompt": "A taxi charges $3$ dollars plus $2$ dollars per km: $y = 2x + 3$. How much is the fare for $0$ km?"
+    },
+    {
+      "id": "slope-intercept-form-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "In $y = mx + b$:\n\n- $m$ is the **slope**: the change in $y$ for each $+1$ in $x$.\n- $b$ is the **$y$-intercept**: where the line crosses the $y$-axis.\n\nFor $y = 2x + 3$: start at $(0, 3)$ and go up $2$ for every $1$ across."
+    },
+    {
+      "id": "slope-intercept-form-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "7",
+          "feedback": "$7$ is the $y$-intercept $b$."
+        },
+        {
+          "value": "4",
+          "feedback": "Keep the sign: $-4x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Match to $y = mx + b$.",
+        "$m$ is the number in front of $x$."
+      ],
+      "explanation": "$m = -4$, $b = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-4",
+        "tolerance": null,
+        "sympy": "-4"
+      },
+      "type": "numericInput",
+      "prompt": "What is the slope of $y = -4x + 7$?"
+    },
+    {
+      "id": "slope-intercept-form-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5",
+          "feedback": "Keep the sign: $-5$."
+        },
+        {
+          "value": "1/3",
+          "feedback": "That's the slope."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$b$ is the constant term.",
+        "Include its sign."
+      ],
+      "explanation": "$b = -5$: the line crosses at $(0, -5)$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-5",
+        "tolerance": null,
+        "sympy": "-5"
+      },
+      "type": "numericInput",
+      "prompt": "What is the $y$-intercept of $y = \\frac{1}{3}x - 5$?"
+    },
+    {
+      "id": "slope-intercept-form-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-2*x + 3",
+          "feedback": "Slope goes with $x$: $mx$. The intercept is the constant."
+        },
+        {
+          "value": "3*x + 2",
+          "feedback": "The intercept is $-2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$y = mx + b$ with $m = 3$, $b = -2$.",
+        "$3x + (-2)$."
+      ],
+      "explanation": "$y = 3x - 2$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "3*x - 2",
+        "tolerance": null,
+        "sympy": "3*x - 2"
+      },
+      "type": "expressionInput",
+      "prompt": "Write the line with slope $3$ and $y$-intercept $-2$. Type the right side of $y = \\ldots$"
+    },
+    {
+      "id": "slope-intercept-form-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2*x + 6",
+          "feedback": "Subtract $2x$ from both sides: the $2x$ becomes $-2x$."
+        },
+        {
+          "value": "-2*x - 6",
+          "feedback": "Only the $2x$ moves; the $6$ stays positive."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Get $y$ alone: subtract $2x$.",
+        "$y = -2x + 6$."
+      ],
+      "explanation": "$y = -2x + 6$: slope $-2$, intercept $6$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "-2*x + 6",
+        "tolerance": null,
+        "sympy": "6 - 2*x"
+      },
+      "type": "expressionInput",
+      "prompt": "Rewrite $2x + y = 6$ in slope-intercept form. Type the right side of $y = \\ldots$"
+    },
+    {
+      "id": "slope-intercept-form-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "25*x + 10",
+          "feedback": "The monthly charge is the rate: it goes with $x$."
+        },
+        {
+          "value": "35*x",
+          "feedback": "The joining fee is paid once."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rate per month: $m = 10$.",
+        "One-time fee: $b = 25$."
+      ],
+      "explanation": "$y = 10x + 25$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "10*x + 25",
+        "tolerance": null,
+        "sympy": "10*x + 25"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A gym costs $25$ dollars to join and $10$ dollars a month. Write the cost after $x$ months. Type the right side of $y = \\ldots$"
+    },
+    {
+      "id": "slope-intercept-form-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "120",
+          "feedback": "Add the $25$ joining fee."
+        },
+        {
+          "value": "420",
+          "feedback": "Multiply only the monthly part: $10 \\times 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$10 \\times 12 = 120$.",
+        "$120 + 25$."
+      ],
+      "explanation": "$10(12) + 25 = 145$ dollars.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "145",
+        "tolerance": null,
+        "sympy": "10*12 + 25"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Using $y = 10x + 25$, what does a year ($12$ months) of the gym cost?"
+    }
+  ],
+  "verified": true
+}

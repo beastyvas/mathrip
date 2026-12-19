@@ -1,0 +1,272 @@
+{
+  "skillId": "point-slope-form",
+  "title": "From a point and a slope",
+  "objective": "Write the equation of a line through a given point with a given slope.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "point-slope-form-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9",
+          "feedback": "Moving $1$ to the right adds the slope once: $5 + 2$."
+        },
+        {
+          "value": "6",
+          "feedback": "The slope is $2$, so add $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "From $x = 3$ to $x = 4$ is one step right.",
+        "One step right raises $y$ by the slope."
+      ],
+      "explanation": "One step right adds $2$: $y = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "5 + 2"
+      },
+      "type": "numericInput",
+      "prompt": "A line has slope $2$ and passes through $(3, 5)$. What is $y$ when $x = 4$?"
+    },
+    {
+      "id": "point-slope-form-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Point-slope form**: a line through $(x_1, y_1)$ with slope $m$ is\n\n$$y - y_1 = m(x - x_1)$$\n\nThrough $(3, 5)$ with slope $2$: $y - 5 = 2(x - 3)$. Expand to get $y = 2x - 1$."
+    },
+    {
+      "id": "point-slope-form-s03",
+      "choices": [
+        {
+          "text": "$y + 1 = 4(x - 2)$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$y - 1 = 4(x - 2)$",
+          "isCorrect": false,
+          "feedback": "$y_1 = -1$, so $y - (-1) = y + 1$."
+        },
+        {
+          "text": "$y + 1 = 4(x + 2)$",
+          "isCorrect": false,
+          "feedback": "$x_1 = 2$, so it's $x - 2$."
+        },
+        {
+          "text": "$y - 2 = 4(x + 1)$",
+          "isCorrect": false,
+          "feedback": "The $x$ and $y$ values are swapped."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$y - y_1 = m(x - x_1)$ with $x_1 = 2$, $y_1 = -1$.",
+        "$y - (-1) = y + 1$."
+      ],
+      "explanation": "$y - (-1) = 4(x - 2)$, which is $y + 1 = 4(x - 2)$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which is the line through $(2, -1)$ with slope $4$?"
+    },
+    {
+      "id": "point-slope-form-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x + 4",
+          "feedback": "The line passes through $(1, 4)$, not $(0, 4)$. Use $y - 4 = 3(x - 1)$."
+        },
+        {
+          "value": "3*x - 1",
+          "feedback": "$y = 3x - 3 + 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$y - 4 = 3(x - 1)$.",
+        "$y = 3x - 3 + 4$."
+      ],
+      "explanation": "$y - 4 = 3x - 3$, so $y = 3x + 1$. Check: $3(1) + 1 = 4$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "3*x + 1",
+        "tolerance": null,
+        "sympy": "4 + 3*(x - 1)"
+      },
+      "type": "expressionInput",
+      "prompt": "Write the line through $(1, 4)$ with slope $3$ in slope-intercept form. Type the right side of $y = \\ldots$"
+    },
+    {
+      "id": "point-slope-form-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2*x + 3",
+          "feedback": "Use the point: $y - 3 = 2(x - 2)$, then expand."
+        },
+        {
+          "value": "4*x - 5",
+          "feedback": "Slope: $\\frac{7 - 3}{4 - 2} = 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Slope: $\\frac{7 - 3}{4 - 2} = 2$.",
+        "$y - 3 = 2(x - 2)$."
+      ],
+      "explanation": "$m = 2$; $y - 3 = 2(x - 2) \\Rightarrow y = 2x - 1$. Check $(4, 7)$: $8 - 1 = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "2*x - 1",
+        "tolerance": null,
+        "sympy": "3 + 2*(x - 2)"
+      },
+      "type": "expressionInput",
+      "prompt": "Write the line through $(2, 3)$ and $(4, 7)$. Type the right side of $y = \\ldots$"
+    },
+    {
+      "id": "point-slope-form-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "150*x + 500",
+          "feedback": "At $x = 2$ that gives $800$. Use the point $(2, 500)$."
+        },
+        {
+          "value": "150*x - 300",
+          "feedback": "$500 - 300 = 200$: the pool started with $200$ L."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Point $(2, 500)$, slope $150$.",
+        "$y - 500 = 150(x - 2)$."
+      ],
+      "explanation": "$y = 150x - 300 + 500 = 150x + 200$: it started with $200$ L.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "150*x + 200",
+        "tolerance": null,
+        "sympy": "500 + 150*(x - 2)"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A pool has $500$ L after $2$ hours of filling at $150$ L per hour. Write the volume after $x$ hours. Type the right side of $y = \\ldots$"
+    },
+    {
+      "id": "point-slope-form-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2",
+          "feedback": "$(1, 2)$ isn't on the $y$-axis. Find the slope, then go back to $x = 0$."
+        },
+        {
+          "value": "4",
+          "feedback": "That's the slope."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Slope: $\\frac{10 - 2}{3 - 1} = 4$.",
+        "From $(1, 2)$, step back $1$: $2 - 4$."
+      ],
+      "explanation": "$m = 4$; $y - 2 = 4(x - 1) \\Rightarrow y = 4x - 2$. The intercept is $-2$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-2",
+        "tolerance": null,
+        "sympy": "2 - 4*1"
+      },
+      "type": "numericInput",
+      "prompt": "A line passes through $(1, 2)$ and $(3, 10)$. What is its $y$-intercept?"
+    },
+    {
+      "id": "point-slope-form-s08",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: expanding gives $y = 2x - 2 + 3 = 2x + 1$."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Expand: $y - 3 = 2x - 2$, so $y = 2x + 1$. They match."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Expand the left equation.",
+        "$y = 2x - 2 + 3$."
+      ],
+      "explanation": "Point-slope and slope-intercept are two ways of writing the same line.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $y - 3 = 2(x - 1)$ and $y = 2x + 1$ are the same line."
+    }
+  ],
+  "verified": true
+}

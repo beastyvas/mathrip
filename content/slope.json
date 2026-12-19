@@ -1,0 +1,272 @@
+{
+  "skillId": "slope",
+  "title": "Rise over run",
+  "objective": "Find the slope of a line from two points and describe what it means.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "slope-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4",
+          "feedback": "That's run over rise. Rise divided by run."
+        },
+        {
+          "value": "36",
+          "feedback": "Divide, don't multiply."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rise $\\div$ run.",
+        "$3 \\div 12$."
+      ],
+      "explanation": "$\\frac{3}{12} = \\frac{1}{4}$: it rises $0.25$ m for every metre across.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "1/4",
+        "tolerance": null,
+        "sympy": "Rational(3,12)"
+      },
+      "type": "numericInput",
+      "prompt": "A ramp rises $3$ m over a horizontal distance of $12$ m. How much does it rise per metre across? (Give a fraction or decimal.)"
+    },
+    {
+      "id": "slope-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Slope** measures steepness: how much $y$ changes for each step in $x$.\n\n$$m = \\frac{\\text{rise}}{\\text{run}} = \\frac{y_2 - y_1}{x_2 - x_1}$$\n\nPositive slope goes up to the right, negative goes down, zero is flat."
+    },
+    {
+      "id": "slope-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1/3",
+          "feedback": "Rise over run: $\\frac{6}{2}$, not $\\frac{2}{6}$."
+        },
+        {
+          "value": "6",
+          "feedback": "That's the rise. Divide by the run, $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rise: $8 - 2 = 6$. Run: $3 - 1 = 2$.",
+        "$6 \\div 2$."
+      ],
+      "explanation": "$m = \\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "(8 - 2)/(3 - 1)"
+      },
+      "type": "numericInput",
+      "prompt": "Find the slope through $(1, 2)$ and $(3, 8)$."
+    },
+    {
+      "id": "slope-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2",
+          "feedback": "$y$ went down from $5$ to $-3$, so the slope is negative."
+        },
+        {
+          "value": "-8",
+          "feedback": "That's the rise. The run is $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rise: $-3 - 5 = -8$.",
+        "Run: $2 - (-2) = 4$."
+      ],
+      "explanation": "$m = \\frac{-8}{4} = -2$: the line falls $2$ for every $1$ across.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-2",
+        "tolerance": null,
+        "sympy": "(-3 - 5)/(2 - (-2))"
+      },
+      "type": "numericInput",
+      "prompt": "Find the slope through $(-2, 5)$ and $(2, -3)$."
+    },
+    {
+      "id": "slope-s05",
+      "choices": [
+        {
+          "text": "$0$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "Undefined",
+          "isCorrect": false,
+          "feedback": "That's a vertical line, where the run is $0$. Here the rise is $0$."
+        },
+        {
+          "text": "$1$",
+          "isCorrect": false,
+          "feedback": "The $y$-values are equal, so there's no rise."
+        },
+        {
+          "text": "$4$",
+          "isCorrect": false,
+          "feedback": "Compute $\\frac{4 - 4}{6 - 1}$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rise: $4 - 4$.",
+        "$\\frac{0}{5} = ?$"
+      ],
+      "explanation": "$\\frac{0}{5} = 0$: a flat, horizontal line.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "What is the slope of the line through $(1, 4)$ and $(6, 4)$?"
+    },
+    {
+      "id": "slope-s06",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: swapping both points flips the sign of the top and bottom, which cancels."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Try $(1, 2), (3, 8)$ backwards: $\\frac{2 - 8}{1 - 3} = \\frac{-6}{-2} = 3$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Swap the points and recompute.",
+        "Both top and bottom change sign."
+      ],
+      "explanation": "$\\frac{y_1 - y_2}{x_1 - x_2} = \\frac{y_2 - y_1}{x_2 - x_1}$. Just use the same order on top and bottom.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: the order you pick the points in doesn't change the slope."
+    },
+    {
+      "id": "slope-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9",
+          "feedback": "That's the total growth. Divide by $3$ days."
+        },
+        {
+          "value": "1/3",
+          "feedback": "cm per day: rise over run."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Growth: $13 - 4 = 9$.",
+        "Days: $5 - 2 = 3$."
+      ],
+      "explanation": "$\\frac{9}{3} = 3$ cm per day. The slope is the rate.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "(13 - 4)/(5 - 2)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A plant was $4$ cm tall on day $2$ and $13$ cm on day $5$. What is its growth rate in cm per day?"
+    },
+    {
+      "id": "slope-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2",
+          "feedback": "The line falls from $6$ to $0$, so the slope is negative."
+        },
+        {
+          "value": "-1/2",
+          "feedback": "Rise over run: $\\frac{-6}{3}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Rise: $0 - 6 = -6$.",
+        "Run: $3 - 0 = 3$."
+      ],
+      "explanation": "$m = \\frac{-6}{3} = -2$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-2",
+        "tolerance": null,
+        "sympy": "(0 - 6)/(3 - 0)"
+      },
+      "type": "numericInput",
+      "prompt": "Find the slope through $(0, 6)$ and $(3, 0)$."
+    }
+  ],
+  "verified": true
+}

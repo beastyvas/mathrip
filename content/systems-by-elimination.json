@@ -1,0 +1,287 @@
+{
+  "skillId": "systems-by-elimination",
+  "title": "Add to cancel",
+  "objective": "Solve a system by adding or subtracting equations so one variable cancels.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "systems-by-elimination-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "14",
+          "feedback": "That's $2x$. Divide by $2$."
+        },
+        {
+          "value": "3",
+          "feedback": "Divide $14$ by $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The $y$'s cancel: $+y$ and $-y$.",
+        "$2x = 14$."
+      ],
+      "explanation": "$x = 7$, and then $7 + y = 10$ gives $y = 3$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x) - (14)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "14/2"
+      },
+      "type": "numericInput",
+      "prompt": "Add these equations: $x + y = 10$ and $x - y = 4$. You get $2x = 14$. What is $x$?"
+    },
+    {
+      "id": "systems-by-elimination-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Elimination**: line the equations up and **add or subtract** them so one variable disappears.\n\nIf no variable cancels yet, multiply one equation first so the coefficients are opposites.\n\n$\\begin{aligned} 2x + y &= 7 \\\\ x - y &= 2 \\end{aligned}$ → add: $3x = 9$, so $x = 3$, $y = 1$."
+    },
+    {
+      "id": "systems-by-elimination-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3",
+          "feedback": "That's $x$. Put $x = 3$ into $x - y = 2$."
+        },
+        {
+          "value": "-1",
+          "feedback": "$3 - y = 2$ gives $y = 1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add the equations: $3x = 9$, so $x = 3$.",
+        "$3 - y = 2$."
+      ],
+      "explanation": "$x = 3$; then $3 - y = 2$, so $y = 1$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3 - x) - (2)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "1",
+        "tolerance": null,
+        "sympy": "7 - 2*3"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $2x + y = 7$ and $x - y = 2$. What is $y$?"
+    },
+    {
+      "id": "systems-by-elimination-s04",
+      "choices": [
+        {
+          "text": "Subtract the second equation from the first",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "Add the equations",
+          "isCorrect": false,
+          "feedback": "That gives $4y$: the $y$'s pile up instead of cancelling."
+        },
+        {
+          "text": "Multiply the first by $2$",
+          "isCorrect": false,
+          "feedback": "The $y$ coefficients are already equal; just subtract."
+        },
+        {
+          "text": "Divide the second by $2$",
+          "isCorrect": false,
+          "feedback": "That doesn't make anything cancel."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Both have $+2y$.",
+        "Equal terms cancel when you subtract."
+      ],
+      "explanation": "Subtracting gives $2x = 8$, so $x = 4$, then $4 + 2y = 8$ gives $y = 2$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "For $3x + 2y = 16$ and $x + 2y = 8$, which move eliminates $y$ fastest?"
+    },
+    {
+      "id": "systems-by-elimination-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8",
+          "feedback": "That's $2x$."
+        },
+        {
+          "value": "6",
+          "feedback": "Subtract: $3x - x = 2x$ and $16 - 8 = 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract: $2x = 8$.",
+        "$x = 4$."
+      ],
+      "explanation": "$2x = 8 \\Rightarrow x = 4$, and $y = 2$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x) - (16 - 8)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "(16 - 8)/2"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $3x + 2y = 16$ and $x + 2y = 8$. What is $x$?"
+    },
+    {
+      "id": "systems-by-elimination-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3",
+          "feedback": "That's $y$."
+        },
+        {
+          "value": "14",
+          "feedback": "That's $7x$; divide by $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$6x - 3y = 3$. Add to the first: $7x = 14$.",
+        "$x = 2$."
+      ],
+      "explanation": "$7x = 14 \\Rightarrow x = 2$, then $2 + 3y = 11$ gives $y = 3$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(7*x) - (14)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "2",
+        "tolerance": null,
+        "sympy": "14/7"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x + 3y = 11$ and $2x - y = 1$. Multiply the second by $3$ first. What is $x$?"
+    },
+    {
+      "id": "systems-by-elimination-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "That's one coffee **and** a muffin."
+        },
+        {
+          "value": "15",
+          "feedback": "Subtract the equations, don't add."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract: $(2c + m) - (c + m) = 9 - 6$.",
+        "The muffins cancel."
+      ],
+      "explanation": "$c = 3$ dollars, so a muffin is $6 - 3 = 3$ dollars.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x - x) - (9 - 6)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "9 - 6"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** $2$ coffees and $1$ muffin cost $9$ dollars; $1$ coffee and $1$ muffin cost $6$ dollars. What does a coffee cost?"
+    },
+    {
+      "id": "systems-by-elimination-s08",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: both sides scale together, so the balance holds."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Doubling both sides of $x + y = 5$ gives $2x + 2y = 10$, which has exactly the same solutions."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Think of the balance: double both sides.",
+        "Does that change which $(x, y)$ work?"
+      ],
+      "explanation": "Multiplying both sides by the same non-zero number keeps the equation true for exactly the same points.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: for elimination, you can multiply an equation by any non-zero number without changing its solutions."
+    }
+  ],
+  "verified": true
+}

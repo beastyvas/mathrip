@@ -267,7 +267,7 @@
         "integers-add-subtract"
       ],
       "ccss": "6.NS.C.8",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -278,7 +278,7 @@
         "evaluate-expressions"
       ],
       "ccss": "8.F.A.3",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -289,7 +289,7 @@
         "one-step-multiply-divide"
       ],
       "ccss": "F-IF.B.4",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -300,7 +300,7 @@
         "fractions-operations"
       ],
       "ccss": "8.EE.B.6",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -311,7 +311,7 @@
         "intercepts"
       ],
       "ccss": "8.F.A.3",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -321,7 +321,7 @@
         "slope-intercept-form"
       ],
       "ccss": "F-LE.A.2",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -331,7 +331,7 @@
         "slope-intercept-form"
       ],
       "ccss": "G-GPE.B.5",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -341,7 +341,7 @@
         "slope-intercept-form"
       ],
       "ccss": "8.EE.C.8a",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -352,7 +352,7 @@
         "variables-both-sides"
       ],
       "ccss": "8.EE.C.8b",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -362,7 +362,7 @@
         "systems-by-substitution"
       ],
       "ccss": "A-REI.C.5",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -372,7 +372,7 @@
         "systems-by-elimination"
       ],
       "ccss": "8.EE.C.8c",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     }
   ]

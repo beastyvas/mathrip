@@ -1,0 +1,306 @@
+{
+  "skillId": "coordinate-plane",
+  "title": "Two numbers, one spot",
+  "objective": "Locate and describe points with coordinates (x, y) in all four quadrants.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "coordinate-plane-s01",
+      "choices": [
+        {
+          "text": "$(3, 2)$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$(2, 3)$",
+          "isCorrect": false,
+          "feedback": "The east steps ($x$) come first."
+        },
+        {
+          "text": "$(-3, 2)$",
+          "isCorrect": false,
+          "feedback": "East is the positive $x$ direction."
+        },
+        {
+          "text": "$(3, -2)$",
+          "isCorrect": false,
+          "feedback": "North is the positive $y$ direction."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Write it as $(x, y)$: east first, north second.",
+        "$x = 3$, $y = 2$."
+      ],
+      "explanation": "East $3$ gives $x = 3$, north $2$ gives $y = 2$: the point $(3, 2)$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "A treasure map says: walk $3$ steps east, then $2$ steps north. If east is $x$ and north is $y$, where is the treasure?"
+    },
+    {
+      "id": "coordinate-plane-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "A point is written $(x, y)$: **across first, then up or down**.\n\n- $x$ is positive to the right of the origin, negative to the left.\n- $y$ is positive above, negative below.\n\nThe origin is $(0, 0)$."
+    },
+    {
+      "id": "coordinate-plane-s03",
+      "choices": [
+        {
+          "text": "$4$ left, $1$ up",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$4$ right, $1$ up",
+          "isCorrect": false,
+          "feedback": "$x = -4$ is negative, so go left."
+        },
+        {
+          "text": "$1$ left, $4$ up",
+          "isCorrect": false,
+          "feedback": "The first number is across, the second is up."
+        },
+        {
+          "text": "$4$ left, $1$ down",
+          "isCorrect": false,
+          "feedback": "$y = 1$ is positive, so go up."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The first number says left or right.",
+        "Negative $x$ means left."
+      ],
+      "explanation": "$x = -4$: four to the left. $y = 1$: one up.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Where is $(-4, 1)$?"
+    },
+    {
+      "id": "coordinate-plane-s04",
+      "choices": [
+        {
+          "text": "IV",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "I",
+          "isCorrect": false,
+          "feedback": "$y = -5$ is below the $x$-axis."
+        },
+        {
+          "text": "II",
+          "isCorrect": false,
+          "feedback": "II is top left: negative $x$, positive $y$."
+        },
+        {
+          "text": "III",
+          "isCorrect": false,
+          "feedback": "III is bottom left: both negative. Here $x$ is positive."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Right or left? Up or down?",
+        "Right and down is bottom right."
+      ],
+      "explanation": "Positive $x$ (right), negative $y$ (down): bottom right, quadrant IV.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which quadrant is $(2, -5)$ in? (Quadrant I is top right; they go anticlockwise.)"
+    },
+    {
+      "id": "coordinate-plane-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1",
+          "feedback": "The $x$-axis is the horizontal line through the origin, at height $0$."
+        },
+        {
+          "value": "-1",
+          "feedback": "Points on the $x$-axis are neither above nor below it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The $x$-axis passes through $(0, 0)$.",
+        "How high is it?"
+      ],
+      "explanation": "Every point on the $x$-axis has height $0$, like $(5, 0)$ and $(-2, 0)$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "0",
+        "tolerance": null,
+        "sympy": "0"
+      },
+      "type": "numericInput",
+      "prompt": "What is the $y$-coordinate of every point on the $x$-axis?"
+    },
+    {
+      "id": "coordinate-plane-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1",
+          "feedback": "From $3$ down to $0$ is $3$ units, then $4$ more."
+        },
+        {
+          "value": "-7",
+          "feedback": "Distance is never negative."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Only $y$ changed.",
+        "From $3$ down to $-4$."
+      ],
+      "explanation": "$3 - (-4) = 7$ units, straight down.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "3 - (-4)"
+      },
+      "type": "numericInput",
+      "prompt": "You move from $(1, 3)$ to $(1, -4)$. How many units did you move?"
+    },
+    {
+      "id": "coordinate-plane-s07",
+      "choices": [
+        {
+          "text": "West and south",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "East and north",
+          "isCorrect": false,
+          "feedback": "Both coordinates are negative."
+        },
+        {
+          "text": "West and north",
+          "isCorrect": false,
+          "feedback": "$y = -2$ means south."
+        },
+        {
+          "text": "East and south",
+          "isCorrect": false,
+          "feedback": "$x = -3$ means west."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Negative $x$ is left (west).",
+        "Negative $y$ is down (south)."
+      ],
+      "explanation": "$-3$ across means west, $-2$ up means south: south-west.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "**Transfer.** A city grid puts City Hall at $(0, 0)$. The library is at $(-3, -2)$. Which direction is it from City Hall?"
+    },
+    {
+      "id": "coordinate-plane-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "16",
+          "feedback": "Perimeter adds sides; area multiplies them."
+        },
+        {
+          "value": "8",
+          "feedback": "Multiply width by height."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Width: from $x = 0$ to $5$.",
+        "Height: from $y = 0$ to $3$."
+      ],
+      "explanation": "Width $5$, height $3$: area $15$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "15",
+        "tolerance": null,
+        "sympy": "5*3"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A rectangle has corners $(0, 0)$, $(5, 0)$, $(5, 3)$ and $(0, 3)$. What is its area?"
+    }
+  ],
+  "verified": true
+}

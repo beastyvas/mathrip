@@ -1,0 +1,285 @@
+{
+  "skillId": "intercepts",
+  "title": "Where the line crosses",
+  "objective": "Find the x- and y-intercepts of a line from its equation.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "intercepts-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "55",
+          "feedback": "It drains $5$ L **per minute**, so divide."
+        },
+        {
+          "value": "300",
+          "feedback": "Divide $60$ by $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set $V = 0$.",
+        "$5t = 60$."
+      ],
+      "explanation": "$60 - 5t = 0 \\Rightarrow t = 12$ minutes. That's where the graph hits the $t$-axis.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"60 - 5*x\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "12",
+        "tolerance": null,
+        "sympy": "60/5"
+      },
+      "type": "numericInput",
+      "prompt": "A water tank holds $60$ L and drains $5$ L per minute: $V = 60 - 5t$. After how many minutes is it empty?"
+    },
+    {
+      "id": "intercepts-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The **$y$-intercept** is where a line crosses the $y$-axis. There $x = 0$.\n\nThe **$x$-intercept** is where it crosses the $x$-axis. There $y = 0$.\n\nSo: set $x = 0$ to find the $y$-intercept, and $y = 0$ to find the $x$-intercept."
+    },
+    {
+      "id": "intercepts-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8",
+          "feedback": "At $x = 0$, $y = 4(0) - 8$."
+        },
+        {
+          "value": "2",
+          "feedback": "That's the $x$-intercept. Set $x = 0$ instead."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set $x = 0$.",
+        "$4(0) - 8 = ?$"
+      ],
+      "explanation": "$y = -8$: the line crosses at $(0, -8)$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-8",
+        "tolerance": null,
+        "sympy": "4*0 - 8"
+      },
+      "type": "numericInput",
+      "prompt": "What is the $y$-intercept of $y = 4x - 8$? (Give the $y$-value.)"
+    },
+    {
+      "id": "intercepts-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-8",
+          "feedback": "That's the $y$-intercept. Set $y = 0$."
+        },
+        {
+          "value": "-2",
+          "feedback": "$4x = 8$, so $x$ is positive."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set $y = 0$: $0 = 4x - 8$.",
+        "$4x = 8$."
+      ],
+      "explanation": "$4x = 8 \\Rightarrow x = 2$: the point $(2, 0)$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"4*x - 8\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "2",
+        "tolerance": null,
+        "sympy": "8/4"
+      },
+      "type": "numericInput",
+      "prompt": "What is the $x$-intercept of $y = 4x - 8$? (Give the $x$-value.)"
+    },
+    {
+      "id": "intercepts-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4",
+          "feedback": "That's the $y$-intercept. Set $y = 0$ for the $x$-intercept."
+        },
+        {
+          "value": "12",
+          "feedback": "Divide by $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set $y = 0$: $2x = 12$.",
+        "$x = 6$."
+      ],
+      "explanation": "$2x = 12 \\Rightarrow x = 6$: $(6, 0)$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"2*x - 12\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "6",
+        "tolerance": null,
+        "sympy": "12/2"
+      },
+      "type": "numericInput",
+      "prompt": "For $2x + 3y = 12$, what is the $x$-intercept?"
+    },
+    {
+      "id": "intercepts-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "That's the $x$-intercept. Set $x = 0$."
+        },
+        {
+          "value": "12",
+          "feedback": "Divide by $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set $x = 0$: $3y = 12$.",
+        "$y = 4$."
+      ],
+      "explanation": "$3y = 12 \\Rightarrow y = 4$: $(0, 4)$. Plot $(6, 0)$ and $(0, 4)$ and join them.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"3*x - 12\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "12/3"
+      },
+      "type": "numericInput",
+      "prompt": "For $2x + 3y = 12$, what is the $y$-intercept?"
+    },
+    {
+      "id": "intercepts-s07",
+      "choices": [
+        {
+          "text": "When the battery runs out",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "The starting charge",
+          "isCorrect": false,
+          "feedback": "That's the $b$-intercept, at $t = 0$."
+        },
+        {
+          "text": "How fast it drains",
+          "isCorrect": false,
+          "feedback": "That's the $4$, the rate."
+        },
+        {
+          "text": "When it's fully charged",
+          "isCorrect": false,
+          "feedback": "The battery only goes down here."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "At the $t$-intercept, $b = 0$.",
+        "Battery $= 0$ means..."
+      ],
+      "explanation": "At the $t$-intercept, $b = 0$: the battery is empty, after $20$ hours.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "**Transfer.** A phone has $80\\%$ battery and loses $4\\%$ per hour: $b = 80 - 4t$. What does the $t$-intercept mean?"
+    },
+    {
+      "id": "intercepts-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "76",
+          "feedback": "It drops $4$ per hour; divide $80$ by $4$."
+        },
+        {
+          "value": "320",
+          "feedback": "Divide, don't multiply."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set $b = 0$: $4t = 80$.",
+        "$t = 20$."
+      ],
+      "explanation": "$80 - 4t = 0 \\Rightarrow t = 20$ hours: the $t$-intercept is $(20, 0)$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"80 - 4*x\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "20",
+        "tolerance": null,
+        "sympy": "80/4"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** For $b = 80 - 4t$, after how many hours is the battery empty?"
+    }
+  ],
+  "verified": true
+}

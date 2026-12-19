@@ -1,0 +1,285 @@
+{
+  "skillId": "systems-by-substitution",
+  "title": "Swap it in",
+  "objective": "Solve a system by replacing one variable with an expression from the other equation.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "systems-by-substitution-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "Replace $y$ with $2x$: $x + 2x = 12$."
+        },
+        {
+          "value": "12",
+          "feedback": "Combine: $3x = 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Swap $y$ for $2x$ in the second equation.",
+        "$3x = 12$."
+      ],
+      "explanation": "$x + 2x = 12 \\Rightarrow 3x = 12 \\Rightarrow x = 4$ (and $y = 8$).",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x + 2*x) - (12)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "12/3"
+      },
+      "type": "numericInput",
+      "prompt": "If $y = 2x$ and $x + y = 12$, what is $x$?"
+    },
+    {
+      "id": "systems-by-substitution-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Substitution**: when one equation says what a variable equals, **swap** that expression into the other equation.\n\n$y = x + 3$ and $2x + y = 18$: swap $y$ to get $2x + (x + 3) = 18$, so $3x = 15$, $x = 5$, and $y = 8$."
+    },
+    {
+      "id": "systems-by-substitution-s03",
+      "choices": [
+        {
+          "text": "$y = 5 + 3 = 8$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$3x + 3 = 18$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$2x + (x + 3) = 18$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$x = 5$",
+          "isCorrect": false,
+          "feedback": ""
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the order.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Substitute first.",
+        "Solve for $x$, then find $y$."
+      ],
+      "explanation": "Substitute, combine, solve for $x$, then use $y = x + 3$.",
+      "widget": null,
+      "answer": {
+        "kind": "sequence",
+        "value": "2,1,3,0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "orderSteps",
+      "prompt": "Put the steps for solving $y = x + 3$, $2x + y = 18$ in order."
+    },
+    {
+      "id": "systems-by-substitution-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3/2",
+          "feedback": "Careful: $x + 3x - 1 = 7$ gives $4x = 8$."
+        },
+        {
+          "value": "5",
+          "feedback": "That's $y$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x + (3x - 1) = 7$.",
+        "$4x - 1 = 7$."
+      ],
+      "explanation": "$4x - 1 = 7 \\Rightarrow 4x = 8 \\Rightarrow x = 2$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x + 3*x - 1) - (7)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "2",
+        "tolerance": null,
+        "sympy": "(7 + 1)/4"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $y = 3x - 1$ and $x + y = 7$. What is $x$?"
+    },
+    {
+      "id": "systems-by-substitution-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "$3 \\times 2 - 1$, don't forget the $-1$."
+        },
+        {
+          "value": "2",
+          "feedback": "That's $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Use $x = 2$.",
+        "$3(2) - 1$."
+      ],
+      "explanation": "$y = 5$. Check in $x + y = 7$: $2 + 5 = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "3*2 - 1"
+      },
+      "type": "numericInput",
+      "prompt": "For that system ($y = 3x - 1$), what is $y$?"
+    },
+    {
+      "id": "systems-by-substitution-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "That's $x$."
+        },
+        {
+          "value": "5",
+          "feedback": "$3(2y) - y = 6y - y = 5y$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Swap $x$ for $2y$: $3(2y) - y = 15$.",
+        "$5y = 15$."
+      ],
+      "explanation": "$6y - y = 15 \\Rightarrow 5y = 15 \\Rightarrow y = 3$, and $x = 6$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*2*x - x) - (15)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "15/5"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x = 2y$ and $3x - y = 15$. What is $y$?"
+    },
+    {
+      "id": "systems-by-substitution-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "18",
+          "feedback": "That's the adult ticket."
+        },
+        {
+          "value": "27/2",
+          "feedback": "Substitute: $2c + c = 27$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$a + c = 27$ with $a = 2c$.",
+        "$3c = 27$."
+      ],
+      "explanation": "$2c + c = 27 \\Rightarrow c = 9$ dollars, and the adult ticket is $18$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x + x) - (27)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "9",
+        "tolerance": null,
+        "sympy": "27/3"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Tickets: an adult costs twice a child's ticket, $a = 2c$. One adult and one child cost $27$ dollars. What does a child's ticket cost?"
+    },
+    {
+      "id": "systems-by-substitution-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "12",
+          "feedback": "That's the larger one."
+        },
+        {
+          "value": "10",
+          "feedback": "That would make them equal."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Let them be $x$ and $x + 4$.",
+        "$x + (x + 4) = 20$."
+      ],
+      "explanation": "$2x + 4 = 20 \\Rightarrow x = 8$, so the numbers are $8$ and $12$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x + x + 4) - (20)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "(20 - 4)/2"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Two numbers add to $20$, and one is $4$ more than the other. What is the smaller number?"
+    }
+  ],
+  "verified": true
+}

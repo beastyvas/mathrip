@@ -1,0 +1,275 @@
+{
+  "skillId": "graph-by-points",
+  "title": "Make a table, draw a line",
+  "objective": "Graph a line by computing points from its equation.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "graph-by-points-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9",
+          "feedback": "Multiply first: $2 \\times 3 = 6$, then add $1$."
+        },
+        {
+          "value": "6",
+          "feedback": "Don't forget the $+1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Replace $x$ with $3$.",
+        "$2(3) + 1$."
+      ],
+      "explanation": "$y = 2(3) + 1 = 7$, so $(3, 7)$ is on the line.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "2*3 + 1"
+      },
+      "type": "numericInput",
+      "prompt": "For $y = 2x + 1$, what is $y$ when $x = 3$?"
+    },
+    {
+      "id": "graph-by-points-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "An equation like $y = 2x + 1$ is a rule: pick an $x$, the rule gives $y$. Each pair $(x, y)$ is a point.\n\n| $x$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $y$ | $1$ | $3$ | $5$ |\n\nPlot two or three of these points and join them with a straight line."
+    },
+    {
+      "id": "graph-by-points-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-5",
+          "feedback": "$2(-2) = -4$, then $-4 + 1$."
+        },
+        {
+          "value": "5",
+          "feedback": "$2 \\times (-2)$ is negative."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2 \\times (-2) = -4$.",
+        "$-4 + 1 = ?$"
+      ],
+      "explanation": "$y = -4 + 1 = -3$: the point $(-2, -3)$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-3",
+        "tolerance": null,
+        "sympy": "2*(-2) + 1"
+      },
+      "type": "numericInput",
+      "prompt": "For $y = 2x + 1$, what is $y$ when $x = -2$?"
+    },
+    {
+      "id": "graph-by-points-s04",
+      "choices": [
+        {
+          "text": "$(2, 4)$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$(4, 2)$",
+          "isCorrect": false,
+          "feedback": "Put $x = 4$: $y = 10$."
+        },
+        {
+          "text": "$(0, 2)$",
+          "isCorrect": false,
+          "feedback": "At $x = 0$, $y = -2$."
+        },
+        {
+          "text": "$(1, 3)$",
+          "isCorrect": false,
+          "feedback": "At $x = 1$, $y = 1$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Test each point in the rule.",
+        "$x = 2$: $3(2) - 2 = 4$."
+      ],
+      "explanation": "$3(2) - 2 = 4$, so $(2, 4)$ fits.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which point is on the line $y = 3x - 2$?"
+    },
+    {
+      "id": "graph-by-points-s05",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right: $-1 + 6 = 5$."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Check: $-(1) + 6 = 5$. It works."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Put $x = 1$ in.",
+        "$-1 + 6 = ?$"
+      ],
+      "explanation": "$y = -1 + 6 = 5$, matching the point.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $(1, 5)$ is on the line $y = -x + 6$."
+    },
+    {
+      "id": "graph-by-points-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "11",
+          "feedback": "Half of $4$ is $2$, not $8$."
+        },
+        {
+          "value": "2",
+          "feedback": "Don't forget the $+3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$\\frac{1}{2} \\times 4 = 2$.",
+        "$2 + 3 = ?$"
+      ],
+      "explanation": "$y = 2 + 3 = 5$. Picking even $x$ keeps the fractions away.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "Rational(1,2)*4 + 3"
+      },
+      "type": "numericInput",
+      "prompt": "For $y = \\frac{1}{2}x + 3$, what is $y$ when $x = 4$?"
+    },
+    {
+      "id": "graph-by-points-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "108",
+          "feedback": "Multiply first: $2 \\times 6 = 12$."
+        },
+        {
+          "value": "12",
+          "feedback": "That's how much burned. What's left?"
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2 \\times 6 = 12$ cm burned.",
+        "$20 - 12 = ?$"
+      ],
+      "explanation": "$h = 20 - 12 = 8$ cm.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "20 - 2*6"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A candle is $20$ cm tall and burns $2$ cm per hour: $h = 20 - 2t$. How tall is it after $6$ hours?"
+    },
+    {
+      "id": "graph-by-points-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "20",
+          "feedback": "It loses $2$ cm each hour."
+        },
+        {
+          "value": "18",
+          "feedback": "Solve $20 - 2t = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2t = 20$.",
+        "$t = 10$."
+      ],
+      "explanation": "$20 - 2t = 0 \\Rightarrow t = 10$ hours.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"20 - 2*x\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "10",
+        "tolerance": null,
+        "sympy": "20/2"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Same candle, $h = 20 - 2t$. After how many hours is it gone ($h = 0$)?"
+    }
+  ],
+  "verified": true
+}
