@@ -12,7 +12,7 @@ Lessons: 30/30 verified.
 
 ## PASS distributive-property (10 steps, 8 gradable, 74 math strings)
 
-## PASS evaluate-expressions (10 steps, 9 gradable, 95 math strings)
+## PASS evaluate-expressions (10 steps, 9 gradable, 113 math strings)
 
 ## PASS fractions-operations (12 steps, 9 gradable, 76 math strings)
 

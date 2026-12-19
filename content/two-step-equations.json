@@ -42,7 +42,35 @@
         "sympy": "(19 - 3)/2"
       },
       "type": "numericInput",
-      "prompt": "A taxi charges $3$ dollars plus $2$ dollars per km. A ride cost $19$ dollars. How many km was it?"
+      "prompt": "A taxi charges $3$ dollars plus $2$ dollars per km. A ride cost $19$ dollars. How many km was it?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x + 3 = 19",
+              "note": "Start with the equation.",
+              "lhs": "2*x + 3",
+              "rhs": "19",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 16",
+              "note": "Subtract $3$ from both sides.",
+              "lhs": "2*x",
+              "rhs": "16",
+              "rel": "="
+            },
+            {
+              "tex": "x = 8",
+              "note": "Divide both sides by $2$. So $x = 8$.",
+              "lhs": "x",
+              "rhs": "8",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "two-step-equations-s02",
@@ -136,7 +164,35 @@
         "sympy": "(23 + 5)/4"
       },
       "type": "numericInput",
-      "prompt": "Solve $4x - 5 = 23$."
+      "prompt": "Solve $4x - 5 = 23$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "4 x - 5 = 23",
+              "note": "Start with the equation.",
+              "lhs": "4*x - 1*5",
+              "rhs": "23",
+              "rel": "="
+            },
+            {
+              "tex": "4 x = 28",
+              "note": "Add $5$ to both sides.",
+              "lhs": "4*x",
+              "rhs": "28",
+              "rel": "="
+            },
+            {
+              "tex": "x = 7",
+              "note": "Divide both sides by $4$. So $x = 7$.",
+              "lhs": "x",
+              "rhs": "7",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "two-step-equations-s05",
@@ -171,7 +227,35 @@
         "sympy": "(2 - 8)/3"
       },
       "type": "numericInput",
-      "prompt": "Solve $3x + 8 = 2$."
+      "prompt": "Solve $3x + 8 = 2$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x + 8 = 2",
+              "note": "Start with the equation.",
+              "lhs": "3*x + 8",
+              "rhs": "2",
+              "rel": "="
+            },
+            {
+              "tex": "3 x = -6",
+              "note": "Subtract $8$ from both sides.",
+              "lhs": "3*x",
+              "rhs": "-6",
+              "rel": "="
+            },
+            {
+              "tex": "x = -2",
+              "note": "Divide both sides by $3$. So $x = -2$.",
+              "lhs": "x",
+              "rhs": "-2",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "two-step-equations-s06",
@@ -206,7 +290,35 @@
         "sympy": "(6 - 1)*2"
       },
       "type": "numericInput",
-      "prompt": "Solve $\\frac{x}{2} + 1 = 6$."
+      "prompt": "Solve $\\frac{x}{2} + 1 = 6$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\frac{x}{2} + 1 = 6",
+              "note": "Start with the equation.",
+              "lhs": "x/2 + 1",
+              "rhs": "6",
+              "rel": "="
+            },
+            {
+              "tex": "\\frac{x}{2} = 5",
+              "note": "Subtract $1$ from both sides.",
+              "lhs": "x/2",
+              "rhs": "5",
+              "rel": "="
+            },
+            {
+              "tex": "x = 10",
+              "note": "Multiply both sides by $2$. So $x = 10$.",
+              "lhs": "x",
+              "rhs": "10",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "two-step-equations-s07",
@@ -241,7 +353,35 @@
         "sympy": "(4 - 10)/(-2)"
       },
       "type": "numericInput",
-      "prompt": "Solve $10 - 2x = 4$."
+      "prompt": "Solve $10 - 2x = 4$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "10 - 2 x = 4",
+              "note": "Start with the equation.",
+              "lhs": "10 - 2*x",
+              "rhs": "4",
+              "rel": "="
+            },
+            {
+              "tex": "- 2 x = -6",
+              "note": "Subtract $10$ from both sides.",
+              "lhs": "-2*x",
+              "rhs": "-6",
+              "rel": "="
+            },
+            {
+              "tex": "x = 3",
+              "note": "Divide both sides by $-2$. So $x = 3$.",
+              "lhs": "x",
+              "rhs": "3",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "two-step-equations-s08",
@@ -276,7 +416,35 @@
         "sympy": "(40 - 15)/5"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A phone plan is $15$ dollars a month plus $5$ dollars per GB. One month cost $40$ dollars. How many GB were used?"
+      "prompt": "**Transfer.** A phone plan is $15$ dollars a month plus $5$ dollars per GB. One month cost $40$ dollars. How many GB were used?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5 x + 15 = 40",
+              "note": "Start with the equation.",
+              "lhs": "5*x + 15",
+              "rhs": "40",
+              "rel": "="
+            },
+            {
+              "tex": "5 x = 25",
+              "note": "Subtract $15$ from both sides.",
+              "lhs": "5*x",
+              "rhs": "25",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $5$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "two-step-equations-s09",
@@ -311,7 +479,35 @@
         "sympy": "(110 - 50)/12"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** You have $50$ dollars and save $12$ dollars a week. After how many weeks will you have $110$ dollars?"
+      "prompt": "**Transfer.** You have $50$ dollars and save $12$ dollars a week. After how many weeks will you have $110$ dollars?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "12 x + 50 = 110",
+              "note": "Start with the equation.",
+              "lhs": "12*x + 50",
+              "rhs": "110",
+              "rel": "="
+            },
+            {
+              "tex": "12 x = 60",
+              "note": "Subtract $50$ from both sides.",
+              "lhs": "12*x",
+              "rhs": "60",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $12$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

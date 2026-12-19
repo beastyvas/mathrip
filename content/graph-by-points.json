@@ -268,7 +268,35 @@
         "sympy": "20/2"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** Same candle, $h = 20 - 2t$. After how many hours is it gone ($h = 0$)?"
+      "prompt": "**Transfer.** Same candle, $h = 20 - 2t$. After how many hours is it gone ($h = 0$)?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "20 = 2 x",
+              "note": "Start with the equation.",
+              "lhs": "20",
+              "rhs": "2*x",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 20",
+              "note": "Swap the sides so $x$ is on the left.",
+              "lhs": "2*x",
+              "rhs": "20",
+              "rel": "="
+            },
+            {
+              "tex": "x = 10",
+              "note": "Divide both sides by $2$. So $x = 10$.",
+              "lhs": "x",
+              "rhs": "10",
+              "rel": "="
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

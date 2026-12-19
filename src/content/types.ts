@@ -52,6 +52,10 @@ export const VisualSchema = z.discriminatedUnion("kind", [
   }),
   z.object({ kind: z.literal("exprSteps"), params: z.object({ steps: z.array(z.string()) }) }),
   z.object({
+    kind: z.literal("algebraSteps"),
+    params: z.object({ lines: z.array(z.object({ tex: z.string(), note: z.string() })) }),
+  }),
+  z.object({
     kind: z.literal("fractionBars"),
     params: z.object({ a: Frac, b: Frac, op: z.enum(["+", "-", "*", "/"]) }),
   }),

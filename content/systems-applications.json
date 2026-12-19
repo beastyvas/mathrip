@@ -42,7 +42,42 @@
         "sympy": "(28 - 2*10)/2"
       },
       "type": "numericInput",
-      "prompt": "A farm has chickens and cows: $10$ animals and $28$ legs. How many cows? (Chickens have $2$ legs, cows $4$.)"
+      "prompt": "A farm has chickens and cows: $10$ animals and $28$ legs. How many cows? (Chickens have $2$ legs, cows $4$.)",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 \\left(10 - x\\right) + 4 x = 28",
+              "note": "Start with the equation.",
+              "lhs": "4*x + 2*(10 - x)",
+              "rhs": "28",
+              "rel": "="
+            },
+            {
+              "tex": "2 x + 20 = 28",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "2*x + 20",
+              "rhs": "28",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 8",
+              "note": "Subtract $20$ from both sides.",
+              "lhs": "2*x",
+              "rhs": "8",
+              "rel": "="
+            },
+            {
+              "tex": "x = 4",
+              "note": "Divide both sides by $2$. So $x = 4$.",
+              "lhs": "x",
+              "rhs": "4",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-applications-s02",
@@ -141,7 +176,42 @@
         "sympy": "(28 - 2*8)/3"
       },
       "type": "numericInput",
-      "prompt": "Solve it: how many notebooks did you buy?"
+      "prompt": "Solve it: how many notebooks did you buy?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 \\left(8 - x\\right) + 5 x = 28",
+              "note": "Start with the equation.",
+              "lhs": "5*x + 2*(8 - x)",
+              "rhs": "28",
+              "rel": "="
+            },
+            {
+              "tex": "3 x + 16 = 28",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "3*x + 16",
+              "rhs": "28",
+              "rel": "="
+            },
+            {
+              "tex": "3 x = 12",
+              "note": "Subtract $16$ from both sides.",
+              "lhs": "3*x",
+              "rhs": "12",
+              "rel": "="
+            },
+            {
+              "tex": "x = 4",
+              "note": "Divide both sides by $3$. So $x = 4$.",
+              "lhs": "x",
+              "rhs": "4",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-applications-s05",
@@ -176,7 +246,28 @@
         "sympy": "(30 + 8)/2"
       },
       "type": "numericInput",
-      "prompt": "Two numbers have a sum of $30$ and a difference of $8$. What is the larger number?"
+      "prompt": "Two numbers have a sum of $30$ and a difference of $8$. What is the larger number?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x = 38",
+              "note": "Start with the equation.",
+              "lhs": "2*x",
+              "rhs": "38",
+              "rel": "="
+            },
+            {
+              "tex": "x = 19",
+              "note": "Divide both sides by $2$. So $x = 19$.",
+              "lhs": "x",
+              "rhs": "19",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-applications-s06",
@@ -211,7 +302,42 @@
         "sympy": "(15*200 - 2500)/5"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A concert sold $200$ tickets. Adults paid $15$ dollars, students $10$ dollars, total $2500$ dollars. How many student tickets?"
+      "prompt": "**Transfer.** A concert sold $200$ tickets. Adults paid $15$ dollars, students $10$ dollars, total $2500$ dollars. How many student tickets?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "15 \\left(200 - x\\right) + 10 x = 2500",
+              "note": "Start with the equation.",
+              "lhs": "10*x + 15*(200 - x)",
+              "rhs": "2500",
+              "rel": "="
+            },
+            {
+              "tex": "3000 - 5 x = 2500",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "3000 - 5*x",
+              "rhs": "2500",
+              "rel": "="
+            },
+            {
+              "tex": "- 5 x = -500",
+              "note": "Subtract $3000$ from both sides.",
+              "lhs": "-5*x",
+              "rhs": "-500",
+              "rel": "="
+            },
+            {
+              "tex": "x = 100",
+              "note": "Divide both sides by $-5$. So $x = 100$.",
+              "lhs": "x",
+              "rhs": "100",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-applications-s07",
@@ -246,7 +372,28 @@
         "sympy": "(12 - 8)/2"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A boat goes $24$ km downstream in $2$ hours and back upstream in $3$ hours. Speeds: $b + c = 12$, $b - c = 8$. What is the current $c$ in km/h?"
+      "prompt": "**Transfer.** A boat goes $24$ km downstream in $2$ hours and back upstream in $3$ hours. Speeds: $b + c = 12$, $b - c = 8$. What is the current $c$ in km/h?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x = 4",
+              "note": "Start with the equation.",
+              "lhs": "2*x",
+              "rhs": "4",
+              "rel": "="
+            },
+            {
+              "tex": "x = 2",
+              "note": "Divide both sides by $2$. So $x = 2$.",
+              "lhs": "x",
+              "rhs": "2",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-applications-s08",

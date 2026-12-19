@@ -312,7 +312,24 @@
         "sympy": "x + 2*x + x + 2*x"
       },
       "type": "expressionInput",
-      "prompt": "**Transfer.** A rectangle has sides $x$, $2x$, $x$ and $2x$. Write its perimeter, simplified."
+      "prompt": "**Transfer.** A rectangle has sides $x$, $2x$, $x$ and $2x$. Write its perimeter, simplified.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x + 2 x + x + 2 x",
+              "note": "Start with the expression.",
+              "expr": "x + x + 2*x + 2*x"
+            },
+            {
+              "tex": "6 x",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "6*x"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "combine-like-terms-s10",

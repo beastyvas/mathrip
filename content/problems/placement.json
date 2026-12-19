@@ -313,7 +313,19 @@
           "sympy": "3*(-2)**2 - 2*(-2)"
         },
         "type": "numericInput",
-        "prompt": "Evaluate $3x^2 - 2x$ when $x = -2$."
+        "prompt": "Evaluate $3x^2 - 2x$ when $x = -2$.",
+        "visual": {
+          "kind": "exprSteps",
+          "params": {
+            "steps": [
+              "3 \\times \\boxed{(-2)^{2}} - 2 \\times (-2)",
+              "\\boxed{3 \\times 4} - 2 \\times (-2)",
+              "12 - \\boxed{2 \\times (-2)}",
+              "\\boxed{12 - (-4)}",
+              "16"
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -351,7 +363,24 @@
           "sympy": "4*x + 7 - x + 2"
         },
         "type": "expressionInput",
-        "prompt": "Simplify $4x + 7 - x + 2$."
+        "prompt": "Simplify $4x + 7 - x + 2$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "4 x + 7 - x + 2",
+                "note": "Start with the expression.",
+                "expr": "-x + 4*x + 2 + 7"
+              },
+              {
+                "tex": "3 x + 9",
+                "note": "Combine like terms: add the coefficients of matching terms.",
+                "expr": "3*x + 9"
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },

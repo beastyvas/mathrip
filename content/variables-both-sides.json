@@ -42,7 +42,42 @@
         "sympy": "20/(9 - 5)"
       },
       "type": "numericInput",
-      "prompt": "Gym A costs $20 + 5m$ dollars for $m$ months; Gym B costs $9m$. After how many months do they cost the same? Solve $20 + 5m = 9m$."
+      "prompt": "Gym A costs $20 + 5m$ dollars for $m$ months; Gym B costs $9m$. After how many months do they cost the same? Solve $20 + 5m = 9m$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "20 + 5 x = 9 x",
+              "note": "Start with the equation.",
+              "lhs": "5*x + 20",
+              "rhs": "9*x",
+              "rel": "="
+            },
+            {
+              "tex": "20 - 4 x = 0",
+              "note": "Subtract $9 x$ from both sides to get the $x$ terms together.",
+              "lhs": "20 - 4*x",
+              "rhs": "0",
+              "rel": "="
+            },
+            {
+              "tex": "- 4 x = -20",
+              "note": "Subtract $20$ from both sides.",
+              "lhs": "-4*x",
+              "rhs": "-20",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $-4$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "variables-both-sides-s02",
@@ -97,7 +132,42 @@
         "sympy": "(12 - 3)/(5 - 2)"
       },
       "type": "numericInput",
-      "prompt": "Solve $5x + 3 = 2x + 12$."
+      "prompt": "Solve $5x + 3 = 2x + 12$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5 x + 3 = 2 x + 12",
+              "note": "Start with the equation.",
+              "lhs": "5*x + 3",
+              "rhs": "2*x + 12",
+              "rel": "="
+            },
+            {
+              "tex": "3 x + 3 = 12",
+              "note": "Subtract $2 x$ from both sides to get the $x$ terms together.",
+              "lhs": "3*x + 3",
+              "rhs": "12",
+              "rel": "="
+            },
+            {
+              "tex": "3 x = 9",
+              "note": "Subtract $3$ from both sides.",
+              "lhs": "3*x",
+              "rhs": "9",
+              "rel": "="
+            },
+            {
+              "tex": "x = 3",
+              "note": "Divide both sides by $3$. So $x = 3$.",
+              "lhs": "x",
+              "rhs": "3",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "variables-both-sides-s04",
@@ -132,7 +202,42 @@
         "sympy": "(8 + 4)/(7 - 3)"
       },
       "type": "numericInput",
-      "prompt": "Solve $7x - 4 = 3x + 8$."
+      "prompt": "Solve $7x - 4 = 3x + 8$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "7 x - 4 = 3 x + 8",
+              "note": "Start with the equation.",
+              "lhs": "7*x - 1*4",
+              "rhs": "3*x + 8",
+              "rel": "="
+            },
+            {
+              "tex": "4 x - 4 = 8",
+              "note": "Subtract $3 x$ from both sides to get the $x$ terms together.",
+              "lhs": "4*x - 4",
+              "rhs": "8",
+              "rel": "="
+            },
+            {
+              "tex": "4 x = 12",
+              "note": "Add $4$ to both sides.",
+              "lhs": "4*x",
+              "rhs": "12",
+              "rel": "="
+            },
+            {
+              "tex": "x = 3",
+              "note": "Divide both sides by $4$. So $x = 3$.",
+              "lhs": "x",
+              "rhs": "3",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "variables-both-sides-s05",
@@ -167,7 +272,42 @@
         "sympy": "9/3"
       },
       "type": "numericInput",
-      "prompt": "Solve $2x + 9 = 5x$."
+      "prompt": "Solve $2x + 9 = 5x$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x + 9 = 5 x",
+              "note": "Start with the equation.",
+              "lhs": "2*x + 9",
+              "rhs": "5*x",
+              "rel": "="
+            },
+            {
+              "tex": "9 - 3 x = 0",
+              "note": "Subtract $5 x$ from both sides to get the $x$ terms together.",
+              "lhs": "9 - 3*x",
+              "rhs": "0",
+              "rel": "="
+            },
+            {
+              "tex": "- 3 x = -9",
+              "note": "Subtract $9$ from both sides.",
+              "lhs": "-3*x",
+              "rhs": "-9",
+              "rel": "="
+            },
+            {
+              "tex": "x = 3",
+              "note": "Divide both sides by $-3$. So $x = 3$.",
+              "lhs": "x",
+              "rhs": "3",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "variables-both-sides-s06",
@@ -202,7 +342,49 @@
         "sympy": "(6 + 4)/2"
       },
       "type": "numericInput",
-      "prompt": "Solve $4(x - 1) = 2x + 6$."
+      "prompt": "Solve $4(x - 1) = 2x + 6$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "4 \\left(x - 1\\right) = 2 x + 6",
+              "note": "Start with the equation.",
+              "lhs": "4*(x - 1*1)",
+              "rhs": "2*x + 6",
+              "rel": "="
+            },
+            {
+              "tex": "4 x - 4 = 2 x + 6",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "4*x - 4",
+              "rhs": "2*x + 6",
+              "rel": "="
+            },
+            {
+              "tex": "2 x - 4 = 6",
+              "note": "Subtract $2 x$ from both sides to get the $x$ terms together.",
+              "lhs": "2*x - 4",
+              "rhs": "6",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 10",
+              "note": "Add $4$ to both sides.",
+              "lhs": "2*x",
+              "rhs": "10",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $2$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "variables-both-sides-s07",
@@ -281,7 +463,42 @@
         "sympy": "(30 - 10)/(9 - 5)"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** Ana has $30$ dollars and saves $5$ a week. Ben has $10$ dollars and saves $9$ a week. After how many weeks do they have the same? Solve $30 + 5w = 10 + 9w$."
+      "prompt": "**Transfer.** Ana has $30$ dollars and saves $5$ a week. Ben has $10$ dollars and saves $9$ a week. After how many weeks do they have the same? Solve $30 + 5w = 10 + 9w$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "30 + 5 x = 10 + 9 x",
+              "note": "Start with the equation.",
+              "lhs": "5*x + 30",
+              "rhs": "9*x + 10",
+              "rel": "="
+            },
+            {
+              "tex": "30 - 4 x = 10",
+              "note": "Subtract $9 x$ from both sides to get the $x$ terms together.",
+              "lhs": "30 - 4*x",
+              "rhs": "10",
+              "rel": "="
+            },
+            {
+              "tex": "- 4 x = -20",
+              "note": "Subtract $30$ from both sides.",
+              "lhs": "-4*x",
+              "rhs": "-20",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $-4$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

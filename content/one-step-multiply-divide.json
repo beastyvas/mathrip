@@ -42,7 +42,28 @@
         "sympy": "36/4"
       },
       "type": "numericInput",
-      "prompt": "$4$ identical boxes weigh $36$ kg together. How much does one box weigh?"
+      "prompt": "$4$ identical boxes weigh $36$ kg together. How much does one box weigh?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "4 x = 36",
+              "note": "Start with the equation.",
+              "lhs": "4*x",
+              "rhs": "36",
+              "rel": "="
+            },
+            {
+              "tex": "x = 9",
+              "note": "Divide both sides by $4$. So $x = 9$.",
+              "lhs": "x",
+              "rhs": "9",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-multiply-divide-s02",
@@ -97,7 +118,28 @@
         "sympy": "15/3"
       },
       "type": "numericInput",
-      "prompt": "Solve $3x = 15$."
+      "prompt": "Solve $3x = 15$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x = 15",
+              "note": "Start with the equation.",
+              "lhs": "3*x",
+              "rhs": "15",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $3$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-multiply-divide-s04",
@@ -132,7 +174,28 @@
         "sympy": "6*2"
       },
       "type": "numericInput",
-      "prompt": "Solve $\\frac{x}{2} = 6$."
+      "prompt": "Solve $\\frac{x}{2} = 6$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\frac{x}{2} = 6",
+              "note": "Start with the equation.",
+              "lhs": "x/2",
+              "rhs": "6",
+              "rel": "="
+            },
+            {
+              "tex": "x = 12",
+              "note": "Multiply both sides by $2$. So $x = 12$.",
+              "lhs": "x",
+              "rhs": "12",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-multiply-divide-s05",
@@ -167,7 +230,28 @@
         "sympy": "30/(-5)"
       },
       "type": "numericInput",
-      "prompt": "Solve $-5x = 30$."
+      "prompt": "Solve $-5x = 30$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "- 5 x = 30",
+              "note": "Start with the equation.",
+              "lhs": "-5*x",
+              "rhs": "30",
+              "rel": "="
+            },
+            {
+              "tex": "x = -6",
+              "note": "Divide both sides by $-5$. So $x = -6$.",
+              "lhs": "x",
+              "rhs": "-6",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-multiply-divide-s06",
@@ -202,7 +286,28 @@
         "sympy": "4*(-3)"
       },
       "type": "numericInput",
-      "prompt": "Solve $\\frac{x}{-3} = 4$."
+      "prompt": "Solve $\\frac{x}{-3} = 4$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\frac{x}{-3} = 4",
+              "note": "Start with the equation.",
+              "lhs": "x/(-3)",
+              "rhs": "4",
+              "rel": "="
+            },
+            {
+              "tex": "x = -12",
+              "note": "Multiply both sides by $-3$. So $x = -12$.",
+              "lhs": "x",
+              "rhs": "-12",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-multiply-divide-s07",
@@ -281,7 +386,28 @@
         "sympy": "10*Rational(3,2)"
       },
       "type": "numericInput",
-      "prompt": "Solve $\\frac{2}{3}x = 10$."
+      "prompt": "Solve $\\frac{2}{3}x = 10$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\frac{2 x}{3} = 10",
+              "note": "Start with the equation.",
+              "lhs": "2*x/3",
+              "rhs": "10",
+              "rel": "="
+            },
+            {
+              "tex": "x = 15",
+              "note": "Divide both sides by $\\frac{2}{3}$. So $x = 15$.",
+              "lhs": "x",
+              "rhs": "15",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-multiply-divide-s09",
@@ -316,7 +442,28 @@
         "sympy": "240/3"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A car travels $240$ km in $3$ hours at a steady speed. Solve $3s = 240$ for the speed in km/h."
+      "prompt": "**Transfer.** A car travels $240$ km in $3$ hours at a steady speed. Solve $3s = 240$ for the speed in km/h.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x = 240",
+              "note": "Start with the equation.",
+              "lhs": "3*x",
+              "rhs": "240",
+              "rel": "="
+            },
+            {
+              "tex": "x = 80",
+              "note": "Divide both sides by $3$. So $x = 80$.",
+              "lhs": "x",
+              "rhs": "80",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-multiply-divide-s10",
@@ -351,7 +498,28 @@
         "sympy": "14*5"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A bill split evenly $5$ ways comes to $14$ dollars each. Solve $\\frac{b}{5} = 14$ for the total bill."
+      "prompt": "**Transfer.** A bill split evenly $5$ ways comes to $14$ dollars each. Solve $\\frac{b}{5} = 14$ for the total bill.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\frac{x}{5} = 14",
+              "note": "Start with the equation.",
+              "lhs": "x/5",
+              "rhs": "14",
+              "rel": "="
+            },
+            {
+              "tex": "x = 70",
+              "note": "Multiply both sides by $5$. So $x = 70$.",
+              "lhs": "x",
+              "rhs": "70",
+              "rel": "="
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

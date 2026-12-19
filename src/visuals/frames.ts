@@ -99,6 +99,8 @@ export function frames(v: Visual): string[] {
         i === 0 ? "Find what to do first: it's boxed." : i === n - 1 ? `That's the answer: $${v.params.steps[i]}$.` : "Write the result, then box the next part.",
       );
     }
+    case "algebraSteps":
+      return v.params.lines.map((l) => l.note);
     case "fractionBars": {
       const { a, b, op } = v.params;
       const A = fracTex(...a);
@@ -168,11 +170,12 @@ export function finalValue(v: Visual): number | null {
     case "percentBar":
       return percentAnswer(v.params);
     case "exprSteps":
+    case "algebraSteps":
       return null;
   }
 }
 
 /** Whether the question may show this picture before it's answered. */
 export function showsInQuestion(v: Visual): boolean {
-  return v.kind !== "exprSteps";
+  return v.kind !== "exprSteps" && v.kind !== "algebraSteps";
 }

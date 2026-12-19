@@ -17,6 +17,8 @@ export function VisualFigure({ visual, frame, question = false }: { visual: Visu
       return <Signs p={visual.params} frame={frame} />;
     case "exprSteps":
       return <ExprSteps p={visual.params} frame={frame} />;
+    case "algebraSteps":
+      return <AlgebraSteps p={visual.params} frame={frame} />;
     case "fractionBars":
       return <FractionBars p={visual.params} frame={frame} />;
     case "percentBar":
@@ -201,6 +203,25 @@ function ExprSteps({ p, frame }: { p: Kind<"exprSteps">; frame: number }) {
       {p.steps.slice(0, frame + 1).map((s, i) => (
         <motion.div key={i} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className={i === frame ? "" : "opacity-50"}>
           <MathText text={`$${i > 0 ? "= " : ""}${s}$`} inline />
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+// ---------- algebra: one move per line ----------
+
+function AlgebraSteps({ p, frame }: { p: Kind<"algebraSteps">; frame: number }) {
+  return (
+    <div className="space-y-1.5 text-center text-[19px]" data-testid="algebra-steps">
+      {p.lines.slice(0, frame + 1).map((l, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className={`rounded-xl px-2 py-1 ${i === frame ? "bg-accent/10" : "opacity-50"}`}
+        >
+          <MathText text={`$${l.tex}$`} inline />
         </motion.div>
       ))}
     </div>

@@ -123,7 +123,17 @@
         "sympy": "2*6 - 5"
       },
       "type": "numericInput",
-      "prompt": "If $n = 6$, what is $2n - 5$?"
+      "prompt": "If $n = 6$, what is $2n - 5$?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{2 \\times 6} - 5",
+            "\\boxed{12 - 5}",
+            "7"
+          ]
+        }
+      }
     },
     {
       "id": "evaluate-expressions-s05",
@@ -187,7 +197,17 @@
         "sympy": "4*2 + (-5)"
       },
       "type": "numericInput",
-      "prompt": "If $a = 2$ and $b = -5$, what is $4a + b$?"
+      "prompt": "If $a = 2$ and $b = -5$, what is $4a + b$?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{4 \\times 2} + (-5)",
+            "\\boxed{8 + (-5)}",
+            "3"
+          ]
+        }
+      }
     },
     {
       "id": "evaluate-expressions-s07",
@@ -219,7 +239,17 @@
         "sympy": "2*(3 + 4)"
       },
       "type": "numericInput",
-      "prompt": "If $x = 3$, what is $2(x + 4)$?"
+      "prompt": "If $x = 3$, what is $2(x + 4)$?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "2 \\times \\boxed{3 + 4}",
+            "\\boxed{2 \\times 7}",
+            "14"
+          ]
+        }
+      }
     },
     {
       "id": "evaluate-expressions-s08",
@@ -251,7 +281,17 @@
         "sympy": "(4 + 8)/3"
       },
       "type": "numericInput",
-      "prompt": "If $y = 4$, what is $\\frac{y + 8}{3}$?"
+      "prompt": "If $y = 4$, what is $\\frac{y + 8}{3}$?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{4 + 8} \\div 3",
+            "\\boxed{12 \\div 3}",
+            "4"
+          ]
+        }
+      }
     },
     {
       "id": "evaluate-expressions-s09",
@@ -283,7 +323,17 @@
         "sympy": "Rational(18,10)*25 + 32"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** The temperature in Fahrenheit is $1.8C + 32$. What is it when $C = 25$?"
+      "prompt": "**Transfer.** The temperature in Fahrenheit is $1.8C + 32$. What is it when $C = 25$?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{\\frac{9}{5} \\times 25} + 32",
+            "\\boxed{45 + 32}",
+            "77"
+          ]
+        }
+      }
     },
     {
       "id": "evaluate-expressions-s10",
@@ -315,7 +365,17 @@
         "sympy": "5*3**2"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A ball dropped from a height falls $5t^2$ metres in $t$ seconds. How far does it fall in $3$ seconds?"
+      "prompt": "**Transfer.** A ball dropped from a height falls $5t^2$ metres in $t$ seconds. How far does it fall in $3$ seconds?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "5 \\times \\boxed{3^{2}}",
+            "\\boxed{5 \\times 9}",
+            "45"
+          ]
+        }
+      }
     }
   ],
   "verified": true

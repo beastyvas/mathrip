@@ -42,7 +42,28 @@
         "sympy": "14/2"
       },
       "type": "numericInput",
-      "prompt": "Add these equations: $x + y = 10$ and $x - y = 4$. You get $2x = 14$. What is $x$?"
+      "prompt": "Add these equations: $x + y = 10$ and $x - y = 4$. You get $2x = 14$. What is $x$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x = 14",
+              "note": "Start with the equation.",
+              "lhs": "2*x",
+              "rhs": "14",
+              "rel": "="
+            },
+            {
+              "tex": "x = 7",
+              "note": "Divide both sides by $2$. So $x = 7$.",
+              "lhs": "x",
+              "rhs": "7",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-by-elimination-s02",
@@ -97,7 +118,35 @@
         "sympy": "7 - 2*3"
       },
       "type": "numericInput",
-      "prompt": "Solve $2x + y = 7$ and $x - y = 2$. What is $y$?"
+      "prompt": "Solve $2x + y = 7$ and $x - y = 2$. What is $y$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 - x = 2",
+              "note": "Start with the equation.",
+              "lhs": "3 - x",
+              "rhs": "2",
+              "rel": "="
+            },
+            {
+              "tex": "- x = -1",
+              "note": "Subtract $3$ from both sides.",
+              "lhs": "-x",
+              "rhs": "-1",
+              "rel": "="
+            },
+            {
+              "tex": "x = 1",
+              "note": "Divide both sides by $-1$. So $x = 1$.",
+              "lhs": "x",
+              "rhs": "1",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-by-elimination-s04",
@@ -176,7 +225,35 @@
         "sympy": "(16 - 8)/2"
       },
       "type": "numericInput",
-      "prompt": "Solve $3x + 2y = 16$ and $x + 2y = 8$. What is $x$?"
+      "prompt": "Solve $3x + 2y = 16$ and $x + 2y = 8$. What is $x$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x = 16 - 8",
+              "note": "Start with the equation.",
+              "lhs": "2*x",
+              "rhs": "16 - 1*8",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 8",
+              "note": "Combine like terms on each side.",
+              "lhs": "2*x",
+              "rhs": "8",
+              "rel": "="
+            },
+            {
+              "tex": "x = 4",
+              "note": "Divide both sides by $2$. So $x = 4$.",
+              "lhs": "x",
+              "rhs": "4",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-by-elimination-s06",
@@ -211,7 +288,28 @@
         "sympy": "14/7"
       },
       "type": "numericInput",
-      "prompt": "Solve $x + 3y = 11$ and $2x - y = 1$. Multiply the second by $3$ first. What is $x$?"
+      "prompt": "Solve $x + 3y = 11$ and $2x - y = 1$. Multiply the second by $3$ first. What is $x$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "7 x = 14",
+              "note": "Start with the equation.",
+              "lhs": "7*x",
+              "rhs": "14",
+              "rel": "="
+            },
+            {
+              "tex": "x = 2",
+              "note": "Divide both sides by $7$. So $x = 2$.",
+              "lhs": "x",
+              "rhs": "2",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-by-elimination-s07",
@@ -246,7 +344,28 @@
         "sympy": "9 - 6"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** $2$ coffees and $1$ muffin cost $9$ dollars; $1$ coffee and $1$ muffin cost $6$ dollars. What does a coffee cost?"
+      "prompt": "**Transfer.** $2$ coffees and $1$ muffin cost $9$ dollars; $1$ coffee and $1$ muffin cost $6$ dollars. What does a coffee cost?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x - x = 9 - 6",
+              "note": "Start with the equation.",
+              "lhs": "-x + 2*x",
+              "rhs": "9 - 1*6",
+              "rel": "="
+            },
+            {
+              "tex": "x = 3",
+              "note": "Combine like terms on each side. So $x = 3$.",
+              "lhs": "x",
+              "rhs": "3",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-by-elimination-s08",

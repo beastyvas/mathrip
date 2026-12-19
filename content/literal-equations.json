@@ -42,7 +42,28 @@
         "sympy": "24/6"
       },
       "type": "numericInput",
-      "prompt": "Area is $A = \\ell w$. A rectangle has area $24$ and length $6$. What is its width?"
+      "prompt": "Area is $A = \\ell w$. A rectangle has area $24$ and length $6$. What is its width?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "6 x = 24",
+              "note": "Start with the equation.",
+              "lhs": "6*x",
+              "rhs": "24",
+              "rel": "="
+            },
+            {
+              "tex": "x = 4",
+              "note": "Divide both sides by $6$. So $x = 4$.",
+              "lhs": "x",
+              "rhs": "4",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "literal-equations-s02",
@@ -237,7 +258,28 @@
         "sympy": "52/4"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** The perimeter of a square is $P = 4s$. If $P = 52$ cm, how long is each side?"
+      "prompt": "**Transfer.** The perimeter of a square is $P = 4s$. If $P = 52$ cm, how long is each side?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "4 x = 52",
+              "note": "Start with the equation.",
+              "lhs": "4*x",
+              "rhs": "52",
+              "rel": "="
+            },
+            {
+              "tex": "x = 13",
+              "note": "Divide both sides by $4$. So $x = 13$.",
+              "lhs": "x",
+              "rhs": "13",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "literal-equations-s08",

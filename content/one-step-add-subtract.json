@@ -42,7 +42,28 @@
         "sympy": "12 - 5"
       },
       "type": "numericInput",
-      "prompt": "A scale balances. One side has a bag of $x$ grams and a $5$ g weight; the other side has $12$ g. What is $x$?"
+      "prompt": "A scale balances. One side has a bag of $x$ grams and a $5$ g weight; the other side has $12$ g. What is $x$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x + 5 = 12",
+              "note": "Start with the equation.",
+              "lhs": "x + 5",
+              "rhs": "12",
+              "rel": "="
+            },
+            {
+              "tex": "x = 7",
+              "note": "Subtract $5$ from both sides. So $x = 7$.",
+              "lhs": "x",
+              "rhs": "7",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-add-subtract-s02",
@@ -141,7 +162,28 @@
         "sympy": "20 - 9"
       },
       "type": "numericInput",
-      "prompt": "Solve $x + 9 = 20$."
+      "prompt": "Solve $x + 9 = 20$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x + 9 = 20",
+              "note": "Start with the equation.",
+              "lhs": "x + 9",
+              "rhs": "20",
+              "rel": "="
+            },
+            {
+              "tex": "x = 11",
+              "note": "Subtract $9$ from both sides. So $x = 11$.",
+              "lhs": "x",
+              "rhs": "11",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-add-subtract-s05",
@@ -176,7 +218,28 @@
         "sympy": "10 + 4"
       },
       "type": "numericInput",
-      "prompt": "Solve $x - 4 = 10$."
+      "prompt": "Solve $x - 4 = 10$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x - 4 = 10",
+              "note": "Start with the equation.",
+              "lhs": "x - 1*4",
+              "rhs": "10",
+              "rel": "="
+            },
+            {
+              "tex": "x = 14",
+              "note": "Add $4$ to both sides. So $x = 14$.",
+              "lhs": "x",
+              "rhs": "14",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-add-subtract-s06",
@@ -211,7 +274,28 @@
         "sympy": "3 - 7"
       },
       "type": "numericInput",
-      "prompt": "Solve $x + 7 = 3$."
+      "prompt": "Solve $x + 7 = 3$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x + 7 = 3",
+              "note": "Start with the equation.",
+              "lhs": "x + 7",
+              "rhs": "3",
+              "rel": "="
+            },
+            {
+              "tex": "x = -4",
+              "note": "Subtract $7$ from both sides. So $x = -4$.",
+              "lhs": "x",
+              "rhs": "-4",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-add-subtract-s07",
@@ -246,7 +330,35 @@
         "sympy": "15 + 6"
       },
       "type": "numericInput",
-      "prompt": "Solve $15 = x - 6$."
+      "prompt": "Solve $15 = x - 6$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "15 = x - 6",
+              "note": "Start with the equation.",
+              "lhs": "15",
+              "rhs": "x - 1*6",
+              "rel": "="
+            },
+            {
+              "tex": "x - 6 = 15",
+              "note": "Swap the sides so $x$ is on the left.",
+              "lhs": "x - 6",
+              "rhs": "15",
+              "rel": "="
+            },
+            {
+              "tex": "x = 21",
+              "note": "Add $6$ to both sides. So $x = 21$.",
+              "lhs": "x",
+              "rhs": "21",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-add-subtract-s08",
@@ -315,7 +427,28 @@
         "sympy": "47 + 18"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** After spending $18$ dollars you have $47$ left. Solve $x - 18 = 47$ for how much you started with."
+      "prompt": "**Transfer.** After spending $18$ dollars you have $47$ left. Solve $x - 18 = 47$ for how much you started with.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x - 18 = 47",
+              "note": "Start with the equation.",
+              "lhs": "x - 1*18",
+              "rhs": "47",
+              "rel": "="
+            },
+            {
+              "tex": "x = 65",
+              "note": "Add $18$ to both sides. So $x = 65$.",
+              "lhs": "x",
+              "rhs": "65",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "one-step-add-subtract-s10",
@@ -350,7 +483,28 @@
         "sympy": "23 - 8"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A plant grew $8$ cm and is now $23$ cm tall. Solve $x + 8 = 23$ for its old height."
+      "prompt": "**Transfer.** A plant grew $8$ cm and is now $23$ cm tall. Solve $x + 8 = 23$ for its old height.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x + 8 = 23",
+              "note": "Start with the equation.",
+              "lhs": "x + 8",
+              "rhs": "23",
+              "rel": "="
+            },
+            {
+              "tex": "x = 15",
+              "note": "Subtract $8$ from both sides. So $x = 15$.",
+              "lhs": "x",
+              "rhs": "15",
+              "rel": "="
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

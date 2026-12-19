@@ -138,7 +138,24 @@
         "sympy": "5*(x + 2)"
       },
       "type": "expressionInput",
-      "prompt": "Expand $5(x + 2)$."
+      "prompt": "Expand $5(x + 2)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5 \\left(x + 2\\right)",
+              "note": "Start with the expression.",
+              "expr": "5*(x + 2)"
+            },
+            {
+              "tex": "5 x + 10",
+              "note": "Distribute: multiply into every term in the brackets.",
+              "expr": "5*x + 10"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "distributive-property-s05",
@@ -173,7 +190,24 @@
         "sympy": "3*(2*x - 4)"
       },
       "type": "expressionInput",
-      "prompt": "Expand $3(2x - 4)$."
+      "prompt": "Expand $3(2x - 4)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 \\left(2 x - 4\\right)",
+              "note": "Start with the expression.",
+              "expr": "3*(2*x - 1*4)"
+            },
+            {
+              "tex": "6 x - 12",
+              "note": "Distribute: multiply into every term in the brackets.",
+              "expr": "6*x - 12"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "distributive-property-s06",
@@ -228,7 +262,29 @@
         "sympy": "-2*(x - 5)"
       },
       "type": "expressionInput",
-      "prompt": "Expand $-2(x - 5)$."
+      "prompt": "Expand $-2(x - 5)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "- 2 \\left(x - 5\\right)",
+              "note": "Start with the expression.",
+              "expr": "-2*(x - 1*5)"
+            },
+            {
+              "tex": "- 2 x + 10",
+              "note": "Distribute: multiply into every term in the brackets. A minus in front flips each sign inside.",
+              "expr": "10 - 2*x"
+            },
+            {
+              "tex": "10 - 2 x",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "10 - 2*x"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "distributive-property-s08",
@@ -263,7 +319,24 @@
         "sympy": "-(x + 7)"
       },
       "type": "expressionInput",
-      "prompt": "Expand $-(x + 7)$."
+      "prompt": "Expand $-(x + 7)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "-7 - x",
+              "note": "Start with the expression.",
+              "expr": "-x - 7"
+            },
+            {
+              "tex": "- x - 7",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "-x - 7"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "distributive-property-s09",
@@ -330,7 +403,24 @@
         "sympy": "4*(x + 6)"
       },
       "type": "expressionInput",
-      "prompt": "**Transfer.** A garden is $4$ m wide and $x + 6$ m long. Write its area, expanded."
+      "prompt": "**Transfer.** A garden is $4$ m wide and $x + 6$ m long. Write its area, expanded.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "4 \\left(x + 6\\right)",
+              "note": "Start with the expression.",
+              "expr": "4*(x + 6)"
+            },
+            {
+              "tex": "4 x + 24",
+              "note": "Distribute: multiply into every term in the brackets.",
+              "expr": "4*x + 24"
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

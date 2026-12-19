@@ -42,7 +42,42 @@
         "sympy": "14/2 - 3"
       },
       "type": "numericInput",
-      "prompt": "Solve $2(x + 3) = 14$."
+      "prompt": "Solve $2(x + 3) = 14$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 \\left(x + 3\\right) = 14",
+              "note": "Start with the equation.",
+              "lhs": "2*(x + 3)",
+              "rhs": "14",
+              "rel": "="
+            },
+            {
+              "tex": "2 x + 6 = 14",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "2*x + 6",
+              "rhs": "14",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 8",
+              "note": "Subtract $6$ from both sides.",
+              "lhs": "2*x",
+              "rhs": "8",
+              "rel": "="
+            },
+            {
+              "tex": "x = 4",
+              "note": "Divide both sides by $2$. So $x = 4$.",
+              "lhs": "x",
+              "rhs": "4",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "multi-step-equations-s02",
@@ -97,7 +132,42 @@
         "sympy": "(21 + 4)/5"
       },
       "type": "numericInput",
-      "prompt": "Solve $3x + 2x - 4 = 21$."
+      "prompt": "Solve $3x + 2x - 4 = 21$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x + 2 x - 4 = 21",
+              "note": "Start with the equation.",
+              "lhs": "2*x + 3*x - 1*4",
+              "rhs": "21",
+              "rel": "="
+            },
+            {
+              "tex": "5 x - 4 = 21",
+              "note": "Combine like terms on each side.",
+              "lhs": "5*x - 4",
+              "rhs": "21",
+              "rel": "="
+            },
+            {
+              "tex": "5 x = 25",
+              "note": "Add $4$ to both sides.",
+              "lhs": "5*x",
+              "rhs": "25",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $5$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "multi-step-equations-s04",
@@ -181,7 +251,42 @@
         "sympy": "(10 + 6)/4"
       },
       "type": "numericInput",
-      "prompt": "Solve $3(x - 2) + x = 10$."
+      "prompt": "Solve $3(x - 2) + x = 10$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 \\left(x - 2\\right) + x = 10",
+              "note": "Start with the equation.",
+              "lhs": "x + 3*(x - 1*2)",
+              "rhs": "10",
+              "rel": "="
+            },
+            {
+              "tex": "4 x - 6 = 10",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "4*x - 6",
+              "rhs": "10",
+              "rel": "="
+            },
+            {
+              "tex": "4 x = 16",
+              "note": "Add $6$ to both sides.",
+              "lhs": "4*x",
+              "rhs": "16",
+              "rel": "="
+            },
+            {
+              "tex": "x = 4",
+              "note": "Divide both sides by $4$. So $x = 4$.",
+              "lhs": "x",
+              "rhs": "4",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "multi-step-equations-s06",
@@ -216,7 +321,42 @@
         "sympy": "5"
       },
       "type": "numericInput",
-      "prompt": "Solve $5 - 2(x + 1) = -7$."
+      "prompt": "Solve $5 - 2(x + 1) = -7$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5 - 2 \\left(x + 1\\right) = -7",
+              "note": "Start with the equation.",
+              "lhs": "5 - 2*(x + 1)",
+              "rhs": "-7",
+              "rel": "="
+            },
+            {
+              "tex": "3 - 2 x = -7",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "3 - 2*x",
+              "rhs": "-7",
+              "rel": "="
+            },
+            {
+              "tex": "- 2 x = -10",
+              "note": "Subtract $3$ from both sides.",
+              "lhs": "-2*x",
+              "rhs": "-10",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $-2$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "multi-step-equations-s07",
@@ -251,7 +391,42 @@
         "sympy": "36/3 - 4"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** Three friends each pay for a $x$ dollar ticket plus a $4$ dollar snack, $36$ dollars in total. Solve $3(x + 4) = 36$."
+      "prompt": "**Transfer.** Three friends each pay for a $x$ dollar ticket plus a $4$ dollar snack, $36$ dollars in total. Solve $3(x + 4) = 36$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 \\left(x + 4\\right) = 36",
+              "note": "Start with the equation.",
+              "lhs": "3*(x + 4)",
+              "rhs": "36",
+              "rel": "="
+            },
+            {
+              "tex": "3 x + 12 = 36",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "3*x + 12",
+              "rhs": "36",
+              "rel": "="
+            },
+            {
+              "tex": "3 x = 24",
+              "note": "Subtract $12$ from both sides.",
+              "lhs": "3*x",
+              "rhs": "24",
+              "rel": "="
+            },
+            {
+              "tex": "x = 8",
+              "note": "Divide both sides by $3$. So $x = 8$.",
+              "lhs": "x",
+              "rhs": "8",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "multi-step-equations-s08",
@@ -286,7 +461,35 @@
         "sympy": "42/6"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A rectangle's perimeter is $2(x + 2x) = 42$ cm. What is $x$?"
+      "prompt": "**Transfer.** A rectangle's perimeter is $2(x + 2x) = 42$ cm. What is $x$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 \\left(x + 2 x\\right) = 42",
+              "note": "Start with the equation.",
+              "lhs": "2*(x + 2*x)",
+              "rhs": "42",
+              "rel": "="
+            },
+            {
+              "tex": "6 x = 42",
+              "note": "Distribute, then combine like terms.",
+              "lhs": "6*x",
+              "rhs": "42",
+              "rel": "="
+            },
+            {
+              "tex": "x = 7",
+              "note": "Divide both sides by $6$. So $x = 7$.",
+              "lhs": "x",
+              "rhs": "7",
+              "rel": "="
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

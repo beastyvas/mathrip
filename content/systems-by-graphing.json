@@ -218,7 +218,42 @@
         "sympy": "(5 - 1)/2"
       },
       "type": "numericInput",
-      "prompt": "The lines $y = x + 1$ and $y = -x + 5$ cross. What is the $x$-coordinate of the crossing point?"
+      "prompt": "The lines $y = x + 1$ and $y = -x + 5$ cross. What is the $x$-coordinate of the crossing point?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x + 1 = - x + 5",
+              "note": "Start with the equation.",
+              "lhs": "x + 1",
+              "rhs": "5 - x",
+              "rel": "="
+            },
+            {
+              "tex": "2 x + 1 = 5",
+              "note": "Add $x$ to both sides to get the $x$ terms together.",
+              "lhs": "2*x + 1",
+              "rhs": "5",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 4",
+              "note": "Subtract $1$ from both sides.",
+              "lhs": "2*x",
+              "rhs": "4",
+              "rel": "="
+            },
+            {
+              "tex": "x = 2",
+              "note": "Divide both sides by $2$. So $x = 2$.",
+              "lhs": "x",
+              "rhs": "2",
+              "rel": "="
+            }
+          ]
+        }
+      }
     },
     {
       "id": "systems-by-graphing-s07",
@@ -285,7 +320,42 @@
         "sympy": "10/2"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** Using plans A ($y = 2x + 10$) and B ($y = 4x$), after how many months do they cost the same?"
+      "prompt": "**Transfer.** Using plans A ($y = 2x + 10$) and B ($y = 4x$), after how many months do they cost the same?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x + 10 = 4 x",
+              "note": "Start with the equation.",
+              "lhs": "2*x + 10",
+              "rhs": "4*x",
+              "rel": "="
+            },
+            {
+              "tex": "10 - 2 x = 0",
+              "note": "Subtract $4 x$ from both sides to get the $x$ terms together.",
+              "lhs": "10 - 2*x",
+              "rhs": "0",
+              "rel": "="
+            },
+            {
+              "tex": "- 2 x = -10",
+              "note": "Subtract $10$ from both sides.",
+              "lhs": "-2*x",
+              "rhs": "-10",
+              "rel": "="
+            },
+            {
+              "tex": "x = 5",
+              "note": "Divide both sides by $-2$. So $x = 5$.",
+              "lhs": "x",
+              "rhs": "5",
+              "rel": "="
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true

@@ -9,11 +9,17 @@ confirms the picture ends on the verified answer. Kinds:
   exprSteps      an expression reduced one operation at a time, next operation boxed
   fractionBars   two fractions and an operation
   percentBar     a percent of an amount, a fraction as a percent, or a percent off/up
+  algebraSteps   an equation solved one move per line, or an expression distributed and
+                 combined (built with SymPy in algebra_steps.py; every line is re-checked)
 """
 from __future__ import annotations
 
 import ast
+import json
+import re
 from fractions import Fraction as F
+
+import algebra_steps
 
 Num = F
 
@@ -169,8 +175,37 @@ def _int_chain(t, ops):
     return [(op, as_int(x)) for op, x in items]
 
 
+# Equation steps whose unknown isn't called x in the problem (the equation solves for b).
+NOT_X = {"point-slope-form", "parallel-perpendicular"}
+REWRITE = {"combine-like-terms", "distributive-property", "simplify-expressions"}
+REL_RE = re.compile(r"\$[^$]*?(\\le|\\ge|<|>)[^$]*\$")
+
+
+def _algebra(step: dict, skill_id: str) -> dict | None:
+    try:
+        if step.get("type") == "expressionInput" and skill_id in REWRITE:
+            lines = algebra_steps.rewrite_lines(step["answer"]["sympy"] or step["answer"]["value"])
+        elif step.get("type") == "numericInput" and skill_id not in NOT_X:
+            params = json.loads((step.get("widget") or {}).get("params") or "{}")
+            if "equation" not in params or params.get("variable", "x") != "x":
+                return None
+            rel = "="
+            if skill_id == "solve-linear-inequalities":
+                m = REL_RE.search(step["prompt"])
+                rel = m.group(1) if m else "="
+            lines = algebra_steps.solve_lines(params["equation"], rel)
+        else:
+            return None
+    except (algebra_steps.NoSteps, SyntaxError, TypeError, ValueError):
+        return None
+    return {"kind": "algebraSteps", "params": {"lines": lines}}
+
+
 def derive(step: dict, skill_id: str) -> dict | None:
     """A visual for this step, or None when nothing fits."""
+    alg = _algebra(step, skill_id)
+    if alg:
+        return alg
     expr = (step.get("answer") or {}).get("sympy")
     if step.get("type") != "numericInput" or not expr:
         return None
@@ -187,7 +222,7 @@ def derive(step: dict, skill_id: str) -> dict | None:
             if len(items) < 2:
                 return None
             return {"kind": "signs", "params": {"terms": [{"op": op, "value": v} for op, v in items]}}
-        if skill_id == "order-of-operations":
+        if skill_id in ("order-of-operations", "evaluate-expressions"):
             steps = reduce_steps(t)
             return {"kind": "exprSteps", "params": {"steps": steps}} if len(steps) > 2 else None
         if skill_id == "fractions-operations":
@@ -257,6 +292,8 @@ def check(step: dict) -> list[str]:
     visual = step.get("visual")
     if not visual:
         return []
+    if visual["kind"] == "algebraSteps":
+        return [f"{step['id']}: {e}" for e in algebra_steps.check_lines(visual["params"]["lines"], step["answer"]["value"])]
     try:
         got = result(visual)
         want = F(step["answer"]["value"].strip())

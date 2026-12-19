@@ -24,8 +24,10 @@ function toNumber(value: string): number {
 describe("visual frames", () => {
   const withVisual = allSteps().filter((s): s is Step & { visual: Visual } => !!s.visual);
 
-  it("every unit 1 picture kind ships", () => {
-    expect(new Set(withVisual.map((s) => s.visual.kind))).toEqual(new Set(["numberLine", "signs", "exprSteps", "fractionBars", "percentBar"]));
+  it("every picture kind ships", () => {
+    expect(new Set(withVisual.map((s) => s.visual.kind))).toEqual(
+      new Set(["numberLine", "signs", "exprSteps", "fractionBars", "percentBar", "algebraSteps"]),
+    );
   });
 
   it("every shipped picture lands on its step's answer", () => {
@@ -33,6 +35,16 @@ describe("visual frames", () => {
       const got = finalValue(s.visual);
       if (got === null) continue;
       expect(got, s.id).toBeCloseTo(toNumber(s.answer.value), 6);
+    }
+  });
+
+  it("every algebra step-through ends with x alone, on the answer", () => {
+    for (const s of withVisual) {
+      if (s.visual.kind !== "algebraSteps" || s.type !== "numericInput") continue;
+      const last = s.visual.params.lines.at(-1)!.tex;
+      const m = /^x (=|<|>|\\le|\\ge) (-?\d+)$/.exec(last);
+      if (!m) continue; // fractional answers print as \frac; the pipeline checks those
+      expect(Number(m[2]), s.id).toBe(toNumber(s.answer.value));
     }
   });
 

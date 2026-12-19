@@ -106,7 +106,28 @@
         "sympy": "12/3"
       },
       "type": "numericInput",
-      "prompt": "Solve $3x \\le 12$. The answer is $x \\le \\, ?$"
+      "prompt": "Solve $3x \\le 12$. The answer is $x \\le \\, ?$",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x \\le 12",
+              "note": "Start with the inequality.",
+              "lhs": "3*x",
+              "rhs": "12",
+              "rel": "\\le"
+            },
+            {
+              "tex": "x \\le 4",
+              "note": "Divide both sides by $3$. So $x \\le 4$.",
+              "lhs": "x",
+              "rhs": "4",
+              "rel": "\\le"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "solve-linear-inequalities-s04",
@@ -307,7 +328,35 @@
         "sympy": "(25 - 4)/3"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** A taxi costs $4$ dollars plus $3$ per km. With $25$ dollars, $3k + 4 \\le 25$. What's the most whole km you can ride?"
+      "prompt": "**Transfer.** A taxi costs $4$ dollars plus $3$ per km. With $25$ dollars, $3k + 4 \\le 25$. What's the most whole km you can ride?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x + 4 \\le 25",
+              "note": "Start with the inequality.",
+              "lhs": "3*x + 4",
+              "rhs": "25",
+              "rel": "\\le"
+            },
+            {
+              "tex": "3 x \\le 21",
+              "note": "Subtract $4$ from both sides.",
+              "lhs": "3*x",
+              "rhs": "21",
+              "rel": "\\le"
+            },
+            {
+              "tex": "x \\le 7",
+              "note": "Divide both sides by $3$. So $x \\le 7$.",
+              "lhs": "x",
+              "rhs": "7",
+              "rel": "\\le"
+            }
+          ]
+        }
+      }
     }
   ],
   "verified": true
