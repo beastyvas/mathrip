@@ -45,6 +45,18 @@ export interface ReviewLog {
   log: string;
 }
 
+/** A content problem the learner flagged on a step, exported for fixing in the pipeline. */
+export interface Report {
+  id?: number;
+  stepId: string;
+  skillId: string;
+  /** lesson, review or placement */
+  where: string;
+  prompt: string;
+  note: string;
+  at: number;
+}
+
 export interface DailyActivity {
   day: string; // local YYYY-MM-DD
   problemsSolved: number;
@@ -93,6 +105,7 @@ export class AxiomDB extends Dexie {
   hintCache!: EntityTable<HintCache, "key">;
   placements!: EntityTable<Placement, "id">;
   unitReviews!: EntityTable<UnitReview, "id">;
+  reports!: EntityTable<Report, "id">;
 
   constructor(name = "axiom") {
     super(name);
@@ -107,6 +120,7 @@ export class AxiomDB extends Dexie {
     });
     this.version(2).stores({ placements: "++id, at" });
     this.version(3).stores({ unitReviews: "++id, unitId, at" });
+    this.version(4).stores({ reports: "++id, stepId, at" });
   }
 }
 

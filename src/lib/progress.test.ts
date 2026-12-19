@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "../db/db";
-import { backfillSkillStates, completeLesson, currentStreak, exportProgress, finishReviewSession, importProgress, recordAttempt, reviewsDue, saveUnitReview, savePlacement, streakState, unitReviewBest } from "./progress";
+import { backfillSkillStates, completeLesson, currentStreak, exportProgress, finishReviewSession, importProgress, recordAttempt, resetProgress, saveReport, exportReports, reviewsDue, saveUnitReview, savePlacement, streakState, unitReviewBest } from "./progress";
 import { Rating } from "./srs";
 
 beforeEach(async () => {
@@ -113,5 +113,37 @@ describe("backfill", () => {
     const st = await db.skillStates.get("order-of-operations");
     expect(st!.due).toBeLessThanOrEqual(Date.now());
     expect(await reviewsDue()).toBe(1);
+  });
+});
+
+describe("reset and reports", () => {
+  const report = { stepId: "slope-s03", skillId: "slope", where: "lesson", prompt: "Find the slope", note: "  answer looks wrong  " };
+
+  it("saves a trimmed report and exports it", async () => {
+    await saveReport(report, 1000);
+    const out = await exportReports();
+    expect(out.kind).toBe("reports");
+    expect(out.reports).toHaveLength(1);
+    expect(out.reports[0]).toMatchObject({ stepId: "slope-s03", note: "answer looks wrong", at: 1000 });
+  });
+
+  it("reset erases progress but keeps reports", async () => {
+    await completeLesson("slope", 1, 1000);
+    await saveReport(report);
+    await resetProgress();
+    expect(await db.lessonProgress.count()).toBe(0);
+    expect(await db.dailyActivity.count()).toBe(0);
+    expect(await currentStreak()).toBe(0);
+    expect(await db.reports.count()).toBe(1);
+  });
+
+  it("backups carry reports, and an older backup without them leaves reports alone", async () => {
+    await saveReport(report);
+    const backup = await exportProgress();
+    expect(backup.tables.reports).toHaveLength(1);
+    const older: Partial<typeof backup.tables> = { ...backup.tables };
+    delete older.reports;
+    await importProgress({ ...backup, tables: older });
+    expect(await db.reports.count()).toBe(1);
   });
 });

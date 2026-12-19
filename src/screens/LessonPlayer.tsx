@@ -2,8 +2,9 @@ import { AnimatePresence, motion, useAnimate } from "framer-motion";
 import type { MathfieldElement } from "mathlive";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "../components/Button";
-import { MathFieldContext } from "../components/MathInput";
+import { loadMathLive, MathFieldContext } from "../components/MathInput";
 import { MathKeypad } from "../components/MathKeypad";
+import { ReportSheet, type ReportTarget } from "../components/ReportSheet";
 import { ScratchPad, type Stroke } from "../components/ScratchPad";
 import { FeedbackSheet, Hints } from "../components/StepChrome";
 import { ContentStore } from "../content/store";
@@ -131,7 +132,9 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
 
   return (
     <MathFieldContext.Provider value={mathField}>
-    <Shell progress={progress} onExit={onExit} scratch={gradable ? { key: step.id, prompt: step.prompt } : undefined}>
+    <Shell progress={progress} onExit={onExit} scratch={gradable ? { key: step.id, prompt: step.prompt } : undefined}
+      report={{ stepId: step.id, skillId: lesson.skillId, where: "lesson", prompt: step.prompt }}
+    >
       <div ref={scroller} className={`scroll-area flex-1 px-5 pt-4 ${keypad ? "pb-8" : "pb-56"}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -192,15 +195,24 @@ export function Shell({
   progress,
   onExit,
   scratch,
+  report,
   children,
 }: {
   progress: number;
   onExit: () => void;
   /** The current problem; shows the scratch-pad button. Ink is kept per problem key. */
   scratch?: { key: string; prompt: string };
+  /** The current step; shows the "Report a problem" flag. */
+  report?: ReportTarget;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [reporting, setReporting] = useState(false);
+  // Start fetching MathLive as soon as any problem screen shows, without blocking its paint.
+  useEffect(() => {
+    void loadMathLive();
+  }, []);
+  const [reported, setReported] = useState<string | null>(null);
   const [ink, setInk] = useState<{ key: string; strokes: Stroke[] }>({ key: "", strokes: [] });
   const strokes = scratch && ink.key === scratch.key ? ink.strokes : [];
   const used = strokes.length > 0;
@@ -222,6 +234,26 @@ export function Shell({
           <div className="h-3 flex-1 overflow-hidden rounded-full bg-grid" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
             <motion.div className="h-full rounded-full bg-accent" animate={{ width: `${progress * 100}%` }} transition={{ type: "spring", stiffness: 200, damping: 30 }} />
           </div>
+          {report && (
+            <button
+              type="button"
+              aria-label="Report a problem"
+              data-testid="open-report"
+              onClick={() => setReporting(true)}
+              className={`grid h-11 w-11 place-items-center rounded-full ${reported === report.stepId ? "text-accent" : "text-ink-soft"}`}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 21V4m0 0h11l-2 4 2 4H5"
+                  fill={reported === report.stepId ? "currentColor" : "none"}
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          )}
           {scratch ? (
             <button
               type="button"
@@ -255,6 +287,16 @@ export function Shell({
             strokes={strokes}
             onChange={(next) => setInk({ key: scratch.key, strokes: next })}
             onClose={() => setOpen(false)}
+          />
+        )}
+        {reporting && report && (
+          <ReportSheet
+            key="report"
+            target={report}
+            onClose={(saved) => {
+              setReporting(false);
+              if (saved) setReported(report.stepId);
+            }}
           />
         )}
       </AnimatePresence>

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ContentStore } from "../content/store";
 import type { Source } from "../content/types";
-import { importProgress, latestPlacement, shareOrDownloadBackup } from "../lib/progress";
-import { updateSettings, useSettings, type Theme } from "../lib/settings";
+import { db } from "../db/db";
+import { importProgress, latestPlacement, resetProgress, shareOrDownloadBackup, shareOrDownloadReports } from "../lib/progress";
+import { GOALS, updateSettings, useSettings, type Theme } from "../lib/settings";
 import { useLive } from "../lib/useLive";
 
 export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
@@ -10,6 +11,8 @@ export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<string | null>(null);
   const placement = useLive(latestPlacement, [], null);
+  const reports = useLive(() => db.reports.count(), [], 0);
+  const [confirmReset, setConfirmReset] = useState(false);
   const persisted = useLive(async () => (await navigator.storage?.persisted?.()) ?? false, [], false);
 
   async function onImport(file: File) {
@@ -57,6 +60,26 @@ export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
         ))}
       </div>
 
+      <h2 className="mt-8 font-round text-[20px] font-semibold">Daily goal</h2>
+      <p className="mt-1 text-[15px] text-ink-soft">Problems to solve each day.</p>
+      <div role="radiogroup" aria-label="Daily goal" className="mt-3 grid grid-cols-4 gap-1 rounded-2xl bg-grid/60 p-1">
+        {GOALS.map((g) => (
+          <button
+            key={g}
+            type="button"
+            role="radio"
+            aria-checked={settings.dailyGoal === g}
+            data-testid={`goal-${g}`}
+            onClick={() => updateSettings({ dailyGoal: g })}
+            className={`min-h-[44px] rounded-xl font-round text-[16px] font-semibold tabular-nums transition-colors ${
+              settings.dailyGoal === g ? "bg-sheet text-ink shadow-sm" : "text-ink-soft"
+            }`}
+          >
+            {g}
+          </button>
+        ))}
+      </div>
+
       <h2 className="mt-8 font-round text-[20px] font-semibold">Placement</h2>
       <p className="mt-1 text-[15px] text-ink-soft">
         {placement
@@ -98,6 +121,43 @@ export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
           {message}
         </p>
       )}
+
+      <h2 className="mt-8 font-round text-[20px] font-semibold">Problem reports</h2>
+      <p className="mt-1 text-[15px] text-ink-soft" data-testid="report-count">
+        {reports === 0
+          ? "Tap the flag on any step to note a wrong answer or confusing wording."
+          : `${reports} report${reports === 1 ? "" : "s"} saved. Export them to fix the content.`}
+      </p>
+      {reports > 0 && (
+        <section className="mt-3 overflow-hidden rounded-3xl bg-sheet ring-1 ring-grid">
+          <button type="button" data-testid="export-reports" onClick={() => void shareOrDownloadReports()} className="flex min-h-[56px] w-full items-center px-5 text-left text-[17px] text-accent">
+            Export reports
+          </button>
+          <div className="mx-5 h-px bg-grid" />
+          <button type="button" onClick={() => void db.reports.clear()} className="flex min-h-[56px] w-full items-center px-5 text-left text-[17px] text-ink-soft">
+            Clear reports
+          </button>
+        </section>
+      )}
+
+      <h2 className="mt-8 font-round text-[20px] font-semibold">Start over</h2>
+      <section className="mt-3 overflow-hidden rounded-3xl bg-sheet ring-1 ring-grid">
+        <button
+          type="button"
+          data-testid="reset-progress"
+          onClick={async () => {
+            if (!confirmReset) return setConfirmReset(true);
+            await resetProgress();
+            setConfirmReset(false);
+            setMessage(null);
+          }}
+          onBlur={() => setConfirmReset(false)}
+          className={`flex min-h-[56px] w-full items-center px-5 text-left text-[17px] ${confirmReset ? "bg-miss-wash font-semibold text-miss" : "text-miss"}`}
+        >
+          {confirmReset ? "Tap again to erase all progress" : "Reset progress"}
+        </button>
+      </section>
+      <p className="mt-2 text-[14px] text-ink-soft">Erases lessons, reviews, streak and placement on this phone. Export a backup first if you might want it back.</p>
 
       <Sources />
     </div>

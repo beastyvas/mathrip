@@ -174,7 +174,9 @@ function Session({ mode, plan: initial, onExit }: { mode: ReviewMode; plan: Plan
 
   return (
     <MathFieldContext.Provider value={mathField}>
-      <Shell progress={progress} onExit={onExit} scratch={{ key: `${problem.id}-${index}`, prompt: step.prompt }}>
+      <Shell progress={progress} onExit={onExit} scratch={{ key: `${problem.id}-${index}`, prompt: step.prompt }}
+        report={{ stepId: problem.id, skillId: problem.skillId, where: "review", prompt: step.prompt }}
+      >
         <div ref={scroller} className={`scroll-area flex-1 px-5 pt-4 ${keypad ? "pb-8" : "pb-56"}`}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

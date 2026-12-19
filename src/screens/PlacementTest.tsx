@@ -79,7 +79,9 @@ export function PlacementTest({ onExit, onDone }: { onExit: () => void; onDone: 
 
   return (
     <MathFieldContext.Provider value={mathField}>
-      <Shell progress={settled(state)} onExit={onExit} scratch={{ key: item.id, prompt: step.prompt }}>
+      <Shell progress={settled(state)} onExit={onExit} scratch={{ key: item.id, prompt: step.prompt }}
+        report={{ stepId: item.id, skillId: item.skillId, where: "placement", prompt: step.prompt }}
+      >
         <div className={`scroll-area flex-1 px-5 pt-4 ${keypad ? "pb-8" : "pb-40"}`}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

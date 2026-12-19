@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Logo } from "../components/Logo";
 import { reviewsDue, streakState } from "../lib/progress";
 import { heatmap } from "../lib/streak";
+import { useSettings } from "../lib/settings";
 import { useLive } from "../lib/useLive";
 import { useCourseProgress } from "../lib/useProgress";
 import { db } from "../db/db";
@@ -25,6 +26,8 @@ export function Home({
   const history = useLive(() => db.dailyActivity.toArray(), [], []);
   const due = useLive(() => reviewsDue(), [], 0);
   const today = useLive(async () => (await db.dailyActivity.get(localDay())) ?? null, [], null);
+  const goal = useSettings().dailyGoal;
+  const solved = today?.problemsSolved ?? 0;
   const shipped = ordered.filter((s) => s.hasLesson).length;
 
   return (
@@ -64,7 +67,7 @@ export function Home({
         >
           <span className="text-[15px] opacity-80">Spaced review</span>
           <span className="mt-1 block font-round text-[28px] font-bold leading-tight">Review ({due} due)</span>
-          <span className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-accent-ink/15 px-5 font-round text-[17px] font-semibold">
+          <span className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-accent-ink px-5 font-round text-accent text-[17px] font-semibold">
             Start review
           </span>
         </motion.button>
@@ -94,7 +97,7 @@ export function Home({
             <>
           <span className="text-[15px] opacity-80">{done.size === 0 && placed.size === 0 ? "Start here" : "Up next"}</span>
           <span className="mt-1 block font-round text-[26px] font-bold leading-tight">{next.name}</span>
-          <span className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-accent-ink/15 px-5 font-round text-[17px] font-semibold">
+          <span className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-accent-ink px-5 font-round text-accent text-[17px] font-semibold">
             {done.size === 0 ? "Start lesson" : "Continue"}
           </span>
             </>
@@ -151,7 +154,13 @@ export function Home({
       <dl className="mt-4 grid grid-cols-2 gap-3">
         <div className="rounded-3xl bg-sheet p-5 ring-1 ring-grid">
           <dt className="text-[15px] text-ink-soft">Solved today</dt>
-          <dd className="mt-1 font-round text-[28px] font-bold tabular-nums">{today?.problemsSolved ?? 0}</dd>
+          <dd className="mt-1 font-round text-[28px] font-bold tabular-nums" data-testid="solved-today">
+            {solved}
+            <span className="text-[17px] font-semibold text-ink-soft">/{goal}</span>
+          </dd>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-grid" aria-hidden="true">
+            <div className={`h-full rounded-full transition-[width] ${solved >= goal ? "bg-good" : "bg-accent"}`} style={{ width: `${Math.min(1, solved / goal) * 100}%` }} />
+          </div>
         </div>
         <div className="rounded-3xl bg-sheet p-5 ring-1 ring-grid">
           <dt className="text-[15px] text-ink-soft">Lessons done</dt>

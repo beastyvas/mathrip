@@ -5,10 +5,14 @@ export type Theme = "system" | "light" | "dark";
 export interface Settings {
   muted: boolean;
   theme: Theme;
+  /** Problems to solve each day. */
+  dailyGoal: number;
 }
 
+export const GOALS = [5, 10, 20, 40] as const;
+
 const KEY = "axiom.settings";
-const DEFAULTS: Settings = { muted: false, theme: "system" };
+const DEFAULTS: Settings = { muted: false, theme: "system", dailyGoal: 10 };
 const listeners = new Set<() => void>();
 let current: Settings = load();
 

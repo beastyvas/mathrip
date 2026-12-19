@@ -1,5 +1,5 @@
 import { ContentStore } from "../content/store";
-import { db, type Attempt, type LessonProgress, type Placement, type SkillState } from "../db/db";
+import { db, type Attempt, type LessonProgress, type Placement, type Report, type SkillState } from "../db/db";
 import { localDay } from "./dates";
 import { adjustDifficulty, masteryScore, Rating, ratingFor, schedule, type Grade, type Performance } from "./srs";
 import { computeStreak, type StreakState } from "./streak";
@@ -211,7 +211,9 @@ export async function reviewsDue(now = Date.now()): Promise<number> {
 
 /* ---------- Backup ---------- */
 
-const TABLES = ["lessonProgress", "attempts", "skillStates", "reviewLogs", "dailyActivity", "streak", "hintCache", "placements", "unitReviews"] as const;
+const TABLES = ["lessonProgress", "attempts", "skillStates", "reviewLogs", "dailyActivity", "streak", "hintCache", "placements", "unitReviews", "reports"] as const;
+/** Learning progress: everything a reset erases. Problem reports are kept. */
+const PROGRESS_TABLES = TABLES.filter((t) => t !== "reports");
 type TableName = (typeof TABLES)[number];
 
 export interface Backup {
@@ -235,7 +237,7 @@ export async function importProgress(data: unknown): Promise<void> {
   const tables = b.tables;
   await db.transaction("rw", TABLES.map((t) => db.table(t)), async () => {
     for (const t of TABLES) {
-      const rows = tables[t];
+      const rows = (tables as Partial<Record<TableName, unknown>>)[t];
       if (!Array.isArray(rows)) continue;
       await db.table(t).clear();
       await db.table(t).bulkPut(rows);
@@ -243,14 +245,30 @@ export async function importProgress(data: unknown): Promise<void> {
   });
 }
 
+/** Erase all learning progress on this device. Settings and problem reports stay. */
+export async function resetProgress(): Promise<void> {
+  await db.transaction("rw", PROGRESS_TABLES.map((t) => db.table(t)), async () => {
+    for (const t of PROGRESS_TABLES) await db.table(t).clear();
+  });
+}
+
+/* ---------- Problem reports ---------- */
+
+export async function saveReport(r: Omit<Report, "id" | "at">, now = Date.now()): Promise<void> {
+  await db.reports.add({ ...r, note: r.note.trim(), at: now });
+}
+
+export async function exportReports() {
+  const reports = await db.reports.orderBy("at").toArray();
+  return { app: "axiom", kind: "reports", exportedAt: new Date().toISOString(), reports };
+}
+
 /** Share sheet on iPhone when available, else a download. */
-export async function shareOrDownloadBackup(): Promise<"shared" | "downloaded"> {
-  const backup = await exportProgress();
-  const name = `axiom-progress-${localDay()}.json`;
-  const file = new File([JSON.stringify(backup, null, 2)], name, { type: "application/json" });
+export async function shareOrDownloadJson(data: unknown, name: string, title: string): Promise<"shared" | "downloaded"> {
+  const file = new File([JSON.stringify(data, null, 2)], name, { type: "application/json" });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "Axiom progress" });
+      await navigator.share({ files: [file], title });
       return "shared";
     } catch (err) {
       if ((err as DOMException).name === "AbortError") return "shared";
@@ -261,4 +279,12 @@ export async function shareOrDownloadBackup(): Promise<"shared" | "downloaded"> 
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return "downloaded";
+}
+
+export async function shareOrDownloadBackup(): Promise<"shared" | "downloaded"> {
+  return shareOrDownloadJson(await exportProgress(), `axiom-progress-${localDay()}.json`, "Axiom progress");
+}
+
+export async function shareOrDownloadReports(): Promise<"shared" | "downloaded"> {
+  return shareOrDownloadJson(await exportReports(), `axiom-reports-${localDay()}.json`, "Axiom problem reports");
 }
