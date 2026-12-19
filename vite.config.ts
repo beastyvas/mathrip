@@ -5,6 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  // Mafs pins its own KaTeX; share the app's copy instead of shipping two.
+  resolve: { dedupe: ["katex"] },
   plugins: [
     react(),
     tailwindcss(),

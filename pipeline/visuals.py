@@ -11,6 +11,7 @@ confirms the picture ends on the verified answer. Kinds:
   percentBar     a percent of an amount, a fraction as a percent, or a percent off/up
   algebraSteps   an equation solved one move per line, or an expression distributed and
                  combined (built with SymPy in algebra_steps.py; every line is re-checked)
+  graph          lines, points and a slope triangle / intercept / crossing (graphs.py)
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ import re
 from fractions import Fraction as F
 
 import algebra_steps
+import graphs
 
 Num = F
 
@@ -203,6 +205,9 @@ def _algebra(step: dict, skill_id: str) -> dict | None:
 
 def derive(step: dict, skill_id: str) -> dict | None:
     """A visual for this step, or None when nothing fits."""
+    g = graphs.derive(step, skill_id)
+    if g:
+        return g
     alg = _algebra(step, skill_id)
     if alg:
         return alg
@@ -292,6 +297,8 @@ def check(step: dict) -> list[str]:
     visual = step.get("visual")
     if not visual:
         return []
+    if visual["kind"] == "graph":
+        return graphs.check(step)
     if visual["kind"] == "algebraSteps":
         return [f"{step['id']}: {e}" for e in algebra_steps.check_lines(visual["params"]["lines"], step["answer"]["value"])]
     try:

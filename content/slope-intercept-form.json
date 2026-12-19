@@ -39,7 +39,68 @@
         "sympy": "2*0 + 3"
       },
       "type": "numericInput",
-      "prompt": "A taxi charges $3$ dollars plus $2$ dollars per km: $y = 2x + 3$. How much is the fare for $0$ km?"
+      "prompt": "A taxi charges $3$ dollars plus $2$ dollars per km: $y = 2x + 3$. How much is the fare for $0$ km?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              1
+            ],
+            "y": [
+              -1,
+              4
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "2",
+              "b": "3",
+              "tex": "y = 2x + 3",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "0",
+              "y": "3",
+              "label": "(0, 3)"
+            }
+          ],
+          "marks": [],
+          "frames": [
+            {
+              "note": "Draw $ y = 2x + 3 $.",
+              "show": [
+                "l0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "It crosses the $y$-axis where $x = 0$: at $(0, 3)$.",
+              "show": [
+                "l0",
+                "p0"
+              ],
+              "focus": "p0"
+            }
+          ],
+          "ask": {
+            "what": "y",
+            "of": "p0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "slope-intercept-form-s02",
@@ -91,7 +152,92 @@
         "sympy": "-4"
       },
       "type": "numericInput",
-      "prompt": "What is the slope of $y = -4x + 7$?"
+      "prompt": "What is the slope of $y = -4x + 7$?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              -1,
+              8
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "-4",
+              "b": "7",
+              "tex": "y = -4x + 7",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "0",
+              "y": "7",
+              "label": "(0, 7)"
+            }
+          ],
+          "marks": [
+            {
+              "type": "riseRun",
+              "from": [
+                "0",
+                "7"
+              ],
+              "to": [
+                "1",
+                "3"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "Draw $ y = -4x + 7 $.",
+              "show": [
+                "l0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Start on the line at $(0, 7)$ and go $1$ across.",
+              "show": [
+                "l0",
+                "l0",
+                "p0",
+                "m0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "It goes down $4$ for each $1$ across: slope $-4$.",
+              "show": [
+                "l0",
+                "l0",
+                "p0",
+                "m0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "slope",
+            "of": "m0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "slope-intercept-form-s04",
@@ -123,7 +269,68 @@
         "sympy": "-5"
       },
       "type": "numericInput",
-      "prompt": "What is the $y$-intercept of $y = \\frac{1}{3}x - 5$?"
+      "prompt": "What is the $y$-intercept of $y = \\frac{1}{3}x - 5$?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              1
+            ],
+            "y": [
+              -6,
+              1
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "1/3",
+              "b": "-5",
+              "tex": "y = \\frac{1}{3}x - 5",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "0",
+              "y": "-5",
+              "label": "(0, -5)"
+            }
+          ],
+          "marks": [],
+          "frames": [
+            {
+              "note": "Draw $ y = \\frac{1}{3}x - 5 $.",
+              "show": [
+                "l0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "It crosses the $y$-axis where $x = 0$: at $(0, -5)$.",
+              "show": [
+                "l0",
+                "p0"
+              ],
+              "focus": "p0"
+            }
+          ],
+          "ask": {
+            "what": "y",
+            "of": "p0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "slope-intercept-form-s05",
@@ -155,7 +362,95 @@
         "sympy": "3*x - 2"
       },
       "type": "expressionInput",
-      "prompt": "Write the line with slope $3$ and $y$-intercept $-2$. Type the right side of $y = \\ldots$"
+      "prompt": "Write the line with slope $3$ and $y$-intercept $-2$. Type the right side of $y = \\ldots$",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              -3,
+              2
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "3",
+              "b": "-2",
+              "tex": "y = 3x - 2",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "0",
+              "y": "-2",
+              "label": "(0, -2)"
+            },
+            {
+              "x": "1",
+              "y": "1",
+              "label": "(1, 1)"
+            }
+          ],
+          "marks": [
+            {
+              "type": "riseRun",
+              "from": [
+                "0",
+                "-2"
+              ],
+              "to": [
+                "1",
+                "1"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "Start at the $y$-intercept: $(0, -2)$.",
+              "show": [
+                "p0"
+              ],
+              "focus": "p0"
+            },
+            {
+              "note": "Slope $3$: from there, go $1$ right and $3$ up.",
+              "show": [
+                "p0",
+                "m0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Join them: $ y = 3x - 2 $.",
+              "show": [
+                "p0",
+                "p1",
+                "l0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "line",
+            "of": "l0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "slope-intercept-form-s06",
@@ -187,7 +482,95 @@
         "sympy": "6 - 2*x"
       },
       "type": "expressionInput",
-      "prompt": "Rewrite $2x + y = 6$ in slope-intercept form. Type the right side of $y = \\ldots$"
+      "prompt": "Rewrite $2x + y = 6$ in slope-intercept form. Type the right side of $y = \\ldots$",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              -1,
+              7
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "-2",
+              "b": "6",
+              "tex": "y = -2x + 6",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "0",
+              "y": "6",
+              "label": "(0, 6)"
+            },
+            {
+              "x": "1",
+              "y": "4",
+              "label": "(1, 4)"
+            }
+          ],
+          "marks": [
+            {
+              "type": "riseRun",
+              "from": [
+                "0",
+                "6"
+              ],
+              "to": [
+                "1",
+                "4"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "Start at the $y$-intercept: $(0, 6)$.",
+              "show": [
+                "p0"
+              ],
+              "focus": "p0"
+            },
+            {
+              "note": "Slope $-2$: from there, go $1$ right and $2$ down.",
+              "show": [
+                "p0",
+                "m0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Join them: $ y = -2x + 6 $.",
+              "show": [
+                "p0",
+                "p1",
+                "l0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "line",
+            "of": "l0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "slope-intercept-form-s07",
@@ -219,7 +602,95 @@
         "sympy": "10*x + 25"
       },
       "type": "expressionInput",
-      "prompt": "**Transfer.** A gym costs $25$ dollars to join and $10$ dollars a month. Write the cost after $x$ months. Type the right side of $y = \\ldots$"
+      "prompt": "**Transfer.** A gym costs $25$ dollars to join and $10$ dollars a month. Write the cost after $x$ months. Type the right side of $y = \\ldots$",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              -5,
+              40
+            ],
+            "step": [
+              1,
+              5
+            ]
+          },
+          "lines": [
+            {
+              "m": "10",
+              "b": "25",
+              "tex": "y = 10x + 25",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "0",
+              "y": "25",
+              "label": "(0, 25)"
+            },
+            {
+              "x": "1",
+              "y": "35",
+              "label": "(1, 35)"
+            }
+          ],
+          "marks": [
+            {
+              "type": "riseRun",
+              "from": [
+                "0",
+                "25"
+              ],
+              "to": [
+                "1",
+                "35"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "Start at the $y$-intercept: $(0, 25)$.",
+              "show": [
+                "p0"
+              ],
+              "focus": "p0"
+            },
+            {
+              "note": "Slope $10$: from there, go $1$ right and $10$ up.",
+              "show": [
+                "p0",
+                "m0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Join them: $ y = 10x + 25 $.",
+              "show": [
+                "p0",
+                "p1",
+                "l0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "line",
+            "of": "l0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "slope-intercept-form-s08",
@@ -251,7 +722,68 @@
         "sympy": "10*12 + 25"
       },
       "type": "numericInput",
-      "prompt": "**Transfer.** Using $y = 10x + 25$, what does a year ($12$ months) of the gym cost?"
+      "prompt": "**Transfer.** Using $y = 10x + 25$, what does a year ($12$ months) of the gym cost?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -2,
+              14
+            ],
+            "y": [
+              -20,
+              180
+            ],
+            "step": [
+              2,
+              20
+            ]
+          },
+          "lines": [
+            {
+              "m": "10",
+              "b": "25",
+              "tex": "y = 10x + 25",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "12",
+              "y": "145",
+              "label": "(12, 145)"
+            }
+          ],
+          "marks": [],
+          "frames": [
+            {
+              "note": "Draw $ y = 10x + 25 $.",
+              "show": [
+                "l0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Go up from $x = 12$ to the line: $y = 145$, the point $(12, 145)$.",
+              "show": [
+                "l0",
+                "p0"
+              ],
+              "focus": "p0"
+            }
+          ],
+          "ask": {
+            "what": "y",
+            "of": "p0"
+          },
+          "question": false
+        }
+      }
     }
   ],
   "verified": true

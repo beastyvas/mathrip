@@ -299,6 +299,14 @@ def attach_visual(step: dict, skill_id: str, res: Result) -> None:
     res.errors += visuals.check(step)
     if v and v["kind"] == "exprSteps":
         res.katex += [(f"{step['id']}.visual", t, False) for t in v["params"]["steps"]]
+    if v and v["kind"] == "algebraSteps":
+        for line in v["params"]["lines"]:
+            res.katex.append((f"{step['id']}.visual", line["tex"], False))
+            res.katex += [(f"{step['id']}.visual", tex, disp) for tex, disp in math_segments(line["note"])]
+    if v and v["kind"] == "graph":
+        for f in v["params"]["frames"]:
+            res.katex += [(f"{step['id']}.visual", tex, disp) for tex, disp in math_segments(f["note"])]
+        res.katex += [(f"{step['id']}.visual", ln["tex"], False) for ln in v["params"]["lines"]]
 
 
 def check_problem(problem: dict, name: str, res: Result) -> None:

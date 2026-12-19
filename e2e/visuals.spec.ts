@@ -107,3 +107,27 @@ test("an equation steps through one move per line in Why?", async ({ page }) => 
   await expect(page.getByTestId("algebra-steps").locator("> div")).toHaveCount(lines.length);
   await expect(page.getByTestId("walkthrough-caption")).toContainText(`x = ${step.answer.value}`);
 });
+
+test("a graph draws the line, then marks where it crosses the axis", async ({ page }) => {
+  const lesson = JSON.parse(readFileSync("content/intercepts.json", "utf8")) as {
+    steps: { id: string; answer: { value: string }; visual?: { kind: string; params: { frames: unknown[] } } }[];
+  };
+  const step = lesson.steps[0]!;
+  expect(step.visual?.kind).toBe("graph");
+
+  await page.goto("/");
+  await page.getByTestId("tab-learn").click();
+  await page.getByTestId("tile-intercepts").click();
+  await page.getByTestId("skip-ahead-start").click();
+  await expect(page.locator(`[data-step-id="${step.id}"]`)).toBeVisible();
+  await expect(page.getByTestId("visual")).toHaveCount(0); // the line would give the answer away
+
+  await typeOnKeypad(page, "100");
+  await page.getByTestId("primary").click();
+  await page.getByRole("button", { name: "Why?" }).click();
+  await expect(page.getByTestId("walkthrough")).toHaveAttribute("data-frames", String(step.visual!.params.frames.length));
+  await expect(page.getByTestId("graph")).toBeVisible();
+  await expect(page.getByTestId("graph-legend")).toContainText("60");
+  await page.getByTestId("walkthrough-next").click();
+  await expect(page.getByTestId("walkthrough-caption")).toContainText(`(${step.answer.value}, 0)`);
+});

@@ -101,6 +101,8 @@ export function frames(v: Visual): string[] {
     }
     case "algebraSteps":
       return v.params.lines.map((l) => l.note);
+    case "graph":
+      return v.params.frames.map((f) => f.note);
     case "fractionBars": {
       const { a, b, op } = v.params;
       const A = fracTex(...a);
@@ -171,11 +173,19 @@ export function finalValue(v: Visual): number | null {
       return percentAnswer(v.params);
     case "exprSteps":
     case "algebraSteps":
+    case "graph":
       return null;
   }
 }
 
 /** Whether the question may show this picture before it's answered. */
 export function showsInQuestion(v: Visual): boolean {
+  if (v.kind === "graph") return v.params.question;
   return v.kind !== "exprSteps" && v.kind !== "algebraSteps";
+}
+
+/** A pipeline number ("3", "-1/2") as a float for drawing. */
+export function num(s: string): number {
+  const [n, d] = s.split("/");
+  return Number(n) / (d === undefined ? 1 : Number(d));
 }

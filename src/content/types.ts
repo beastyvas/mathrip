@@ -37,6 +37,11 @@ export const AnswerKeySchema = z.object({
 
 const Frac = z.tuple([z.number().int(), z.number().int()]);
 
+/** Exact numbers from the pipeline, as "3" or "-1/2". */
+const Num = z.string().regex(/^-?\d+(\/\d+)?$/);
+const Pt = z.tuple([Num, Num]);
+const Range = z.tuple([z.number(), z.number()]);
+
 /** A picture derived by pipeline/visuals.py from the verified answer; never written by hand. */
 export const VisualSchema = z.discriminatedUnion("kind", [
   z.object({
@@ -65,6 +70,26 @@ export const VisualSchema = z.discriminatedUnion("kind", [
       z.object({ mode: z.enum(["of", "off", "up"]), pct: z.number(), base: z.number() }),
       z.object({ mode: z.literal("toPercent"), n: z.number().int(), d: z.number().int() }),
     ]),
+  }),
+  z.object({
+    kind: z.literal("graph"),
+    params: z.object({
+      axes: z.tuple([z.string(), z.string()]),
+      view: z.object({ x: Range, y: Range, step: Range }),
+      lines: z.array(z.object({ m: Num, b: Num, tex: z.string(), dashed: z.boolean() })),
+      points: z.array(z.object({ x: Num, y: Num, label: z.string() })),
+      marks: z.array(
+        z.discriminatedUnion("type", [
+          z.object({ type: z.literal("riseRun"), from: Pt, to: Pt }),
+          z.object({ type: z.literal("segment"), from: Pt, to: Pt }),
+          z.object({ type: z.literal("walk"), to: Pt }),
+          z.object({ type: z.literal("polygon"), pts: z.array(Pt) }),
+        ]),
+      ),
+      frames: z.array(z.object({ note: z.string(), show: z.array(z.string()), focus: z.string().nullable() })),
+      ask: z.object({ what: z.string(), of: z.string().nullable() }),
+      question: z.boolean(),
+    }),
   }),
 ]);
 export type Visual = z.infer<typeof VisualSchema>;

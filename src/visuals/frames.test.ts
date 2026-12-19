@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LessonSchema, ProblemPoolSchema, type Step, type Visual } from "../content/types";
-import { fmt, fracTex, frames, finalValue, positions, running, showsInQuestion } from "./frames";
+import { fmt, fracTex, frames, finalValue, num, positions, running, showsInQuestion } from "./frames";
 
 const dir = join(__dirname, "../../content");
 
@@ -26,7 +26,7 @@ describe("visual frames", () => {
 
   it("every picture kind ships", () => {
     expect(new Set(withVisual.map((s) => s.visual.kind))).toEqual(
-      new Set(["numberLine", "signs", "exprSteps", "fractionBars", "percentBar", "algebraSteps"]),
+      new Set(["numberLine", "signs", "exprSteps", "fractionBars", "percentBar", "algebraSteps", "graph"]),
     );
   });
 
@@ -45,6 +45,37 @@ describe("visual frames", () => {
       const m = /^x (=|<|>|\\le|\\ge) (-?\d+)$/.exec(last);
       if (!m) continue; // fractional answers print as \frac; the pipeline checks those
       expect(Number(m[2]), s.id).toBe(toNumber(s.answer.value));
+    }
+  });
+
+  it("every graph frame draws only what the scene has, inside the view", () => {
+    for (const s of withVisual) {
+      if (s.visual.kind !== "graph") continue;
+      const p = s.visual.params;
+      const ids = new Set([...p.lines.map((_, i) => `l${i}`), ...p.points.map((_, i) => `p${i}`), ...p.marks.map((_, i) => `m${i}`)]);
+      for (const f of p.frames) {
+        expect(f.show.every((id) => ids.has(id)), s.id).toBe(true);
+        if (f.focus) expect(f.show, s.id).toContain(f.focus);
+      }
+      for (const pt of p.points) {
+        expect(num(pt.x), s.id).toBeGreaterThanOrEqual(p.view.x[0]);
+        expect(num(pt.x), s.id).toBeLessThanOrEqual(p.view.x[1]);
+        expect(num(pt.y), s.id).toBeGreaterThanOrEqual(p.view.y[0]);
+        expect(num(pt.y), s.id).toBeLessThanOrEqual(p.view.y[1]);
+      }
+      // A graph only shows with the question when its setup is just the prompt's own points.
+      const first = p.frames[0]!.show;
+      if (showsInQuestion(s.visual)) expect(first.length > 0 && first.every((id) => id.startsWith("p")), s.id).toBe(true);
+    }
+  });
+
+  it("graph crossing and intercept points sit on their answer", () => {
+    for (const s of withVisual) {
+      if (s.visual.kind !== "graph" || s.answer.kind !== "number") continue;
+      const { what, of } = s.visual.params.ask;
+      if ((what !== "x" && what !== "y") || !of) continue;
+      const pt = s.visual.params.points[Number(of.slice(1))]!;
+      expect(num(what === "x" ? pt.x : pt.y), s.id).toBeCloseTo(toNumber(s.answer.value), 6);
     }
   });
 

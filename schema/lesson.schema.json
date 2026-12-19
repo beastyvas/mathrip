@@ -235,7 +235,9 @@
                   "signs",
                   "exprSteps",
                   "fractionBars",
-                  "percentBar"
+                  "percentBar",
+                  "algebraSteps",
+                  "graph"
                 ]
               },
               "params": {

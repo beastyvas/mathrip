@@ -143,3 +143,17 @@ math-field.axiom-math-field::part(menu-toggle) {
 math-field.axiom-math-field:focus-within {
   outline: none;
 }
+
+/* Mafs graphs (src/visuals/Graph.tsx): app colours, transparent, and let the page scroll. */
+.axiom-graph .MafsView {
+  --mafs-bg: var(--color-sheet);
+  --mafs-fg: var(--color-ink);
+  --mafs-origin-color: var(--color-ink-soft);
+  --mafs-line-color: var(--color-grid);
+  --grid-line-subdivision-color: transparent;
+  touch-action: pan-y;
+  font-size: 13px;
+}
+.axiom-graph .MafsView text {
+  fill: var(--color-ink-soft);
+}

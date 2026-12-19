@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { MathText } from "../components/MathText";
 import type { Visual } from "../content/types";
 import { common, fmt, fracTex, frames, positions, running } from "./frames";
+
+const Graph = lazy(() => import("./Graph"));
 
 type Kind<K extends Visual["kind"]> = Extract<Visual, { kind: K }>["params"];
 
@@ -23,6 +25,12 @@ export function VisualFigure({ visual, frame, question = false }: { visual: Visu
       return <FractionBars p={visual.params} frame={frame} />;
     case "percentBar":
       return <PercentBar p={visual.params} frame={frame} />;
+    case "graph":
+      return (
+        <Suspense fallback={<div className={question ? "h-[170px]" : "h-[230px]"} />}>
+          <Graph p={visual.params} frame={frame} compact={question} />
+        </Suspense>
+      );
   }
 }
 

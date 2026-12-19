@@ -39,7 +39,75 @@
         "sympy": "5 + 2"
       },
       "type": "numericInput",
-      "prompt": "A line has slope $2$ and passes through $(3, 5)$. What is $y$ when $x = 4$?"
+      "prompt": "A line has slope $2$ and passes through $(3, 5)$. What is $y$ when $x = 4$?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              5
+            ],
+            "y": [
+              -2,
+              8
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "2",
+              "b": "-1",
+              "tex": "y = 2x - 1",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "3",
+              "y": "5",
+              "label": "(3, 5)"
+            },
+            {
+              "x": "4",
+              "y": "7",
+              "label": "(4, 7)"
+            }
+          ],
+          "marks": [],
+          "frames": [
+            {
+              "note": "The line through $(3, 5)$ with slope $2$.",
+              "show": [
+                "l0",
+                "p0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Go up from $x = 4$ to the line: $y = 7$, the point $(4, 7)$.",
+              "show": [
+                "l0",
+                "p0",
+                "p1"
+              ],
+              "focus": "p1"
+            }
+          ],
+          "ask": {
+            "what": "y",
+            "of": "p1"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "point-slope-form-s02",
@@ -135,7 +203,103 @@
         "sympy": "4 + 3*(x - 1)"
       },
       "type": "expressionInput",
-      "prompt": "Write the line through $(1, 4)$ with slope $3$ in slope-intercept form. Type the right side of $y = \\ldots$"
+      "prompt": "Write the line through $(1, 4)$ with slope $3$ in slope-intercept form. Type the right side of $y = \\ldots$",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              -1,
+              5
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "3",
+              "b": "1",
+              "tex": "y = 3x + 1",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "1",
+              "y": "4",
+              "label": "(1, 4)"
+            },
+            {
+              "x": "0",
+              "y": "1",
+              "label": "(0, 1)"
+            },
+            {
+              "x": "1",
+              "y": "4",
+              "label": "(1, 4)"
+            }
+          ],
+          "marks": [
+            {
+              "type": "riseRun",
+              "from": [
+                "0",
+                "1"
+              ],
+              "to": [
+                "1",
+                "4"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "The answer line starts at its $y$-intercept: $(0, 1)$.",
+              "show": [
+                "p0",
+                "p1"
+              ],
+              "focus": "p1"
+            },
+            {
+              "note": "Slope $3$: from there, go $1$ right and $3$ up.",
+              "show": [
+                "p0",
+                "p1",
+                "m0",
+                "p2"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Join them: $ y = 3x + 1 $.",
+              "show": [
+                "p0",
+                "p1",
+                "p2",
+                "l0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "line",
+            "of": "l0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "point-slope-form-s05",
@@ -167,7 +331,111 @@
         "sympy": "3 + 2*(x - 2)"
       },
       "type": "expressionInput",
-      "prompt": "Write the line through $(2, 3)$ and $(4, 7)$. Type the right side of $y = \\ldots$"
+      "prompt": "Write the line through $(2, 3)$ and $(4, 7)$. Type the right side of $y = \\ldots$",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              5
+            ],
+            "y": [
+              -2,
+              8
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [
+            {
+              "m": "2",
+              "b": "-1",
+              "tex": "y = 2x - 1",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "2",
+              "y": "3",
+              "label": "(2, 3)"
+            },
+            {
+              "x": "4",
+              "y": "7",
+              "label": "(4, 7)"
+            },
+            {
+              "x": "0",
+              "y": "-1",
+              "label": "(0, -1)"
+            },
+            {
+              "x": "1",
+              "y": "1",
+              "label": "(1, 1)"
+            }
+          ],
+          "marks": [
+            {
+              "type": "riseRun",
+              "from": [
+                "0",
+                "-1"
+              ],
+              "to": [
+                "1",
+                "1"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "The answer line starts at its $y$-intercept: $(0, -1)$.",
+              "show": [
+                "p0",
+                "p1",
+                "p2"
+              ],
+              "focus": "p2"
+            },
+            {
+              "note": "Slope $2$: from there, go $1$ right and $2$ up.",
+              "show": [
+                "p0",
+                "p1",
+                "p2",
+                "m0",
+                "p3"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Join them: $ y = 2x - 1 $.",
+              "show": [
+                "p0",
+                "p1",
+                "p2",
+                "p3",
+                "l0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "line",
+            "of": "l0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "point-slope-form-s06",
@@ -199,7 +467,95 @@
         "sympy": "500 + 150*(x - 2)"
       },
       "type": "expressionInput",
-      "prompt": "**Transfer.** A pool has $500$ L after $2$ hours of filling at $150$ L per hour. Write the volume after $x$ hours. Type the right side of $y = \\ldots$"
+      "prompt": "**Transfer.** A pool has $500$ L after $2$ hours of filling at $150$ L per hour. Write the volume after $x$ hours. Type the right side of $y = \\ldots$",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              -50,
+              400
+            ],
+            "step": [
+              1,
+              50
+            ]
+          },
+          "lines": [
+            {
+              "m": "150",
+              "b": "200",
+              "tex": "y = 150x + 200",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "0",
+              "y": "200",
+              "label": "(0, 200)"
+            },
+            {
+              "x": "1",
+              "y": "350",
+              "label": "(1, 350)"
+            }
+          ],
+          "marks": [
+            {
+              "type": "riseRun",
+              "from": [
+                "0",
+                "200"
+              ],
+              "to": [
+                "1",
+                "350"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "Start at the $y$-intercept: $(0, 200)$.",
+              "show": [
+                "p0"
+              ],
+              "focus": "p0"
+            },
+            {
+              "note": "Slope $150$: from there, go $1$ right and $150$ up.",
+              "show": [
+                "p0",
+                "m0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Join them: $ y = 150x + 200 $.",
+              "show": [
+                "p0",
+                "p1",
+                "l0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "line",
+            "of": "l0"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "point-slope-form-s07",
@@ -231,7 +587,82 @@
         "sympy": "2 - 4*1"
       },
       "type": "numericInput",
-      "prompt": "A line passes through $(1, 2)$ and $(3, 10)$. What is its $y$-intercept?"
+      "prompt": "A line passes through $(1, 2)$ and $(3, 10)$. What is its $y$-intercept?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              4
+            ],
+            "y": [
+              -4,
+              12
+            ],
+            "step": [
+              1,
+              2
+            ]
+          },
+          "lines": [
+            {
+              "m": "4",
+              "b": "-2",
+              "tex": "y = 4x - 2",
+              "dashed": false
+            }
+          ],
+          "points": [
+            {
+              "x": "1",
+              "y": "2",
+              "label": "(1, 2)"
+            },
+            {
+              "x": "3",
+              "y": "10",
+              "label": "(3, 10)"
+            },
+            {
+              "x": "0",
+              "y": "-2",
+              "label": "(0, -2)"
+            }
+          ],
+          "marks": [],
+          "frames": [
+            {
+              "note": "The line through $(1, 2)$ with slope $4$.",
+              "show": [
+                "l0",
+                "p0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "It crosses the $y$-axis where $x = 0$: at $(0, -2)$.",
+              "show": [
+                "l0",
+                "p0",
+                "p1",
+                "p2"
+              ],
+              "focus": "p2"
+            }
+          ],
+          "ask": {
+            "what": "y",
+            "of": "p2"
+          },
+          "question": false
+        }
+      }
     },
     {
       "id": "point-slope-form-s08",
