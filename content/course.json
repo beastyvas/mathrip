@@ -175,7 +175,7 @@
         "evaluate-expressions"
       ],
       "ccss": "6.EE.B.7",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -185,7 +185,7 @@
         "one-step-add-subtract"
       ],
       "ccss": "6.EE.B.7",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -195,7 +195,7 @@
         "one-step-multiply-divide"
       ],
       "ccss": "7.EE.B.4a",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -206,7 +206,7 @@
         "simplify-expressions"
       ],
       "ccss": "8.EE.C.7b",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -216,7 +216,7 @@
         "multi-step-equations"
       ],
       "ccss": "8.EE.C.7b",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {
@@ -226,7 +226,7 @@
         "variables-both-sides"
       ],
       "ccss": "A-CED.A.4",
-      "hasLesson": false,
+      "hasLesson": true,
       "hasReview": false
     },
     {

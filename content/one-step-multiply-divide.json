@@ -1,0 +1,358 @@
+{
+  "skillId": "one-step-multiply-divide",
+  "title": "Undo the multiply",
+  "objective": "Solve equations like ax = b and x/a = b by dividing or multiplying both sides.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "one-step-multiply-divide-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "144",
+          "feedback": "Sharing $36$ kg among $4$ boxes means dividing."
+        },
+        {
+          "value": "32",
+          "feedback": "That subtracts $4$. Four boxes share the weight equally."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$4x = 36$.",
+        "$36 \\div 4 = ?$"
+      ],
+      "explanation": "$4x = 36$, so $x = 36 \\div 4 = 9$ kg.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(4*x) - (36)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "9",
+        "tolerance": null,
+        "sympy": "36/4"
+      },
+      "type": "numericInput",
+      "prompt": "$4$ identical boxes weigh $36$ kg together. How much does one box weigh?"
+    },
+    {
+      "id": "one-step-multiply-divide-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Multiplying is undone by **dividing**, and dividing is undone by **multiplying**.\n\n$3x = 15$: divide both sides by $3$ to get $x = 5$.\n\n$\\frac{x}{2} = 6$: multiply both sides by $2$ to get $x = 12$."
+    },
+    {
+      "id": "one-step-multiply-divide-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "12",
+          "feedback": "$3x$ means $3$ times $x$. Undo it by dividing, not subtracting."
+        },
+        {
+          "value": "45",
+          "feedback": "Divide by $3$, don't multiply."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Divide both sides by $3$.",
+        "$15 \\div 3 = ?$"
+      ],
+      "explanation": "$x = 15 \\div 3 = 5$. Check: $3 \\times 5 = 15$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*x) - (15)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "15/3"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $3x = 15$."
+    },
+    {
+      "id": "one-step-multiply-divide-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3",
+          "feedback": "$x$ is divided by $2$. Undo it by **multiplying** by $2$."
+        },
+        {
+          "value": "8",
+          "feedback": "Multiply, don't add."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply both sides by $2$.",
+        "$6 \\times 2 = ?$"
+      ],
+      "explanation": "$x = 6 \\times 2 = 12$. Check: $12 \\div 2 = 6$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x/2) - (6)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "12",
+        "tolerance": null,
+        "sympy": "6*2"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $\\frac{x}{2} = 6$."
+    },
+    {
+      "id": "one-step-multiply-divide-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "Divide by $-5$, including its sign: a positive divided by a negative is negative."
+        },
+        {
+          "value": "35",
+          "feedback": "$-5x$ is multiplication. Divide both sides by $-5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Divide both sides by $-5$.",
+        "$30 \\div (-5) = ?$"
+      ],
+      "explanation": "$x = 30 \\div (-5) = -6$. Check: $-5 \\times (-6) = 30$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(-5*x) - (30)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "-6",
+        "tolerance": null,
+        "sympy": "30/(-5)"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $-5x = 30$."
+    },
+    {
+      "id": "one-step-multiply-divide-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "12",
+          "feedback": "Multiply by $-3$, including its sign."
+        },
+        {
+          "value": "-4/3",
+          "feedback": "Undo dividing by multiplying, not dividing again."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply both sides by $-3$.",
+        "$4 \\times (-3) = ?$"
+      ],
+      "explanation": "$x = 4 \\times (-3) = -12$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x/(-3)) - (4)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "-12",
+        "tolerance": null,
+        "sympy": "4*(-3)"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $\\frac{x}{-3} = 4$."
+    },
+    {
+      "id": "one-step-multiply-divide-s07",
+      "choices": [
+        {
+          "text": "Multiply both sides by $\\frac{3}{2}$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "Multiply both sides by $\\frac{2}{3}$",
+          "isCorrect": false,
+          "feedback": "That makes it $\\frac{4}{9}x$. Use the reciprocal."
+        },
+        {
+          "text": "Subtract $\\frac{2}{3}$",
+          "isCorrect": false,
+          "feedback": "$\\frac{2}{3}$ multiplies $x$; subtracting won't undo it."
+        },
+        {
+          "text": "Divide both sides by $3$",
+          "isCorrect": false,
+          "feedback": "That only undoes part of it."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What number times $\\frac{2}{3}$ gives $1$?",
+        "The reciprocal of $\\frac{2}{3}$ is $\\frac{3}{2}$."
+      ],
+      "explanation": "$\\frac{3}{2} \\cdot \\frac{2}{3}x = x$, and $\\frac{3}{2} \\cdot 10 = 15$. So $x = 15$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "To solve $\\frac{2}{3}x = 10$, which single step gets $x$ alone?"
+    },
+    {
+      "id": "one-step-multiply-divide-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "20/3",
+          "feedback": "Multiply by $\\frac{3}{2}$, not $\\frac{2}{3}$."
+        },
+        {
+          "value": "5",
+          "feedback": "Dividing by $2$ alone isn't enough; then multiply by $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply both sides by $\\frac{3}{2}$.",
+        "$10 \\times \\frac{3}{2} = 15$."
+      ],
+      "explanation": "$x = 10 \\cdot \\frac{3}{2} = 15$. Check: $\\frac{2}{3} \\times 15 = 10$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(Rational(2,3)*x) - (10)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "15",
+        "tolerance": null,
+        "sympy": "10*Rational(3,2)"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $\\frac{2}{3}x = 10$."
+    },
+    {
+      "id": "one-step-multiply-divide-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "720",
+          "feedback": "Speed is distance divided by time."
+        },
+        {
+          "value": "237",
+          "feedback": "Divide, don't subtract."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Divide both sides by $3$.",
+        "$240 \\div 3 = ?$"
+      ],
+      "explanation": "$s = 240 \\div 3 = 80$ km/h.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*x) - (240)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "80",
+        "tolerance": null,
+        "sympy": "240/3"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A car travels $240$ km in $3$ hours at a steady speed. Solve $3s = 240$ for the speed in km/h."
+    },
+    {
+      "id": "one-step-multiply-divide-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "14/5",
+          "feedback": "Each share is the total divided by $5$, so multiply back."
+        },
+        {
+          "value": "19",
+          "feedback": "Multiply by $5$, don't add."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply both sides by $5$.",
+        "$14 \\times 5 = ?$"
+      ],
+      "explanation": "$b = 14 \\times 5 = 70$ dollars.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x/5) - (14)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "70",
+        "tolerance": null,
+        "sympy": "14*5"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A bill split evenly $5$ ways comes to $14$ dollars each. Solve $\\frac{b}{5} = 14$ for the total bill."
+    }
+  ],
+  "verified": true
+}

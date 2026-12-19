@@ -1,0 +1,288 @@
+{
+  "skillId": "variables-both-sides",
+  "title": "Gather the x's",
+  "objective": "Solve equations with the variable on both sides by moving all variable terms to one side.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "variables-both-sides-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "20",
+          "feedback": "That's $4m$. Divide by $4$."
+        },
+        {
+          "value": "10/7",
+          "feedback": "Subtract $5m$ from both sides, don't add it: $20 = 4m$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $5m$ from both sides.",
+        "$20 = 4m$."
+      ],
+      "explanation": "$20 = 4m$, so $m = 5$ months. Both cost $45$ dollars then.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(20 + 5*x) - (9*x)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "20/(9 - 5)"
+      },
+      "type": "numericInput",
+      "prompt": "Gym A costs $20 + 5m$ dollars for $m$ months; Gym B costs $9m$. After how many months do they cost the same? Solve $20 + 5m = 9m$."
+    },
+    {
+      "id": "variables-both-sides-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "With $x$ on both sides, **collect** the $x$ terms on one side and the numbers on the other.\n\n$5x + 3 = 2x + 12$\n\nSubtract $2x$: $3x + 3 = 12$. Now it's a two-step equation: $x = 3$."
+    },
+    {
+      "id": "variables-both-sides-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9/7",
+          "feedback": "Subtract $2x$ from both sides, don't add it: $3x + 3 = 12$."
+        },
+        {
+          "value": "9",
+          "feedback": "That's $3x$. Divide by $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $2x$: $3x + 3 = 12$.",
+        "$3x = 9$."
+      ],
+      "explanation": "$3x + 3 = 12 \\Rightarrow 3x = 9 \\Rightarrow x = 3$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(5*x + 3) - (2*x + 12)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "(12 - 3)/(5 - 2)"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $5x + 3 = 2x + 12$."
+    },
+    {
+      "id": "variables-both-sides-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1",
+          "feedback": "Add $4$, not subtract: $4x = 12$."
+        },
+        {
+          "value": "6/5",
+          "feedback": "Subtract $3x$, don't add it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $3x$: $4x - 4 = 8$.",
+        "$4x = 12$."
+      ],
+      "explanation": "$4x - 4 = 8 \\Rightarrow 4x = 12 \\Rightarrow x = 3$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(7*x - 4) - (3*x + 8)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "(8 + 4)/(7 - 3)"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $7x - 4 = 3x + 8$."
+    },
+    {
+      "id": "variables-both-sides-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-3",
+          "feedback": "Subtract $2x$: $9 = 3x$, which is positive."
+        },
+        {
+          "value": "9/7",
+          "feedback": "Subtract $2x$, don't add it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $2x$ from both sides.",
+        "$9 = 3x$."
+      ],
+      "explanation": "$9 = 3x$, so $x = 3$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x + 9) - (5*x)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "9/3"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $2x + 9 = 5x$."
+    },
+    {
+      "id": "variables-both-sides-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "7/2",
+          "feedback": "Distribute fully: $4x - 4$."
+        },
+        {
+          "value": "10",
+          "feedback": "That's $2x$. Divide by $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Distribute: $4x - 4 = 2x + 6$.",
+        "$2x = 10$."
+      ],
+      "explanation": "$4x - 4 = 2x + 6 \\Rightarrow 2x = 10 \\Rightarrow x = 5$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(4*(x - 1)) - (2*x + 6)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "(6 + 4)/2"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $4(x - 1) = 2x + 6$."
+    },
+    {
+      "id": "variables-both-sides-s07",
+      "choices": [
+        {
+          "text": "No solution: it simplifies to $5 = 2$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x = 0$",
+          "isCorrect": false,
+          "feedback": "Try $x = 0$: $5 = 2$ is false."
+        },
+        {
+          "text": "Every $x$ works",
+          "isCorrect": false,
+          "feedback": "That happens when both sides are identical, but here $5 \\ne 2$."
+        },
+        {
+          "text": "$x = 1$",
+          "isCorrect": false,
+          "feedback": "Check: $8 \\ne 5$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $3x$ from both sides.",
+        "What's left: is it ever true?"
+      ],
+      "explanation": "Subtracting $3x$ leaves $5 = 2$, which is never true. There is **no solution**.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "What happens when you solve $3x + 5 = 3x + 2$?"
+    },
+    {
+      "id": "variables-both-sides-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "20",
+          "feedback": "That's $4w$. Divide by $4$."
+        },
+        {
+          "value": "10/7",
+          "feedback": "Subtract $5w$ from both sides, don't add it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $5w$: $30 = 10 + 4w$.",
+        "$20 = 4w$."
+      ],
+      "explanation": "$30 = 10 + 4w \\Rightarrow 20 = 4w \\Rightarrow w = 5$ weeks.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(30 + 5*x) - (10 + 9*x)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "(30 - 10)/(9 - 5)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Ana has $30$ dollars and saves $5$ a week. Ben has $10$ dollars and saves $9$ a week. After how many weeks do they have the same? Solve $30 + 5w = 10 + 9w$."
+    }
+  ],
+  "verified": true
+}

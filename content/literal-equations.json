@@ -1,0 +1,276 @@
+{
+  "skillId": "literal-equations",
+  "title": "Solve for any letter",
+  "objective": "Rearrange a formula to make a different variable the subject.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "literal-equations-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "18",
+          "feedback": "Area is length *times* width, so divide."
+        },
+        {
+          "value": "144",
+          "feedback": "Divide the area by the length."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$24 = 6w$.",
+        "$w = 24 \\div 6$."
+      ],
+      "explanation": "$24 = 6w$, so $w = 4$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(6*x) - (24)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "24/6"
+      },
+      "type": "numericInput",
+      "prompt": "Area is $A = \\ell w$. A rectangle has area $24$ and length $6$. What is its width?"
+    },
+    {
+      "id": "literal-equations-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "You can solve a formula **for any letter** with the same moves as before: treat the other letters like numbers and undo what's done to the one you want.\n\n$A = \\ell w$, solved for $w$: divide both sides by $\\ell$ to get $w = \\frac{A}{\\ell}$."
+    },
+    {
+      "id": "literal-equations-s03",
+      "choices": [
+        {
+          "text": "$t = \\frac{d}{r}$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$t = dr$",
+          "isCorrect": false,
+          "feedback": "$t$ is multiplied by $r$; undo it by dividing."
+        },
+        {
+          "text": "$t = \\frac{r}{d}$",
+          "isCorrect": false,
+          "feedback": "Divide $d$ by $r$, not the other way round."
+        },
+        {
+          "text": "$t = d - r$",
+          "isCorrect": false,
+          "feedback": "$r$ multiplies $t$; it isn't added."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What is being done to $t$?",
+        "Divide both sides by $r$."
+      ],
+      "explanation": "$d = rt$; divide both sides by $r$: $t = \\frac{d}{r}$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Solve $d = rt$ for $t$."
+    },
+    {
+      "id": "literal-equations-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "y + 7",
+          "feedback": "$7$ is added to $x$; subtract it from both sides."
+        },
+        {
+          "value": "7 - y",
+          "feedback": "Subtract $7$ from $y$, not $y$ from $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $7$ from both sides.",
+        "$x = y - 7$."
+      ],
+      "explanation": "$y - 7 = x$, so $x = y - 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "y - 7",
+        "tolerance": null,
+        "sympy": "y - 7"
+      },
+      "type": "expressionInput",
+      "prompt": "Solve $y = x + 7$ for $x$."
+    },
+    {
+      "id": "literal-equations-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*y",
+          "feedback": "Undo multiplying by dividing."
+        },
+        {
+          "value": "y - 3",
+          "feedback": "$3$ multiplies $x$; divide by it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Divide both sides by $3$.",
+        "$x = \\frac{y}{3}$."
+      ],
+      "explanation": "$x = \\frac{y}{3}$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "y/3",
+        "tolerance": null,
+        "sympy": "y/3"
+      },
+      "type": "expressionInput",
+      "prompt": "Solve $y = 3x$ for $x$."
+    },
+    {
+      "id": "literal-equations-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "y/2 - 6",
+          "feedback": "Subtract $6$ first, then divide everything by $2$."
+        },
+        {
+          "value": "(y + 6)/2",
+          "feedback": "Subtract the $6$, don't add it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $6$: $y - 6 = 2x$.",
+        "Divide by $2$."
+      ],
+      "explanation": "$y - 6 = 2x$, so $x = \\frac{y - 6}{2}$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "(y - 6)/2",
+        "tolerance": null,
+        "sympy": "(y - 6)/2"
+      },
+      "type": "expressionInput",
+      "prompt": "Solve $y = 2x + 6$ for $x$."
+    },
+    {
+      "id": "literal-equations-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "208",
+          "feedback": "Divide the perimeter by $4$."
+        },
+        {
+          "value": "48",
+          "feedback": "$4$ multiplies $s$; divide by it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$52 = 4s$.",
+        "$s = 52 \\div 4$."
+      ],
+      "explanation": "$s = \\frac{P}{4} = 13$ cm.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(4*x) - (52)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "13",
+        "tolerance": null,
+        "sympy": "52/4"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** The perimeter of a square is $P = 4s$. If $P = 52$ cm, how long is each side?"
+    },
+    {
+      "id": "literal-equations-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9*(y - 32)/5",
+          "feedback": "Multiply by the reciprocal $\\frac{5}{9}$, not $\\frac{9}{5}$."
+        },
+        {
+          "value": "5*y/9 - 32",
+          "feedback": "Subtract $32$ first, then multiply everything by $\\frac{5}{9}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $32$: $y - 32 = \\frac{9}{5}x$.",
+        "Multiply both sides by $\\frac{5}{9}$."
+      ],
+      "explanation": "$y - 32 = \\frac{9}{5}x$, so $x = \\frac{5}{9}(y - 32)$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "5*(y - 32)/9",
+        "tolerance": null,
+        "sympy": "Rational(5,9)*(y - 32)"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** Temperature: $y = \\frac{9}{5}x + 32$ turns Celsius $x$ into Fahrenheit $y$. Solve for $x$ to go the other way."
+    }
+  ],
+  "verified": true
+}

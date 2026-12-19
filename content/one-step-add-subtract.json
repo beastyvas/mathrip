@@ -1,0 +1,357 @@
+{
+  "skillId": "one-step-add-subtract",
+  "title": "Keep it balanced",
+  "objective": "Solve equations like x + a = b by doing the same thing to both sides.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "one-step-add-subtract-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "17",
+          "feedback": "Adding $5$ again makes the bag heavier than the other side."
+        },
+        {
+          "value": "5",
+          "feedback": "$5$ is the weight next to the bag, not the bag."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Take the $5$ g weight off both sides.",
+        "$12 - 5 = ?$"
+      ],
+      "explanation": "Remove $5$ g from both sides: $x = 12 - 5 = 7$ grams.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x + 5) - (12)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "12 - 5"
+      },
+      "type": "numericInput",
+      "prompt": "A scale balances. One side has a bag of $x$ grams and a $5$ g weight; the other side has $12$ g. What is $x$?"
+    },
+    {
+      "id": "one-step-add-subtract-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "An **equation** is a balance: both sides are equal. Whatever you do to one side, do to the other, and it stays balanced.\n\nTo get $x$ alone, **undo** what is being done to it. Adding is undone by subtracting, and subtracting by adding."
+    },
+    {
+      "id": "one-step-add-subtract-s03",
+      "choices": [
+        {
+          "text": "Subtract $9$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "Add $9$",
+          "isCorrect": false,
+          "feedback": "That gives $x + 18$ on the left: further from $x$ alone."
+        },
+        {
+          "text": "Subtract $20$",
+          "isCorrect": false,
+          "feedback": "The $20$ is on the other side; it isn't attached to $x$."
+        },
+        {
+          "text": "Divide by $9$",
+          "isCorrect": false,
+          "feedback": "$9$ is added to $x$, not multiplied."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What is being done to $x$?",
+        "$9$ is added, so undo it by subtracting $9$."
+      ],
+      "explanation": "$x + 9 = 20$; subtract $9$ from both sides: $x = 11$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "To solve $x + 9 = 20$, what should you do to both sides?"
+    },
+    {
+      "id": "one-step-add-subtract-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "29",
+          "feedback": "Undo adding by subtracting: $20 - 9$."
+        },
+        {
+          "value": "-11",
+          "feedback": "Check: $-11 + 9 = -2$, not $20$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $9$ from both sides.",
+        "$20 - 9 = ?$"
+      ],
+      "explanation": "$x = 20 - 9 = 11$. Check: $11 + 9 = 20$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x + 9) - (20)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "11",
+        "tolerance": null,
+        "sympy": "20 - 9"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x + 9 = 20$."
+    },
+    {
+      "id": "one-step-add-subtract-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "Undo subtracting by **adding** $4$ to both sides."
+        },
+        {
+          "value": "-14",
+          "feedback": "Check: $-14 - 4 = -18$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$4$ is subtracted from $x$. Undo it.",
+        "Add $4$: $10 + 4$."
+      ],
+      "explanation": "Add $4$ to both sides: $x = 14$. Check: $14 - 4 = 10$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x - 4) - (10)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "14",
+        "tolerance": null,
+        "sympy": "10 + 4"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x - 4 = 10$."
+    },
+    {
+      "id": "one-step-add-subtract-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "10",
+          "feedback": "Subtract $7$, don't add it."
+        },
+        {
+          "value": "4",
+          "feedback": "$3 - 7$ is negative."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $7$ from both sides.",
+        "$3 - 7 = ?$"
+      ],
+      "explanation": "$x = 3 - 7 = -4$. Check: $-4 + 7 = 3$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x + 7) - (3)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "-4",
+        "tolerance": null,
+        "sympy": "3 - 7"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x + 7 = 3$."
+    },
+    {
+      "id": "one-step-add-subtract-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9",
+          "feedback": "$x$ has $6$ taken away; undo it by adding $6$."
+        },
+        {
+          "value": "-21",
+          "feedback": "Check: $-21 - 6 = -27$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x$ can be on the right; the steps are the same.",
+        "Add $6$ to both sides."
+      ],
+      "explanation": "Add $6$: $21 = x$, so $x = 21$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(15) - (x - 6)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "21",
+        "tolerance": null,
+        "sympy": "15 + 6"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $15 = x - 6$."
+    },
+    {
+      "id": "one-step-add-subtract-s08",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "Substitute: $5 - 2 = 3$, not $7$."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right: $5 - 2 = 3 \\ne 7$. The solution is $9$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Put $5$ in for $x$.",
+        "Does $5 - 2$ equal $7$?"
+      ],
+      "explanation": "Check by substituting: $5 - 2 = 3$, which is not $7$. The solution is $x = 9$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $x = 5$ is a solution of $x - 2 = 7$."
+    },
+    {
+      "id": "one-step-add-subtract-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "29",
+          "feedback": "You had *more* before spending. Add the $18$ back."
+        },
+        {
+          "value": "47",
+          "feedback": "That's what is left, not what you started with."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add $18$ to both sides.",
+        "$47 + 18 = ?$"
+      ],
+      "explanation": "$x = 47 + 18 = 65$ dollars.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x - 18) - (47)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "65",
+        "tolerance": null,
+        "sympy": "47 + 18"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** After spending $18$ dollars you have $47$ left. Solve $x - 18 = 47$ for how much you started with."
+    },
+    {
+      "id": "one-step-add-subtract-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "31",
+          "feedback": "It was shorter before. Subtract the $8$ cm it grew."
+        },
+        {
+          "value": "8",
+          "feedback": "$8$ is how much it grew."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $8$ from both sides.",
+        "$23 - 8 = ?$"
+      ],
+      "explanation": "$x = 23 - 8 = 15$ cm.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x + 8) - (23)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "15",
+        "tolerance": null,
+        "sympy": "23 - 8"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A plant grew $8$ cm and is now $23$ cm tall. Solve $x + 8 = 23$ for its old height."
+    }
+  ],
+  "verified": true
+}

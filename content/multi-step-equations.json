@@ -1,0 +1,293 @@
+{
+  "skillId": "multi-step-equations",
+  "title": "Tidy, then solve",
+  "objective": "Solve equations with brackets or like terms by simplifying each side first.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "multi-step-equations-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8",
+          "feedback": "The $2$ multiplies the $3$ too: $2x + 6 = 14$."
+        },
+        {
+          "value": "5.5",
+          "feedback": "Distribute fully: $2x + 6$, not $2x + 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Distribute: $2x + 6 = 14$.",
+        "Subtract $6$, then divide by $2$."
+      ],
+      "explanation": "$2x + 6 = 14 \\Rightarrow 2x = 8 \\Rightarrow x = 4$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*(x + 3)) - (14)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "14/2 - 3"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $2(x + 3) = 14$."
+    },
+    {
+      "id": "multi-step-equations-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "When an equation looks messy, **tidy each side first**:\n\n1. Distribute to clear brackets.\n2. Combine like terms.\n3. Solve the two-step equation that's left."
+    },
+    {
+      "id": "multi-step-equations-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "17/5",
+          "feedback": "Add the $4$, don't subtract it: $5x = 25$."
+        },
+        {
+          "value": "25",
+          "feedback": "That's $5x$. Divide by $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Combine: $5x - 4 = 21$.",
+        "$5x = 25$."
+      ],
+      "explanation": "$5x - 4 = 21 \\Rightarrow 5x = 25 \\Rightarrow x = 5$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*x + 2*x - 4) - (21)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "(21 + 4)/5"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $3x + 2x - 4 = 21$."
+    },
+    {
+      "id": "multi-step-equations-s04",
+      "choices": [
+        {
+          "text": "$4x - 6 = 10$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$3(x - 2) + x = 10$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$x = 4$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$3x - 6 + x = 10$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$4x = 16$",
+          "isCorrect": false,
+          "feedback": ""
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the order.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Distribute first.",
+        "Then combine like terms, then solve."
+      ],
+      "explanation": "Distribute, combine $3x + x = 4x$, add $6$, divide by $4$.",
+      "widget": null,
+      "answer": {
+        "kind": "sequence",
+        "value": "1,3,0,4,2",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "orderSteps",
+      "prompt": "Put the steps for solving $3(x - 2) + x = 10$ in order."
+    },
+    {
+      "id": "multi-step-equations-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3",
+          "feedback": "$3(x - 2) = 3x - 6$, so add $6$: $4x = 16$."
+        },
+        {
+          "value": "16",
+          "feedback": "That's $4x$. Divide by $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$3x - 6 + x = 10$.",
+        "$4x - 6 = 10$."
+      ],
+      "explanation": "$4x - 6 = 10 \\Rightarrow 4x = 16 \\Rightarrow x = 4$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*(x - 2) + x) - (10)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "(10 + 6)/4"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $3(x - 2) + x = 10$."
+    },
+    {
+      "id": "multi-step-equations-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-5",
+          "feedback": "$-2(x + 1) = -2x - 2$. Then $3 - 2x = -7$, so $-2x = -10$."
+        },
+        {
+          "value": "7",
+          "feedback": "Distribute the $-2$ to both terms: $-2x - 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Distribute: $5 - 2x - 2 = -7$.",
+        "$3 - 2x = -7$, so $-2x = -10$."
+      ],
+      "explanation": "$3 - 2x = -7 \\Rightarrow -2x = -10 \\Rightarrow x = 5$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(5 - 2*(x + 1)) - (-7)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "5"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $5 - 2(x + 1) = -7$."
+    },
+    {
+      "id": "multi-step-equations-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "32",
+          "feedback": "Divide by $3$ first or distribute: $3x + 12 = 36$."
+        },
+        {
+          "value": "12",
+          "feedback": "$36 \\div 3 = 12$ is the ticket plus snack."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$3x + 12 = 36$.",
+        "$3x = 24$."
+      ],
+      "explanation": "$3x + 12 = 36 \\Rightarrow 3x = 24 \\Rightarrow x = 8$ dollars.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*(x + 4)) - (36)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "36/3 - 4"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Three friends each pay for a $x$ dollar ticket plus a $4$ dollar snack, $36$ dollars in total. Solve $3(x + 4) = 36$."
+    },
+    {
+      "id": "multi-step-equations-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "14",
+          "feedback": "$x + 2x = 3x$, so $6x = 42$."
+        },
+        {
+          "value": "21",
+          "feedback": "That's half the perimeter. Then $3x = 21$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2(3x) = 42$.",
+        "$6x = 42$."
+      ],
+      "explanation": "$2(3x) = 6x = 42$, so $x = 7$ cm.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*(x + 2*x)) - (42)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "42/6"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A rectangle's perimeter is $2(x + 2x) = 42$ cm. What is $x$?"
+    }
+  ],
+  "verified": true
+}

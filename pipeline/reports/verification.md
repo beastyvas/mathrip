@@ -1,6 +1,6 @@
 # Verification report
 
-Lessons: 10/10 verified.
+Lessons: 16/16 verified.
 
 ## PASS combine-like-terms (10 steps, 9 gradable, 94 math strings)
 
@@ -16,8 +16,22 @@ Lessons: 10/10 verified.
 
 ## PASS integers-multiply-divide (11 steps, 9 gradable, 75 math strings)
 
+## PASS literal-equations (8 steps, 7 gradable, 78 math strings)
+
+## PASS multi-step-equations (8 steps, 7 gradable, 65 math strings)
+
+## PASS one-step-add-subtract (10 steps, 9 gradable, 91 math strings)
+
+## PASS one-step-multiply-divide (10 steps, 9 gradable, 84 math strings)
+
 ## PASS order-of-operations (12 steps, 10 gradable, 116 math strings)
 
 ## PASS simplify-expressions (10 steps, 9 gradable, 85 math strings)
 
+## PASS two-step-equations (9 steps, 8 gradable, 95 math strings)
+
+## PASS variables-both-sides (8 steps, 7 gradable, 75 math strings)
+
 ## PASS variables-expressions (10 steps, 8 gradable, 122 math strings)
+
+## Problems: 110/110 pass

@@ -1,0 +1,318 @@
+{
+  "skillId": "two-step-equations",
+  "title": "Two moves to x",
+  "objective": "Solve equations like ax + b = c: undo the adding first, then the multiplying.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "two-step-equations-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "11",
+          "feedback": "Take off the $3$ first, then divide by $2$: $(19 - 3) \\div 2$."
+        },
+        {
+          "value": "19/2",
+          "feedback": "Remove the $3$ dollar start fee before dividing."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Remove the $3$ start fee: $16$ dollars of distance.",
+        "$16 \\div 2 = ?$"
+      ],
+      "explanation": "$2x + 3 = 19$: subtract $3$ to get $2x = 16$, divide by $2$: $x = 8$ km.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(2*x + 3) - (19)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "(19 - 3)/2"
+      },
+      "type": "numericInput",
+      "prompt": "A taxi charges $3$ dollars plus $2$ dollars per km. A ride cost $19$ dollars. How many km was it?"
+    },
+    {
+      "id": "two-step-equations-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "For $2x + 3 = 19$, undo things in **reverse order**. The $x$ was multiplied by $2$, then $3$ was added. So:\n\n1. Subtract $3$: $2x = 16$\n2. Divide by $2$: $x = 8$\n\nLike taking off shoes before socks."
+    },
+    {
+      "id": "two-step-equations-s03",
+      "choices": [
+        {
+          "text": "$4x = 28$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$x = 7$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$4x - 5 = 23$",
+          "isCorrect": false,
+          "feedback": ""
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the order.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Undo the $-5$ first.",
+        "Add $5$, then divide by $4$."
+      ],
+      "explanation": "Add $5$: $4x = 28$. Divide by $4$: $x = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "sequence",
+        "value": "2,0,1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "orderSteps",
+      "prompt": "Put the steps for solving $4x - 5 = 23$ in order."
+    },
+    {
+      "id": "two-step-equations-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9/2",
+          "feedback": "Add the $5$, don't subtract it: $4x = 28$."
+        },
+        {
+          "value": "28",
+          "feedback": "That's $4x$. Divide by $4$ to get $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add $5$ to both sides.",
+        "$28 \\div 4 = ?$"
+      ],
+      "explanation": "$4x = 28$, so $x = 7$. Check: $4(7) - 5 = 23$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(4*x - 5) - (23)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "(23 + 5)/4"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $4x - 5 = 23$."
+    },
+    {
+      "id": "two-step-equations-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "10/3",
+          "feedback": "Subtract $8$: $3x = 2 - 8 = -6$."
+        },
+        {
+          "value": "2",
+          "feedback": "Watch the sign: $2 - 8 = -6$, and $-6 \\div 3$ is negative."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $8$ from both sides.",
+        "$3x = -6$. Divide by $3$."
+      ],
+      "explanation": "$3x = -6$, so $x = -2$. Check: $3(-2) + 8 = 2$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(3*x + 8) - (2)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "-2",
+        "tolerance": null,
+        "sympy": "(2 - 8)/3"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $3x + 8 = 2$."
+    },
+    {
+      "id": "two-step-equations-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "14",
+          "feedback": "Undo the $+1$ first: $\\frac{x}{2} = 5$, then multiply by $2$."
+        },
+        {
+          "value": "5/2",
+          "feedback": "Multiply by $2$ to undo dividing."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $1$: $\\frac{x}{2} = 5$.",
+        "Multiply by $2$."
+      ],
+      "explanation": "$\\frac{x}{2} = 5$, so $x = 10$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(x/2 + 1) - (6)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "10",
+        "tolerance": null,
+        "sympy": "(6 - 1)*2"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $\\frac{x}{2} + 1 = 6$."
+    },
+    {
+      "id": "two-step-equations-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-3",
+          "feedback": "Dividing $-6$ by $-2$ gives a positive."
+        },
+        {
+          "value": "7",
+          "feedback": "Subtract $10$ first: $-2x = -6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $10$ from both sides: $-2x = -6$.",
+        "Divide by $-2$."
+      ],
+      "explanation": "$-2x = -6$, so $x = 3$. Check: $10 - 2(3) = 4$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(10 - 2*x) - (4)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "(4 - 10)/(-2)"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $10 - 2x = 4$."
+    },
+    {
+      "id": "two-step-equations-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "11",
+          "feedback": "Remove the $15$ first: $(40 - 15) \\div 5$."
+        },
+        {
+          "value": "25",
+          "feedback": "That's the data cost. Divide by $5$ per GB."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$5g + 15 = 40$.",
+        "$5g = 25$."
+      ],
+      "explanation": "$5g + 15 = 40 \\Rightarrow 5g = 25 \\Rightarrow g = 5$ GB.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(5*x + 15) - (40)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "(40 - 15)/5"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A phone plan is $15$ dollars a month plus $5$ dollars per GB. One month cost $40$ dollars. How many GB were used?"
+    },
+    {
+      "id": "two-step-equations-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "60",
+          "feedback": "That's the amount to save. Divide by $12$ a week."
+        },
+        {
+          "value": "55/6",
+          "feedback": "Subtract the $50$ you already have first."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$12w + 50 = 110$.",
+        "$12w = 60$."
+      ],
+      "explanation": "$12w = 60$, so $w = 5$ weeks.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"(12*x + 50) - (110)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "(110 - 50)/12"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** You have $50$ dollars and save $12$ dollars a week. After how many weeks will you have $110$ dollars?"
+    }
+  ],
+  "verified": true
+}
