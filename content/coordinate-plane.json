@@ -239,6 +239,32 @@
     },
     {
       "id": "coordinate-plane-s04",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right where it belongs.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Start at the origin. $x = -3$: which way across?",
+        "Three left, then two up."
+      ],
+      "explanation": "From the origin go $3$ left (negative $x$), then $2$ up (positive $y$).",
+      "widget": {
+        "kind": "graphPlot",
+        "params": "{\"mode\": \"points\", \"view\": {\"x\": [-5, 5], \"y\": [-5, 5]}, \"count\": 1, \"snap\": 1, \"lines\": []}"
+      },
+      "answer": {
+        "kind": "point",
+        "value": "(-3, 2)",
+        "tolerance": null,
+        "sympy": "(-3, 2)"
+      },
+      "type": "graphPlot",
+      "prompt": "Plot the point $(-3, 2)$."
+    },
+    {
+      "id": "coordinate-plane-s05",
       "choices": [
         {
           "text": "IV",
@@ -342,7 +368,7 @@
       }
     },
     {
-      "id": "coordinate-plane-s05",
+      "id": "coordinate-plane-s06",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -374,7 +400,7 @@
       "prompt": "What is the $y$-coordinate of every point on the $x$-axis?"
     },
     {
-      "id": "coordinate-plane-s06",
+      "id": "coordinate-plane-s07",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -479,7 +505,7 @@
       }
     },
     {
-      "id": "coordinate-plane-s07",
+      "id": "coordinate-plane-s08",
       "choices": [
         {
           "text": "West and south",
@@ -523,7 +549,7 @@
       "prompt": "**Transfer.** A city grid puts City Hall at $(0, 0)$. The library is at $(-3, -2)$. Which direction is it from City Hall?"
     },
     {
-      "id": "coordinate-plane-s08",
+      "id": "coordinate-plane-s09",
       "choices": null,
       "commonWrongAnswers": [
         {

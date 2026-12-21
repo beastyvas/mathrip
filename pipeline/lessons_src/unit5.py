@@ -31,6 +31,10 @@ def coordinate_plane() -> Lesson:
           ("$4$ left, $1$ down", "$y = 1$ is positive, so go up.")],
          0, ["The first number says left or right.", "Negative $x$ means left."],
          "$x = -4$: four to the left. $y = 1$: one up.")
+    L.plot_points("Plot the point $(-3, 2)$.", [(-3, 2)], "(-3, 2)",
+                  {"x": [-5, 5], "y": [-5, 5]},
+                  ["Start at the origin. $x = -3$: which way across?", "Three left, then two up."],
+                  "From the origin go $3$ left (negative $x$), then $2$ up (positive $y$).")
     L.mc("Which quadrant is $(2, -5)$ in? (Quadrant I is top right; they go anticlockwise.)",
          [("IV", ""), ("I", "$y = -5$ is below the $x$-axis."), ("II", "II is top left: negative $x$, positive $y$."),
           ("III", "III is bottom left: both negative. Here $x$ is positive.")],
@@ -67,6 +71,10 @@ def graph_by_points() -> Lesson:
     L.explain("An equation like $y = 2x + 1$ is a rule: pick an $x$, the rule gives $y$. Each pair $(x, y)$ is a point.\n\n"
               "| $x$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $y$ | $1$ | $3$ | $5$ |\n\n"
               "Plot two or three of these points and join them with a straight line.")
+    L.plot_line("Draw $y = 2x + 1$ using points from the table.", "2*x + 1",
+                "interpolate([(0, 1), (1, 3)], x)", {"x": [-4, 4], "y": [-5, 7]},
+                ["The table gives $(0, 1)$ and $(1, 3)$.", "Put one dot on each of those points."],
+                "Any two points from the table fix the line, for example $(0, 1)$ and $(1, 3)$.")
     L.num("For $y = 2x + 1$, what is $y$ when $x = -2$?", -3, "2*(-2) + 1",
           [(-5, "$2(-2) = -4$, then $-4 + 1$."), (5, "$2 \\times (-2)$ is negative.")],
           ["$2 \\times (-2) = -4$.", "$-4 + 1 = ?$"],
@@ -181,6 +189,11 @@ def slope_intercept_form() -> Lesson:
           "$y = 3$: the start fee is the $y$-intercept.")
     L.explain("In $y = mx + b$:\n\n- $m$ is the **slope**: the change in $y$ for each $+1$ in $x$.\n- $b$ is the **$y$-intercept**: where the line crosses the $y$-axis.\n\n"
               "For $y = 2x + 3$: start at $(0, 3)$ and go up $2$ for every $1$ across.")
+    L.slider("Set $m$ and $b$ so the line goes through both rings.", "m*x + b", "y = {m}x + {b}",
+             [("m", -4, 4, 1, 1), ("b", -5, 5, 1, 0)], {"m": 2, "b": -1}, [(0, -1), (2, 3)],
+             {"x": [-5, 5], "y": [-6, 6]},
+             ["The ring on the $y$-axis is at $(0, -1)$: that fixes $b$.", "From $(0, -1)$ to $(2, 3)$: up $4$ over $2$ across."],
+             "$b = -1$ (the $y$-axis crossing) and $m = \\frac{4}{2} = 2$, so $y = 2x - 1$.")
     L.num("What is the slope of $y = -4x + 7$?", -4, "-4",
           [(7, "$7$ is the $y$-intercept $b$."), (4, "Keep the sign: $-4x$.")],
           ["Match to $y = mx + b$.", "$m$ is the number in front of $x$."],

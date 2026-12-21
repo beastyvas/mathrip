@@ -40,6 +40,9 @@ def inequality_notation() -> Lesson:
           ("$x \\ge 4$", "Left means less than, and open means $4$ is not included.")],
          0, ["Open dot: is $4$ included?", "Left means smaller."],
          "Open dot (not included) and shading left (smaller): $x < 4$.")
+    L.number_line("Show $x \\ge -2$ on the number line.", "x >= -2", "x + 2 >= 0", -6, 6,
+                  ["Is $-2$ itself included? That decides the dot.", "Greater means to the right."],
+                  "A filled dot at $-2$ (it is included) and shading to the right (bigger numbers).")
     L.mc("Which number is a solution of $x \\ge -1$?",
          [("$-1$", ""), ("$-3$", "$-3$ is less than $-1$."), ("$-1.5$", "$-1.5$ is left of $-1$, so it's less."),
           ("$-2$", "$-2$ is less than $-1$.")],
@@ -84,6 +87,9 @@ def solve_linear_inequalities() -> Lesson:
           ("$x > 5$", "$10 \\div (-2) = -5$."), ("$x < 5$", "Divide by $-2$ and flip.")],
          0, ["Divide both sides by $-2$.", "Dividing by a negative flips $<$ to $>$."],
          "Divide by $-2$ and flip: $x > -5$. Check $x = 0$: $-2(0) = 0 < 10$. True.")
+    L.number_line("Solve $3 - 2x \\ge 9$ and show the answer on the line.", "x <= -3", "3 - 2*x >= 9", -6, 6,
+                  ["Subtract $3$: $-2x \\ge 6$.", "Divide by $-2$ and flip the sign."],
+                  "$-2x \\ge 6$, so $x \\le -3$: a filled dot at $-3$, shaded left.")
     L.mc("Solve $2x - 3 \\ge 7$.",
          [("$x \\ge 5$", ""), ("$x \\ge 2$", "Add $3$ first: $2x \\ge 10$."), ("$x \\le 5$", "Dividing by positive $2$ keeps the sign."),
           ("$x \\ge 10$", "That's $2x$. Divide by $2$.")],
@@ -129,6 +135,9 @@ def compound_inequalities() -> Lesson:
           ("$1 < x < 4$", "Subtract $3$ from the $1$ too.")],
          0, ["Do the same thing to all three parts.", "$1 - 3$ and $7 - 3$."],
          "Subtract $3$ from all three parts: $-2 < x < 4$.")
+    L.number_line("Solve $-1 \\le x - 2 < 3$ and show it on the line.", "1 <= x < 5", "(x - 2 >= -1) & (x - 2 < 3)", -6, 6,
+                  ["Add $2$ to all three parts.", "$1 \\le x < 5$: which end is included?"],
+                  "Add $2$ everywhere: $1 \\le x < 5$. Filled dot at $1$, open dot at $5$, shaded between.")
     L.mc("Solve $-4 \\le 2x \\le 10$.",
          [("$-2 \\le x \\le 5$", ""), ("$-8 \\le x \\le 20$", "Divide by $2$, don't multiply."),
           ("$-2 \\ge x \\ge 5$", "Dividing by positive $2$ keeps the signs."),

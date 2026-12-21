@@ -214,6 +214,32 @@
       "choices": null,
       "commonWrongAnswers": null,
       "feedback": {
+        "correct": "Filled in right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The $3$ multiplies the $x$: $3 \\cdot x$.",
+        "The $3$ also multiplies the $4$."
+      ],
+      "explanation": "$3(x + 4) = 3x + 3 \\cdot 4 = 3x + 12$.",
+      "widget": {
+        "kind": "fillBlanks",
+        "params": "{\"template\": \"$3(x + 4) =$ [] $x \\\\, +$ []\", \"tokens\": [\"$3$\", \"$4$\", \"$12$\", \"$7$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "0,2",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "fillBlanks",
+      "prompt": "Fill in the blanks: tap a tile, it drops into the next empty slot."
+    },
+    {
+      "id": "distributive-property-s07",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
         "correct": "",
         "incorrect": ""
       },
@@ -230,7 +256,7 @@
       "prompt": "A negative outside flips the sign of **every** term inside:\n\n$$-2(x - 5) = -2x + 10$$\n\nbecause $-2 \\times (-5) = +10$."
     },
     {
-      "id": "distributive-property-s07",
+      "id": "distributive-property-s08",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -287,7 +313,33 @@
       }
     },
     {
-      "id": "distributive-property-s08",
+      "id": "distributive-property-s09",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Filled in right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$-4 \\cdot x = -4x$.",
+        "$-4 \\cdot (-3)$: two negatives make a positive."
+      ],
+      "explanation": "$-4(x - 3) = -4x + 12$.",
+      "widget": {
+        "kind": "fillBlanks",
+        "params": "{\"template\": \"$-4(x - 3) =$ [] $x \\\\, +$ []\", \"tokens\": [\"$-4$\", \"$4$\", \"$12$\", \"$-12$\", \"$-3$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "0,2",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "fillBlanks",
+      "prompt": "Fill in the blanks."
+    },
+    {
+      "id": "distributive-property-s10",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -339,7 +391,7 @@
       }
     },
     {
-      "id": "distributive-property-s09",
+      "id": "distributive-property-s11",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -371,7 +423,7 @@
       "prompt": "**Transfer.** Use the distributive property to compute $6 \\times 103$ in your head as $6(100 + 3)$."
     },
     {
-      "id": "distributive-property-s10",
+      "id": "distributive-property-s12",
       "choices": null,
       "commonWrongAnswers": [
         {

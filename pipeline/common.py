@@ -54,3 +54,39 @@ sympy: for number/expression answers, a SymPy expression that independently prod
 commonWrongAnswers.value uses the same format as answer.value.
 widget.params is a JSON string. For a step whose prompt is an equation, include {"equation": "Eq(2*x+3, 11)", "variable": "x"} so the verifier can re-solve it.
 """
+
+
+# Kept in step with src/content/widgets.ts (app) and pipeline/widgets.py (verifier).
+WIDGET_SPECS = """\
+WIDGETS. A widget step has widget = {"kind": <same as the step type>, "params": <JSON string>}, \
+choices null, commonWrongAnswers null, and 2 hints. All coordinates are numbers; view ranges are [min, max].
+
+graphPlot, place points: params {"mode": "points", "view": {"x": [-5, 5], "y": [-5, 5]}, "count": 1, "snap": 1, \
+"lines": [{"sympy": "x + 2", "tex": "y = x + 2"}]} ("lines" are optional dashed reference lines). \
+answer {"kind": "point", "value": "(1, 3)" (several: "(1, 3); (2, 5)"), "sympy": an independent SymPy \
+computation of the same point(s), e.g. "solve([y - (x + 2), y - (-2*x + 5)], [x, y])"}. Points must be on \
+the snap grid and inside the view.
+
+graphPlot, draw a line: params {"mode": "line", "view": ..., "snap": 1}. The learner drags two dots. \
+answer {"kind": "expression", "value": "2*x + 1", "sympy": e.g. "interpolate([(0, 1), (1, 3)], x)"}. \
+The line must pass through at least two grid points in view.
+
+sliderExplore: params {"f": "m*x + b", "tex": "y = {m}x + {b}" ({name} is replaced by the slider value), \
+"sliders": [{"name": "m", "min": -4, "max": 4, "step": 1, "start": 1}, ...] (1-3 sliders), "view": ..., \
+"targets": [[0, -1], [2, 3]]}. The targets must pin down exactly one setting of the sliders, which must \
+not be the start values. answer {"kind": "set", "value": "m=2, b=-1", "sympy": null}.
+
+numberLine: params {"min": -6, "max": 6, "step": 1, "markers": 1 or 2, "variable": "x"}. answer \
+{"kind": "set", "value": "x <= -3" or "1 <= x < 5", "sympy": the inequality to solve, e.g. "3 - 2*x >= 9" \
+or "(x - 2 >= -1) & (x - 2 < 3)"}. Endpoints on the grid; markers = number of finite endpoints.
+
+matchPairs: params {"left": ["$3x + 2x$", ...], "right": ["$3x + 3$", "$5x$", ...]} (2-6 each, the right \
+column shuffled). answer {"kind": "sequence", "value": "1,0,3,2"}: for each left item, the index of its \
+partner on the right. If every item is pure $math$, pairs are checked for equivalence; otherwise give \
+"sympy" as a list of true statements, one per pair.
+
+fillBlanks: params {"template": "$3(x + 4) =$ [] $x \\\\, +$ []", "tokens": ["$3$", "$4$", "$12$", "$7$"]} \
+([] marks a blank, never inside $...$; include at least one spare token). answer {"kind": "sequence", \
+"value": "0,2"}: the token index for each blank. The filled template must be an identity, and no other \
+choice of tokens may also make it true.
+"""

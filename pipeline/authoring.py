@@ -83,6 +83,68 @@ class Lesson:
             answer={"kind": "sequence", "value": key, "tolerance": None, "sympy": None},
             feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation)
 
+    # ----- interactive widgets (verified by pipeline/widgets.py) -----
+
+    def _widget(self, stype, prompt, params, answer, hints, explanation, ok, no):
+        return self._add(
+            type=stype, prompt=prompt, widget={"kind": stype, "params": json.dumps(params)},
+            answer=answer, feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation)
+
+    def plot_points(self, prompt, points, sympy, view, hints, explanation, snap=1, lines=None,
+                    ok="Right where it belongs.", no="Not quite."):
+        """Tap to place points. points: [(x, y), ...]; sympy recomputes them, e.g. "solve([...], [x, y])"."""
+        params = {"mode": "points", "view": view, "count": len(points), "snap": snap, "lines": lines or []}
+        value = "; ".join(f"({x}, {y})" for x, y in points)
+        return self._widget("graphPlot", prompt, params,
+                            {"kind": "point", "value": value, "tolerance": None, "sympy": sympy},
+                            hints, explanation, ok, no)
+
+    def plot_line(self, prompt, line, sympy, view, hints, explanation, snap=1, lines=None,
+                  ok="That's the line.", no="Not quite."):
+        """Drag two points to draw a line. line: SymPy in x, e.g. "2*x - 1"."""
+        params = {"mode": "line", "view": view, "count": 2, "snap": snap, "lines": lines or []}
+        return self._widget("graphPlot", prompt, params,
+                            {"kind": "expression", "value": line, "tolerance": None, "sympy": sympy},
+                            hints, explanation, ok, no)
+
+    def slider(self, prompt, f, tex, sliders, key, targets, view, hints, explanation,
+               ok="Bang on.", no="Not yet."):
+        """sliders: [(name, min, max, step, start)]; key: {"a": 2, "b": 1}; targets: [(x, y)] the curve must hit."""
+        params = {"f": f, "tex": tex, "view": view, "targets": [list(t) for t in targets],
+                  "sliders": [{"name": n, "min": a, "max": b, "step": st, "start": s0} for n, a, b, st, s0 in sliders]}
+        value = ", ".join(f"{k}={v}" for k, v in key.items())
+        return self._widget("sliderExplore", prompt, params,
+                            {"kind": "set", "value": value, "tolerance": None, "sympy": None},
+                            hints, explanation, ok, no)
+
+    def number_line(self, prompt, inequality, sympy, lo, hi, hints, explanation, step=1, variable="x",
+                    ok="That's the solution set.", no="Not quite."):
+        """inequality: the key as written, e.g. "x >= -2"; sympy: an inequality SymPy solves, e.g. "3*x + 1 >= -5"."""
+        markers = 2 if inequality.count("<") + inequality.count(">") == 2 else 1
+        params = {"min": lo, "max": hi, "step": step, "markers": markers, "variable": variable}
+        return self._widget("numberLine", prompt, params,
+                            {"kind": "set", "value": inequality, "tolerance": None, "sympy": sympy},
+                            hints, explanation, ok, no)
+
+    def match(self, prompt, pairs, shown, hints, explanation, sympy=None,
+              ok="All matched.", no="Some pairs are off."):
+        """pairs: [(left, right)] in partner order; shown: display order of the right column (indices into pairs)."""
+        if sorted(shown) != list(range(len(pairs))):
+            raise ValueError("shown must be a permutation of pair indices")
+        params = {"left": [a for a, _ in pairs], "right": [pairs[i][1] for i in shown]}
+        key = ",".join(str(shown.index(i)) for i in range(len(pairs)))
+        return self._widget("matchPairs", prompt, params,
+                            {"kind": "sequence", "value": key, "tolerance": None, "sympy": sympy},
+                            hints, explanation, ok, no)
+
+    def blanks(self, prompt, template, tokens, key, hints, explanation, sympy=None,
+               ok="Filled in right.", no="Not quite."):
+        """template uses [] for blanks (outside $...$); key: index into tokens for each blank."""
+        params = {"template": template, "tokens": tokens}
+        return self._widget("fillBlanks", prompt, params,
+                            {"kind": "sequence", "value": ",".join(map(str, key)), "tolerance": None, "sympy": sympy},
+                            hints, explanation, ok, no)
+
     def to_dict(self) -> dict:
         return {"skillId": self.skill_id, "title": self.title, "objective": self.objective,
                 "source": self.source, "steps": self.steps}

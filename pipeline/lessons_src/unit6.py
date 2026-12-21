@@ -39,6 +39,11 @@ def systems_by_graphing() -> Lesson:
          "Check the second: $2 + 4 = 6$, not $5$.", "Right: it's on the first line but not the second.",
          ["Check both equations.", "$2 + 4 = ?$"],
          "$(2, 5)$ is on $y = 2x + 1$, but $y = x + 4$ gives $6$. A solution must satisfy both.")
+    L.plot_points("The lines $y = x + 2$ and $y = -2x + 5$ are drawn. Tap the point that solves the system.", [(1, 3)],
+                  "solve([y - (x + 2), y - (-2*x + 5)], [x, y])", {"x": [-4, 5], "y": [-3, 7]},
+                  ["Find where the two lines cross.", "Check your point in both: $x + 2$ and $-2x + 5$ must give the same $y$."],
+                  "They cross at $(1, 3)$: $1 + 2 = 3$ and $-2(1) + 5 = 3$.",
+                  lines=[{"sympy": "x + 2", "tex": "y = x + 2"}, {"sympy": "-2*x + 5", "tex": "y = -2x + 5"}])
     L.mc("How many solutions does $y = 3x + 1$, $y = 3x - 2$ have?",
          [("None", ""), ("One", "Same slope, different intercepts: the lines never cross."),
           ("Two", "Two straight lines cross at most once."), ("Infinitely many", "That needs the same line.")],

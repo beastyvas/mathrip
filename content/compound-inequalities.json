@@ -163,6 +163,32 @@
     },
     {
       "id": "compound-inequalities-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the solution set.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add $2$ to all three parts.",
+        "$1 \\le x < 5$: which end is included?"
+      ],
+      "explanation": "Add $2$ everywhere: $1 \\le x < 5$. Filled dot at $1$, open dot at $5$, shaded between.",
+      "widget": {
+        "kind": "numberLine",
+        "params": "{\"min\": -6, \"max\": 6, \"step\": 1, \"markers\": 2, \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "1 <= x < 5",
+        "tolerance": null,
+        "sympy": "(x - 2 >= -1) & (x - 2 < 3)"
+      },
+      "type": "numberLine",
+      "prompt": "Solve $-1 \\le x - 2 < 3$ and show it on the line."
+    },
+    {
+      "id": "compound-inequalities-s06",
       "choices": [
         {
           "text": "$-2 \\le x \\le 5$",
@@ -206,7 +232,7 @@
       "prompt": "Solve $-4 \\le 2x \\le 10$."
     },
     {
-      "id": "compound-inequalities-s06",
+      "id": "compound-inequalities-s07",
       "choices": [
         {
           "text": "True",
@@ -240,7 +266,7 @@
       "prompt": "True or false: $x = 0$ is a solution of \"$x < -1$ or $x > 4$\"."
     },
     {
-      "id": "compound-inequalities-s07",
+      "id": "compound-inequalities-s08",
       "choices": [
         {
           "text": "$205$",
@@ -284,7 +310,7 @@
       "prompt": "**Transfer.** A recipe works if the oven is between $175$ and $200$ degrees, inclusive. Which oven setting $s$ is **not** okay?"
     },
     {
-      "id": "compound-inequalities-s08",
+      "id": "compound-inequalities-s09",
       "choices": null,
       "commonWrongAnswers": [
         {

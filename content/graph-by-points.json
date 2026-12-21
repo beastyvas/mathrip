@@ -125,6 +125,32 @@
     {
       "id": "graph-by-points-s03",
       "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the line.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The table gives $(0, 1)$ and $(1, 3)$.",
+        "Put one dot on each of those points."
+      ],
+      "explanation": "Any two points from the table fix the line, for example $(0, 1)$ and $(1, 3)$.",
+      "widget": {
+        "kind": "graphPlot",
+        "params": "{\"mode\": \"line\", \"view\": {\"x\": [-4, 4], \"y\": [-5, 7]}, \"count\": 2, \"snap\": 1, \"lines\": []}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "2*x + 1",
+        "tolerance": null,
+        "sympy": "interpolate([(0, 1), (1, 3)], x)"
+      },
+      "type": "graphPlot",
+      "prompt": "Draw $y = 2x + 1$ using points from the table."
+    },
+    {
+      "id": "graph-by-points-s04",
+      "choices": null,
       "commonWrongAnswers": [
         {
           "value": "-5",
@@ -216,7 +242,7 @@
       }
     },
     {
-      "id": "graph-by-points-s04",
+      "id": "graph-by-points-s05",
       "choices": [
         {
           "text": "$(2, 4)$",
@@ -321,7 +347,7 @@
       }
     },
     {
-      "id": "graph-by-points-s05",
+      "id": "graph-by-points-s06",
       "choices": [
         {
           "text": "True",
@@ -416,7 +442,7 @@
       }
     },
     {
-      "id": "graph-by-points-s06",
+      "id": "graph-by-points-s07",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -509,7 +535,7 @@
       }
     },
     {
-      "id": "graph-by-points-s07",
+      "id": "graph-by-points-s08",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -602,7 +628,7 @@
       }
     },
     {
-      "id": "graph-by-points-s08",
+      "id": "graph-by-points-s09",
       "choices": null,
       "commonWrongAnswers": [
         {

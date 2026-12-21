@@ -153,6 +153,32 @@
     },
     {
       "id": "inequality-notation-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the solution set.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Is $-2$ itself included? That decides the dot.",
+        "Greater means to the right."
+      ],
+      "explanation": "A filled dot at $-2$ (it is included) and shading to the right (bigger numbers).",
+      "widget": {
+        "kind": "numberLine",
+        "params": "{\"min\": -6, \"max\": 6, \"step\": 1, \"markers\": 1, \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "x >= -2",
+        "tolerance": null,
+        "sympy": "x + 2 >= 0"
+      },
+      "type": "numberLine",
+      "prompt": "Show $x \\ge -2$ on the number line."
+    },
+    {
+      "id": "inequality-notation-s06",
       "choices": [
         {
           "text": "$-1$",
@@ -196,7 +222,7 @@
       "prompt": "Which number is a solution of $x \\ge -1$?"
     },
     {
-      "id": "inequality-notation-s06",
+      "id": "inequality-notation-s07",
       "choices": [
         {
           "text": "$t < 0$",
@@ -240,7 +266,7 @@
       "prompt": "\"The temperature stayed **below** $0$ degrees.\" Which inequality fits?"
     },
     {
-      "id": "inequality-notation-s07",
+      "id": "inequality-notation-s08",
       "choices": [
         {
           "text": "$s \\le 25$",
@@ -284,7 +310,7 @@
       "prompt": "**Transfer.** You can spend **no more than** $25$ dollars. Which inequality shows the amount $s$ you spend?"
     },
     {
-      "id": "inequality-notation-s08",
+      "id": "inequality-notation-s09",
       "choices": null,
       "commonWrongAnswers": [
         {

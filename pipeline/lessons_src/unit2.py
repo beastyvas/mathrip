@@ -163,6 +163,11 @@ def combine_like_terms() -> Lesson:
             ("8*x - 6", "The $3x$ is subtracted: $5x - 3x$.")],
            ["Each term keeps the sign in front of it.", "$5x - 3x = 2x$ and $-8 + 2 = -6$."],
            "$5x - 3x = 2x$, and $-8 + 2 = -6$. Result: $2x - 6$.", form="simplified")
+    L.match("Match each expression to its simplified form.",
+            [("$3x + 2x$", "$5x$"), ("$4x - x + 2$", "$3x + 2$"), ("$2x + 3 + x$", "$3x + 3$"), ("$7x - 2x - x$", "$4x$")],
+            [2, 0, 3, 1],
+            ["Add or subtract the $x$ terms; plain numbers stay separate.", "$4x - x = 3x$, and $7 - 2 - 1 = 4$."],
+            "$3x + 2x = 5x$, $4x - x + 2 = 3x + 2$, $2x + 3 + x = 3x + 3$, $7x - 2x - x = 4x$.")
     L.tf("True or false: $2x + 3y$ simplifies to $5xy$.", False,
          "They are not like terms, so they can't be combined.",
          "Right: different letters stay apart.",
@@ -210,6 +215,10 @@ def distributive_property() -> Lesson:
             ("5*x - 12", "$3 \\times 2x = 6x$: multiply the coefficient.")],
            ["$3 \\times 2x = 6x$.", "$3 \\times (-4) = -12$."],
            "$3(2x - 4) = 6x - 12$.", form="expanded")
+    L.blanks("Fill in the blanks: tap a tile, it drops into the next empty slot.",
+             "$3(x + 4) =$ [] $x \\, +$ []", ["$3$", "$4$", "$12$", "$7$"], [0, 2],
+             ["The $3$ multiplies the $x$: $3 \\cdot x$.", "The $3$ also multiplies the $4$."],
+             "$3(x + 4) = 3x + 3 \\cdot 4 = 3x + 12$.")
     L.explain("A negative outside flips the sign of **every** term inside:\n\n$$-2(x - 5) = -2x + 10$$\n\n"
               "because $-2 \\times (-5) = +10$.")
     L.expr("Expand $-2(x - 5)$.", "-2*x + 10", "-2*(x - 5)",
@@ -217,6 +226,10 @@ def distributive_property() -> Lesson:
             ("-2*x - 5", "The $-2$ multiplies the $-5$ too.")],
            ["$-2 \\times x = -2x$.", "$-2 \\times (-5) = ?$"],
            "$-2(x - 5) = -2x + 10$.", form="expanded")
+    L.blanks("Fill in the blanks.",
+             "$-4(x - 3) =$ [] $x \\, +$ []", ["$-4$", "$4$", "$12$", "$-12$", "$-3$"], [0, 2],
+             ["$-4 \\cdot x = -4x$.", "$-4 \\cdot (-3)$: two negatives make a positive."],
+             "$-4(x - 3) = -4x + 12$.")
     L.expr("Expand $-(x + 7)$.", "-x - 7", "-(x + 7)",
            [("-x + 7", "The minus sign reaches the $7$ as well."),
             ("x - 7", "The minus sign reaches the $x$ as well.")],

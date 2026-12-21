@@ -32,6 +32,8 @@ export interface LessonResult {
 
 const MAX_MISSES = 2;
 
+const KEEP_ON_RETRY = new Set(["orderSteps", "graphPlot", "sliderExplore", "numberLine", "matchPairs", "fillBlanks"]);
+
 export function LessonPlayer({ skillId, onExit, onDone }: { skillId: string; onExit: () => void; onDone: (r: LessonResult) => void }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +54,8 @@ export function LessonPlayer({ skillId, onExit, onDone }: { skillId: string; onE
 }
 
 function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void; onDone: (r: LessonResult) => void }) {
-  const [index, setIndex] = useState(0);
+  // ?step=<step id> opens a lesson at that step (used by tests and handy for checking content).
+  const [index, setIndex] = useState(() => Math.max(0, lesson.steps.findIndex((s) => s.id === new URLSearchParams(location.search).get("step"))));
   const [value, setValue] = useState<unknown>(null);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [misses, setMisses] = useState(0);
@@ -98,8 +101,8 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
 
   function retry() {
     setResult(null);
-    // Typed answers stay so they can be fixed; picks are cleared.
-    if (!keypad && step.type !== "orderSteps") setValue(null);
+    // Typed answers, orderings and drawn/dragged answers stay so they can be fixed; picks are cleared.
+    if (!keypad && !KEEP_ON_RETRY.has(step.type)) setValue(null);
   }
 
   function next() {

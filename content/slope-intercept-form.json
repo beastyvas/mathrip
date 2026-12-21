@@ -125,6 +125,32 @@
     {
       "id": "slope-intercept-form-s03",
       "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Bang on.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "The ring on the $y$-axis is at $(0, -1)$: that fixes $b$.",
+        "From $(0, -1)$ to $(2, 3)$: up $4$ over $2$ across."
+      ],
+      "explanation": "$b = -1$ (the $y$-axis crossing) and $m = \\frac{4}{2} = 2$, so $y = 2x - 1$.",
+      "widget": {
+        "kind": "sliderExplore",
+        "params": "{\"f\": \"m*x + b\", \"tex\": \"y = {m}x + {b}\", \"view\": {\"x\": [-5, 5], \"y\": [-6, 6]}, \"targets\": [[0, -1], [2, 3]], \"sliders\": [{\"name\": \"m\", \"min\": -4, \"max\": 4, \"step\": 1, \"start\": 1}, {\"name\": \"b\", \"min\": -5, \"max\": 5, \"step\": 1, \"start\": 0}]}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "m=2, b=-1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "sliderExplore",
+      "prompt": "Set $m$ and $b$ so the line goes through both rings."
+    },
+    {
+      "id": "slope-intercept-form-s04",
+      "choices": null,
       "commonWrongAnswers": [
         {
           "value": "7",
@@ -240,7 +266,7 @@
       }
     },
     {
-      "id": "slope-intercept-form-s04",
+      "id": "slope-intercept-form-s05",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -333,7 +359,7 @@
       }
     },
     {
-      "id": "slope-intercept-form-s05",
+      "id": "slope-intercept-form-s06",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -453,7 +479,7 @@
       }
     },
     {
-      "id": "slope-intercept-form-s06",
+      "id": "slope-intercept-form-s07",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -573,7 +599,7 @@
       }
     },
     {
-      "id": "slope-intercept-form-s07",
+      "id": "slope-intercept-form-s08",
       "choices": null,
       "commonWrongAnswers": [
         {
@@ -693,7 +719,7 @@
       }
     },
     {
-      "id": "slope-intercept-form-s08",
+      "id": "slope-intercept-form-s09",
       "choices": null,
       "commonWrongAnswers": [
         {

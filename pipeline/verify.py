@@ -30,10 +30,11 @@ from sympy.parsing.sympy_parser import (
 )
 
 import visuals  # noqa: E402
+import widgets  # noqa: E402
 from common import CONTENT, PIPELINE, PROBLEMS, REVIEW_QUEUE, ROOT, load_schema, load_skills, write_json
 
 TRANSFORMS = standard_transformations + (implicit_multiplication_application, convert_xor)
-GRADABLE = {"multipleChoice", "numericInput", "expressionInput", "trueFalse", "orderSteps"}
+GRADABLE = {"multipleChoice", "numericInput", "expressionInput", "trueFalse", "orderSteps"} | widgets.KINDS
 RANDOM_POINTS = 10
 REL_TOL = 1e-6
 
@@ -177,7 +178,7 @@ def check_step(step: dict, res: Result) -> None:
 
     if stype in GRADABLE and len(step["hints"]) != 2:
         res.warnings.append(f"{sid}: has {len(step['hints'])} hints (want 2)")
-    if stype in GRADABLE and not (1 <= len(step.get("commonWrongAnswers") or []) <= 3) and stype not in {"multipleChoice", "trueFalse", "orderSteps"}:
+    if stype in GRADABLE and not (1 <= len(step.get("commonWrongAnswers") or []) <= 3) and stype not in {"multipleChoice", "trueFalse", "orderSteps"} | widgets.KINDS:
         res.warnings.append(f"{sid}: wants 1-3 commonWrongAnswers")
 
     if stype in {"multipleChoice", "trueFalse"}:
@@ -202,6 +203,12 @@ def check_step(step: dict, res: Result) -> None:
                     res.errors.append(f"{sid}: distractor {i} ({c['text']!r}) is equivalent to the key")
             if ans.get("sympy"):
                 _check_against_sympy(sid, key, ans["sympy"], res)
+        return
+
+    if stype in widgets.KINDS:
+        errs, katex = widgets.check(step, parse, equivalent)
+        res.errors += errs
+        res.katex += katex
         return
 
     if stype == "orderSteps":
@@ -291,6 +298,9 @@ def check_lesson(lesson: dict, name: str, validator, skill_ids: set[str]) -> Res
 
 def attach_visual(step: dict, skill_id: str, res: Result) -> None:
     """Derive the step's picture from its SymPy answer and check it lands on the answer."""
+    if step["type"] in widgets.KINDS:  # the step is its own picture
+        step.pop("visual", None)
+        return
     v = visuals.derive(step, skill_id)
     if v:
         step["visual"] = v

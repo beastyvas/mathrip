@@ -19,7 +19,7 @@ import anthropic
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
-from common import ANSWER_CONVENTIONS, PIPELINE, generation_schema, load_skills, write_json
+from common import ANSWER_CONVENTIONS, PIPELINE, WIDGET_SPECS, generation_schema, load_skills, write_json
 
 MODEL = "claude-sonnet-5-5"
 MAX_TOKENS = 16000
@@ -39,7 +39,9 @@ and every gradable step has 1-3 commonWrongAnswers describing the likely mistake
 - End with 2 transfer problems that use the idea in a new context.
 - Math in prompts uses $...$ inline or $$...$$ display, KaTeX-compatible LaTeX only \
 (no \\begin{{align}}, no custom macros).
-- Only use step types: explainer, multipleChoice, numericInput, expressionInput, trueFalse, orderSteps.
+- Step types: explainer, multipleChoice, numericInput, expressionInput, trueFalse, orderSteps, and the \
+interactive widgets graphPlot, sliderExplore, numberLine, matchPairs, fillBlanks. Use 1-2 widget steps \
+when the idea is visual (graphing, inequalities, matching equivalent forms). See WIDGETS below.
 - All content is original. Do not copy or imitate any commercial learning product's content, names, \
 characters or branding.
 - Step ids are "<skillId>-s01", "<skillId>-s02", ...
@@ -47,6 +49,8 @@ characters or branding.
 unless you adapt a named openly licensed source.
 
 {ANSWER_CONVENTIONS}
+
+{WIDGET_SPECS}
 """
 
 

@@ -175,6 +175,32 @@
     },
     {
       "id": "solve-linear-inequalities-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the solution set.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Subtract $3$: $-2x \\ge 6$.",
+        "Divide by $-2$ and flip the sign."
+      ],
+      "explanation": "$-2x \\ge 6$, so $x \\le -3$: a filled dot at $-3$, shaded left.",
+      "widget": {
+        "kind": "numberLine",
+        "params": "{\"min\": -6, \"max\": 6, \"step\": 1, \"markers\": 1, \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "x <= -3",
+        "tolerance": null,
+        "sympy": "3 - 2*x >= 9"
+      },
+      "type": "numberLine",
+      "prompt": "Solve $3 - 2x \\ge 9$ and show the answer on the line."
+    },
+    {
+      "id": "solve-linear-inequalities-s06",
       "choices": [
         {
           "text": "$x \\ge 5$",
@@ -218,7 +244,7 @@
       "prompt": "Solve $2x - 3 \\ge 7$."
     },
     {
-      "id": "solve-linear-inequalities-s06",
+      "id": "solve-linear-inequalities-s07",
       "choices": [
         {
           "text": "$x < 3$",
@@ -262,7 +288,7 @@
       "prompt": "Solve $5 - x > 2$."
     },
     {
-      "id": "solve-linear-inequalities-s07",
+      "id": "solve-linear-inequalities-s08",
       "choices": [
         {
           "text": "True",
@@ -296,7 +322,7 @@
       "prompt": "True or false: $x = 6$ is a solution of $4x - 1 > 20$."
     },
     {
-      "id": "solve-linear-inequalities-s08",
+      "id": "solve-linear-inequalities-s09",
       "choices": null,
       "commonWrongAnswers": [
         {

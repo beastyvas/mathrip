@@ -4,6 +4,10 @@ import { describe, expect, it } from "vitest";
 import { SUPPORTED_TYPES } from "../graders";
 import { graders } from "../graders";
 import { CourseSchema, LessonSchema, ProblemPoolSchema, type Step } from "./types";
+import { widgetParams } from "./widgets";
+import { keyLine, parsePoints } from "../graders/graphPlot";
+import { initialSliders, parseAssignments } from "../graders/slider";
+import { initialNumberLine, parseInequality } from "../graders/numberLine";
 
 const dir = join(__dirname, "../../content");
 const files = readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "course.json");
@@ -54,12 +58,19 @@ function expectKeyAccepted(step: Step) {
   const grader = graders[step.type];
   if (!grader) return;
   const v = step.answer.value;
+  if (step.type === "graphPlot" || step.type === "sliderExplore" || step.type === "numberLine") {
+    expect(grader.grade(step, keyResponse(step) as never).correct, step.id).toBe(true);
+    // The widget must not start on the answer.
+    if (step.type === "sliderExplore") expect(grader.grade(step, initialSliders(step) as never).correct, step.id).toBe(false);
+    if (step.type === "numberLine") expect(grader.grade(step, initialNumberLine(step) as never).correct, step.id).toBe(false);
+    return;
+  }
   const response =
     step.type === "expressionInput"
       ? sympyToLatex(v)
       : step.type === "numericInput"
         ? v
-        : step.type === "orderSteps"
+        : step.type === "orderSteps" || step.type === "matchPairs" || step.type === "fillBlanks"
           ? v.split(",").map(Number)
           : [Number(v)];
   expect(grader.grade(step, response as never).correct, step.id).toBe(true);
@@ -68,4 +79,21 @@ function expectKeyAccepted(step: Step) {
 /** Good enough for keys like "(12 - 3*x)/2" and "-2*x/3 + 2": the math field's LaTeX parser reads these. */
 function sympyToLatex(s: string): string {
   return s.replace(/\*\*/g, "^").replace(/\*/g, "\\cdot ");
+}
+
+function keyResponse(step: Step): unknown {
+  const v = step.answer.value;
+  if (step.type === "sliderExplore") return parseAssignments(v);
+  if (step.type === "numberLine") {
+    const k = parseInequality(v, widgetParams(step, "numberLine").variable);
+    const pts = [];
+    if (Number.isFinite(k.lo)) pts.push({ at: k.lo, closed: k.loClosed });
+    if (Number.isFinite(k.hi)) pts.push({ at: k.hi, closed: k.hiClosed });
+    return { points: pts, dir: Number.isFinite(k.lo) ? "right" : "left" };
+  }
+  if (widgetParams(step, "graphPlot").mode === "line") {
+    const { m, b } = keyLine(step);
+    return [[0, b], [1, m + b]];
+  }
+  return parsePoints(v);
 }
