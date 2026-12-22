@@ -16,7 +16,7 @@ numberLine          answer.kind "set", value an inequality ("x > 3", "-2 < x <= 
                     the line's grid inside [min, max], and params.markers matches the number of endpoints.
 matchPairs          answer.kind "sequence", value "2,0,1" (for each left item, its partner's index on
                     the right). Math pairs are checked to be equivalent and no other right item may also
-                    fit; non-math pairs need answer.sympy, a list of true statements, one per pair.
+                    fit; non-math pairs need answer.sympy, a value for every item: [[left], [right as shown]].
 fillBlanks          answer.kind "sequence", value: token index per blank. The filled template must be a
                     true identity (or answer.sympy must hold), and no other choice of tokens may make it true.
 """
@@ -291,15 +291,17 @@ def _match(sid, step, ans, p, parse, equivalent, errs, katex):
                     errs.append(f"{sid}: {left[i]!r} also matches {right[j]!r}")
         return
     if not ans.get("sympy"):
-        errs.append(f"{sid}: pairs aren't all math; answer.sympy must give one true check per pair")
+        errs.append(f"{sid}: pairs aren't all math; answer.sympy must give a value for each item, as [[left], [right]]")
         return
-    checks = parse(ans["sympy"])
-    checks = list(checks) if isinstance(checks, (list, tuple, sp.Tuple)) else [checks]
-    if len(checks) != len(left):
-        errs.append(f"{sid}: answer.sympy has {len(checks)} checks for {len(left)} pairs")
-    for c in checks:
-        if c is not sp.true and not (isinstance(c, sp.Basic) and sp.simplify(c) is sp.true):
-            errs.append(f"{sid}: check {c} is not true")
+    # What each item stands for, in the order shown, so a wrong pairing can't pass.
+    lv, rv = parse(ans["sympy"])
+    if len(lv) != len(left) or len(rv) != len(right):
+        errs.append(f"{sid}: answer.sympy needs {len(left)} left and {len(right)} right values")
+        return
+    for i, r in enumerate(key):
+        for j in range(len(right)):
+            if (sp.simplify(sp.Matrix([lv[i]]) - sp.Matrix([rv[j]])).is_zero_matrix is True) != (j == r):
+                errs.append(f"{sid}: {left[i]!r} {'isn\'t' if j == r else 'also equals'} {right[j]!r}")
 
 
 def _blanks(sid, step, ans, p, parse, equivalent, errs, katex):

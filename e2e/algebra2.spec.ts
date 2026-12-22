@@ -16,7 +16,7 @@ test("Learn switches between courses and Algebra 2 lessons open", async ({ page 
   await page.getByTestId("course-algebra-2").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Algebra 2");
   await expect(page.getByTestId("tile-integers-add-subtract")).toHaveCount(0);
-  await expect(page.getByTestId("tile-quadratic-formula")).toHaveAttribute("data-status", "soon");
+  await expect(page.getByTestId("tile-logarithms")).toHaveAttribute("data-status", "soon");
   await page.getByTestId("tile-multiply-divide-powers").click();
   await page.getByTestId("skip-ahead-start").click();
   await expect(page.getByText("A video gets shared.")).toBeVisible();

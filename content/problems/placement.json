@@ -490,7 +490,28 @@
           "sympy": "solve(Eq(x - 9, -4), x)"
         },
         "type": "numericInput",
-        "prompt": "Solve $x - 9 = -4$."
+        "prompt": "Solve $x - 9 = -4$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "x - 9 = -4",
+                "note": "Start with the equation.",
+                "lhs": "x - 1*9",
+                "rhs": "-4",
+                "rel": "="
+              },
+              {
+                "tex": "x = 5",
+                "note": "Add $9$ to both sides. So $x = 5$.",
+                "lhs": "x",
+                "rhs": "5",
+                "rel": "="
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -524,7 +545,28 @@
           "sympy": "solve(Eq(-4*x, 28), x)"
         },
         "type": "numericInput",
-        "prompt": "Solve $-4x = 28$."
+        "prompt": "Solve $-4x = 28$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "- 4 x = 28",
+                "note": "Start with the equation.",
+                "lhs": "-4*x",
+                "rhs": "28",
+                "rel": "="
+              },
+              {
+                "tex": "x = -7",
+                "note": "Divide both sides by $-4$. So $x = -7$.",
+                "lhs": "x",
+                "rhs": "-7",
+                "rel": "="
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -558,7 +600,35 @@
           "sympy": "solve(Eq(3*x + 5, -10), x)"
         },
         "type": "numericInput",
-        "prompt": "Solve $3x + 5 = -10$."
+        "prompt": "Solve $3x + 5 = -10$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "3 x + 5 = -10",
+                "note": "Start with the equation.",
+                "lhs": "3*x + 5",
+                "rhs": "-10",
+                "rel": "="
+              },
+              {
+                "tex": "3 x = -15",
+                "note": "Subtract $5$ from both sides.",
+                "lhs": "3*x",
+                "rhs": "-15",
+                "rel": "="
+              },
+              {
+                "tex": "x = -5",
+                "note": "Divide both sides by $3$. So $x = -5$.",
+                "lhs": "x",
+                "rhs": "-5",
+                "rel": "="
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -592,7 +662,42 @@
           "sympy": "solve(Eq(2*(x - 3) + 4, 12), x)"
         },
         "type": "numericInput",
-        "prompt": "Solve $2(x - 3) + 4 = 12$."
+        "prompt": "Solve $2(x - 3) + 4 = 12$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "2 \\left(x - 3\\right) + 4 = 12",
+                "note": "Start with the equation.",
+                "lhs": "2*(x - 1*3) + 4",
+                "rhs": "12",
+                "rel": "="
+              },
+              {
+                "tex": "2 x - 2 = 12",
+                "note": "Distribute, then combine like terms.",
+                "lhs": "2*x - 2",
+                "rhs": "12",
+                "rel": "="
+              },
+              {
+                "tex": "2 x = 14",
+                "note": "Add $2$ to both sides.",
+                "lhs": "2*x",
+                "rhs": "14",
+                "rel": "="
+              },
+              {
+                "tex": "x = 7",
+                "note": "Divide both sides by $2$. So $x = 7$.",
+                "lhs": "x",
+                "rhs": "7",
+                "rel": "="
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -626,7 +731,42 @@
           "sympy": "solve(Eq(5*x - 7, 2*x + 11), x)"
         },
         "type": "numericInput",
-        "prompt": "Solve $5x - 7 = 2x + 11$."
+        "prompt": "Solve $5x - 7 = 2x + 11$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "5 x - 7 = 2 x + 11",
+                "note": "Start with the equation.",
+                "lhs": "5*x - 1*7",
+                "rhs": "2*x + 11",
+                "rel": "="
+              },
+              {
+                "tex": "3 x - 7 = 11",
+                "note": "Subtract $2 x$ from both sides to get the $x$ terms together.",
+                "lhs": "3*x - 7",
+                "rhs": "11",
+                "rel": "="
+              },
+              {
+                "tex": "3 x = 18",
+                "note": "Add $7$ to both sides.",
+                "lhs": "3*x",
+                "rhs": "18",
+                "rel": "="
+              },
+              {
+                "tex": "x = 6",
+                "note": "Divide both sides by $3$. So $x = 6$.",
+                "lhs": "x",
+                "rhs": "6",
+                "rel": "="
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -1627,7 +1767,42 @@
           "sympy": "solve(Eq(3*x + 2*x - 1, 14), x)"
         },
         "type": "numericInput",
-        "prompt": "Solve: $y = 2x - 1$ and $3x + y = 14$. What is $x$?"
+        "prompt": "Solve: $y = 2x - 1$ and $3x + y = 14$. What is $x$?",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "3 x + 2 x - 1 = 14",
+                "note": "Start with the equation.",
+                "lhs": "2*x + 3*x - 1*1",
+                "rhs": "14",
+                "rel": "="
+              },
+              {
+                "tex": "5 x - 1 = 14",
+                "note": "Combine like terms on each side.",
+                "lhs": "5*x - 1",
+                "rhs": "14",
+                "rel": "="
+              },
+              {
+                "tex": "5 x = 15",
+                "note": "Add $1$ to both sides.",
+                "lhs": "5*x",
+                "rhs": "15",
+                "rel": "="
+              },
+              {
+                "tex": "x = 3",
+                "note": "Divide both sides by $5$. So $x = 3$.",
+                "lhs": "x",
+                "rhs": "3",
+                "rel": "="
+              }
+            ]
+          }
+        }
       },
       "verified": true
     },
@@ -2461,6 +2636,495 @@
                 "solves": [
                   "x - 7",
                   "x + 4"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-function-notation",
+      "skillId": "function-notation",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-function-notation",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-23",
+            "feedback": "$(-3)^2$ is positive."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "13",
+          "tolerance": null,
+          "sympy": "2*(-3)**2 - 5"
+        },
+        "type": "numericInput",
+        "prompt": "$f(x) = 2x^2 - 5$. Find $f(-3)$.",
+        "visual": {
+          "kind": "exprSteps",
+          "params": {
+            "steps": [
+              "2 \\times \\boxed{(-3)^{2}} - 5",
+              "\\boxed{2 \\times 9} - 5",
+              "\\boxed{18 - 5}",
+              "13"
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-domain-range",
+      "skillId": "domain-range",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-domain-range",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "4",
+            "feedback": "Check the sign."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "-4",
+          "tolerance": null,
+          "sympy": "solve(Eq(x + 4, 0), x)"
+        },
+        "type": "numericInput",
+        "prompt": "Which number is not in the domain of $f(x) = \\frac{7}{x + 4}$?"
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-function-shifts",
+      "skillId": "function-shifts",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-function-shifts",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "(x + 4)**2 - 1",
+            "feedback": "Right means subtract inside."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "expression",
+          "value": "(x - 4)**2 - 1",
+          "tolerance": null,
+          "sympy": "(x - (4))**2 - 1"
+        },
+        "type": "expressionInput",
+        "prompt": "The graph of $y = x^2$ moves right $4$ and down $1$. What is its new equation? $y = $ ?",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "\\left(x - 4\\right)^{2} - 1",
+                "note": "Start with the expression.",
+                "expr": "(x - 1*4)**2 - 1*1"
+              },
+              {
+                "tex": "x^{2} - 8 x + 15",
+                "note": "Combine like terms: add the coefficients of matching terms.",
+                "expr": "x**2 - 8*x + 15"
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-inverse-functions",
+      "skillId": "inverse-functions",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-inverse-functions",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "x/3 + 6",
+            "feedback": "Divide everything by $3$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "expression",
+          "value": "(x + 6)/3",
+          "tolerance": null,
+          "sympy": "solve(Eq(x, 3*y - 6), y)"
+        },
+        "type": "expressionInput",
+        "prompt": "$f(x) = 3x - 6$. Find $f^{-1}(x)$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "y = 3 x - 6",
+                "note": "Write the function as $y = $ its rule.",
+                "forward": "3*x - 6"
+              },
+              {
+                "tex": "x = 3 y - 6",
+                "note": "Swap $x$ and $y$: the inverse trades inputs and outputs.",
+                "forward": "3*x - 6"
+              },
+              {
+                "tex": "x + 6 = 3 y",
+                "note": "Add $6$ to both sides.",
+                "forward": "3*x - 6"
+              },
+              {
+                "tex": "\\frac{x + 6}{3} = y",
+                "note": "Divide both sides by $3$. Now $y$ is alone, and that's the inverse.",
+                "forward": "3*x - 6"
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-parabolas",
+      "skillId": "parabolas",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-parabolas",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-5",
+            "feedback": "Check the sign."
+          },
+          {
+            "value": "10",
+            "feedback": "Divide by $2$."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "tolerance": null,
+          "sympy": "-(-10)/(2*1)"
+        },
+        "type": "numericInput",
+        "prompt": "What is the $x$-value of the vertex of $y = x^2 - 10x + 7$?",
+        "visual": {
+          "kind": "exprSteps",
+          "params": {
+            "steps": [
+              "10 \\div \\boxed{2 \\times 1}",
+              "\\boxed{10 \\div 2}",
+              "5"
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-vertex-form",
+      "skillId": "vertex-form",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-vertex-form",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "6",
+            "feedback": "That is where it happens."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "tolerance": null,
+          "sympy": "(6 - 6)**2 + 3"
+        },
+        "type": "numericInput",
+        "prompt": "What is the smallest value of $y = (x - 6)^2 + 3$?",
+        "visual": {
+          "kind": "exprSteps",
+          "params": {
+            "steps": [
+              "\\boxed{6 - 6}^{2} + 3",
+              "\\boxed{0^{2}} + 3",
+              "\\boxed{0 + 3}",
+              "3"
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-solve-by-square-roots",
+      "skillId": "solve-by-square-roots",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-solve-by-square-roots",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "7",
+            "feedback": "Subtract the $2$."
+          },
+          {
+            "value": "-9",
+            "feedback": "That is the negative one."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "tolerance": null,
+          "sympy": "solve(Eq((x + 2)**2, 49), x)[1]"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $(x + 2)^2 = 49$. What is the positive solution?",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "\\left(x + 2\\right)^{2} = 49",
+                "note": "Start with the equation.",
+                "solves": [
+                  "(x + 2)**2 - 49"
+                ]
+              },
+              {
+                "tex": "x + 2 = 7 \\quad\\text{or}\\quad x + 2 = -7",
+                "note": "Take the square root of both sides. Two numbers square to $49$: a positive and a negative.",
+                "solves": [
+                  "x - 5",
+                  "x + 9"
+                ]
+              },
+              {
+                "tex": "x = 5 \\quad\\text{or}\\quad x = -9",
+                "note": "Solve each little equation. The question asks for the larger one.",
+                "solves": [
+                  "x - 5",
+                  "x + 9"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-completing-the-square",
+      "skillId": "completing-the-square",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-completing-the-square",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "144",
+            "feedback": "Halve it first."
+          },
+          {
+            "value": "-6",
+            "feedback": "Square it."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "36",
+          "tolerance": null,
+          "sympy": "(-12/2)**2"
+        },
+        "type": "numericInput",
+        "prompt": "What number completes the square? $x^2 - 12x + {?}$",
+        "visual": {
+          "kind": "polyArea",
+          "params": {
+            "mode": "complete",
+            "rows": [
+              "x",
+              "-6"
+            ],
+            "cols": [
+              "x",
+              "-6"
+            ],
+            "cells": [
+              [
+                "x^{2}",
+                "- 6 x"
+              ],
+              [
+                "- 6 x",
+                "36"
+              ]
+            ],
+            "notes": [
+              "Build $x^2 - 12 x$ as a square.",
+              "Split $- 12 x$ into two equal strips: $- 6 x$ and $- 6 x$.",
+              "The missing corner is $(-6) \\cdot (-6) = 36$. Now it's $(x - 6)^2$."
+            ],
+            "sym": {
+              "rows": [
+                "x",
+                "-6"
+              ],
+              "cols": [
+                "x",
+                "-6"
+              ],
+              "cells": [
+                [
+                  "x**2",
+                  "-6*x"
+                ],
+                [
+                  "-6*x",
+                  "36"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-quadratic-formula",
+      "skillId": "quadratic-formula",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-quadratic-formula",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-3",
+            "feedback": "That is the negative one."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "1/2",
+          "tolerance": null,
+          "sympy": "solve(2*x**2 + 5*x - 3, x)[1]"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $2x^2 + 5x - 3 = 0$. What is the positive solution?",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "2 x^{2} + 5 x - 3 = 0",
+                "note": "Read off $a = 2$, $b = 5$, $c = -3$.",
+                "solves": [
+                  "2*x**2 + 5*x - 3"
+                ]
+              },
+              {
+                "tex": "x = \\frac{-5 \\pm \\sqrt{5^2 - 4 \\cdot 2 \\cdot (-3)}}{2 \\cdot 2}",
+                "note": "Put them into the formula. Keep the brackets around negatives.",
+                "solves": [
+                  "2*x**2 + 5*x - 3"
+                ]
+              },
+              {
+                "tex": "x = \\frac{-5 \\pm \\sqrt{49}}{4}",
+                "note": "Under the root: $25 + 24 = 49$.",
+                "solves": [
+                  "2*x**2 + 5*x - 3"
+                ]
+              },
+              {
+                "tex": "x = \\frac{-5 \\pm 7}{4}",
+                "note": "$\\sqrt{49} = 7$.",
+                "solves": [
+                  "2*x**2 + 5*x - 3"
+                ]
+              },
+              {
+                "tex": "x = \\frac{1}{2} \\quad\\text{or}\\quad x = -3",
+                "note": "One with $+$, one with $-$. The question asks for the larger one.",
+                "solves": [
+                  "x - 1/2",
+                  "x + 3"
                 ]
               }
             ]

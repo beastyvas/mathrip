@@ -1,0 +1,523 @@
+{
+  "skillId": "function-notation",
+  "title": "Machines with names",
+  "objective": "Read f(x), find outputs from inputs, and work backwards from an output.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "function-notation-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "16",
+          "feedback": "Double first, then add $3$."
+        },
+        {
+          "value": "10",
+          "feedback": "Don't forget to add $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Double $5$ first.",
+        "$10 + 3$."
+      ],
+      "explanation": "$2 \\cdot 5 + 3 = 13$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "13",
+        "tolerance": null,
+        "sympy": "2*5 + 3"
+      },
+      "type": "numericInput",
+      "prompt": "A machine doubles any number, then adds $3$. You drop in a $5$. What comes out?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{2 \\times 5} + 3",
+            "\\boxed{10 + 3}",
+            "13"
+          ]
+        }
+      }
+    },
+    {
+      "id": "function-notation-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "A **function** is a machine: one number in, one number out. Give it a name, like $f$, and write its rule:\n\n$$f(x) = 2x + 3$$\n\nRead $f(5)$ as \"$f$ **of** $5$\": put $5$ in. It does **not** mean $f$ times $5$.\n\n$$f(5) = 2(5) + 3 = 13$$"
+    },
+    {
+      "id": "function-notation-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "32",
+          "feedback": "Put $6$ where the $x$ is: $3 \\cdot 6 - 4$."
+        },
+        {
+          "value": "6",
+          "feedback": "Multiply first: $3 \\cdot 6 = 18$."
+        },
+        {
+          "value": "10/3",
+          "feedback": "That's the input that gives $6$. Here $6$ is the input."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Replace $x$ with $6$.",
+        "$3 \\cdot 6 - 4$."
+      ],
+      "explanation": "$3 \\cdot 6 - 4 = 18 - 4 = 14$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "14",
+        "tolerance": null,
+        "sympy": "3*6 - 4"
+      },
+      "type": "numericInput",
+      "prompt": "$f(x) = 3x - 4$. Find $f(6)$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{3 \\times 6} - 4",
+            "\\boxed{18 - 4}",
+            "14"
+          ]
+        }
+      }
+    },
+    {
+      "id": "function-notation-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-8",
+          "feedback": "$(-3)^2$ is $+9$. Put brackets around the $-3$."
+        },
+        {
+          "value": "-5",
+          "feedback": "$(-3)^2$ is $9$, not $-6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Put $-3$ in with brackets: $(-3)^2 + 1$.",
+        "$(-3)^2 = 9$."
+      ],
+      "explanation": "$(-3)^2 + 1 = 9 + 1 = 10$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "10",
+        "tolerance": null,
+        "sympy": "(-3)**2 + 1"
+      },
+      "type": "numericInput",
+      "prompt": "$g(x) = x^2 + 1$. Find $g(-3)$.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{(-3)^{2}} + 1",
+            "\\boxed{9 + 1}",
+            "10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "function-notation-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9",
+          "feedback": "Go to $3$ on the $x$-axis, then up to the curve."
+        },
+        {
+          "value": "0",
+          "feedback": "That's $f(2)$. Go to $x = 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Find $3$ on the $x$-axis.",
+        "How high is the curve above it?"
+      ],
+      "explanation": "Above $x = 3$ the curve is at height $3$, so $f(3) = 3$. Check: $9 - 6 = 3$.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"x**2 - 2*x\", \"tex\": \"f(x) = x^2 - 2x\", \"ask\": \"value\", \"at\": 3, \"show\": true}}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "3**2 - 2*3"
+      },
+      "type": "numericInput",
+      "prompt": "A graph is a picture of a function: go across to the input, then up to the output. Here is $f(x) = x^2 - 2x$. What is $f(3)$?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -2,
+              4
+            ],
+            "y": [
+              -2,
+              4
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "3",
+              "y": "3",
+              "label": "(3, 3)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "x**2 - 2*x",
+              "tex": "f(x) = x^2 - 2x",
+              "dashed": false,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "3",
+                "0"
+              ],
+              "to": [
+                "3",
+                "3"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "This is $ f(x) = x^2 - 2x $.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Find $x = 3$ on the $x$-axis, then go up to the curve.",
+              "show": [
+                "c0",
+                "m0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "The height there is $3$. That's the output.",
+              "show": [
+                "c0",
+                "m0",
+                "p0"
+              ],
+              "focus": "p0"
+            }
+          ],
+          "ask": {
+            "what": "curve:value",
+            "of": "p0"
+          },
+          "question": true
+        }
+      }
+    },
+    {
+      "id": "function-notation-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "37",
+          "feedback": "That's $f(17)$. Here $17$ is the **output**."
+        },
+        {
+          "value": "10",
+          "feedback": "Subtract $3$ before dividing by $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The output is $17$, so $2x + 3 = 17$.",
+        "Solve for $x$."
+      ],
+      "explanation": "$2x + 3 = 17$, so $2x = 14$ and $x = 7$.",
+      "widget": {
+        "kind": "equation",
+        "params": "{\"equation\": \"Eq(2*x + 3, 17)\", \"variable\": \"x\"}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "solve(Eq(2*x + 3, 17), x)"
+      },
+      "type": "numericInput",
+      "prompt": "Now backwards. $f(x) = 2x + 3$ and $f(x) = 17$. What was the input?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x + 3 = 17",
+              "note": "Start with the equation.",
+              "lhs": "2*x + 3",
+              "rhs": "17",
+              "rel": "="
+            },
+            {
+              "tex": "2 x = 14",
+              "note": "Subtract $3$ from both sides.",
+              "lhs": "2*x",
+              "rhs": "14",
+              "rel": "="
+            },
+            {
+              "tex": "x = 7",
+              "note": "Divide both sides by $2$. So $x = 7$.",
+              "lhs": "x",
+              "rhs": "7",
+              "rel": "="
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "function-notation-s07",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "All matched.",
+        "incorrect": "Some pairs are off."
+      },
+      "hints": [
+        "$f$ adds $4$; $g$ multiplies by $4$.",
+        "$f(-4) = -4 + 4$."
+      ],
+      "explanation": "$2 + 4 = 6$, $4 \\cdot 2 = 8$, $-4 + 4 = 0$ and $4 \\cdot (-1) = -4$.",
+      "widget": {
+        "kind": "matchPairs",
+        "params": "{\"left\": [\"$2$ into $f$\", \"$2$ into $g$\", \"$-4$ into $f$\", \"$-1$ into $g$\"], \"right\": [\"$0$\", \"$6$\", \"$-4$\", \"$8$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "1,3,0,2",
+        "tolerance": null,
+        "sympy": "[[2 + 4, 4*2, -4 + 4, 4*(-1)], [0, 6, -4, 8]]"
+      },
+      "type": "matchPairs",
+      "prompt": "$f(x) = x + 4$ and $g(x) = 4x$. Match each input to what comes out."
+    },
+    {
+      "id": "function-notation-s08",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The input can be anything, even an expression. **Whatever is in the brackets replaces every $x$:**\n\n$$\\begin{aligned}f(x) &= 2x + 3 \\\\ f(x + 1) &= 2(x + 1) + 3\\end{aligned}$$\n\nKeep the brackets when you put it in, then tidy up."
+    },
+    {
+      "id": "function-notation-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x + 6",
+          "feedback": "That's $f(x) + 4$. The $x + 4$ goes **inside**, so it gets multiplied by $3$."
+        },
+        {
+          "value": "3*x + 18",
+          "feedback": "The $2$ is added once, after multiplying."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Replace $x$ with $(x + 4)$: $3(x + 4) + 2$.",
+        "$3x + 12 + 2$."
+      ],
+      "explanation": "$3(x + 4) + 2 = 3x + 12 + 2 = 3x + 14$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "3*x + 14",
+        "tolerance": null,
+        "sympy": "3*(x + 4) + 2"
+      },
+      "type": "expressionInput",
+      "prompt": "$f(x) = 3x + 2$. Write $f(x + 4)$ in simplest form.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 \\left(x + 4\\right) + 2",
+              "note": "Start with the expression.",
+              "expr": "3*(x + 4) + 2"
+            },
+            {
+              "tex": "3 x + 12 + 2",
+              "note": "Distribute: multiply into every term in the brackets.",
+              "expr": "3*x + 2 + 12"
+            },
+            {
+              "tex": "3 x + 14",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "3*x + 14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "function-notation-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "34",
+          "feedback": "That's $g(f(7))$: you used $f$ first. The **inside** one goes first."
+        },
+        {
+          "value": "35",
+          "feedback": "Run $7$ through $g$ first."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$g(7) = 7 - 1$.",
+        "Then $f$ of that: $5 \\cdot 6$."
+      ],
+      "explanation": "$g(7) = 6$, then $f(6) = 5 \\cdot 6 = 30$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "30",
+        "tolerance": null,
+        "sympy": "5*(7 - 1)"
+      },
+      "type": "numericInput",
+      "prompt": "Two machines in a row: $g(x) = x - 1$ and $f(x) = 5x$. Find $f(g(7))$. Start with the inside.",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "5 \\times \\boxed{7 - 1}",
+            "\\boxed{5 \\times 6}",
+            "30"
+          ]
+        }
+      }
+    },
+    {
+      "id": "function-notation-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "79",
+          "feedback": "That's $C(25)$, the price of $25$ miles. Here $25$ is the price."
+        },
+        {
+          "value": "21",
+          "feedback": "Divide by $3$ too."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$25$ is the output: $4 + 3m = 25$.",
+        "$3m = 21$."
+      ],
+      "explanation": "$4 + 3m = 25$, so $3m = 21$ and $m = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "solve(Eq(4 + 3*m, 25), m)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A taxi costs $C(m) = 4 + 3m$ dollars for $m$ miles. You paid $25$ dollars. How many miles did you ride?"
+    }
+  ],
+  "verified": true
+}

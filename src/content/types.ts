@@ -74,7 +74,7 @@ export const VisualSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("polyArea"),
     params: z.object({
-      mode: z.enum(["multiply", "factor"]),
+      mode: z.enum(["multiply", "factor", "complete"]),
       rows: z.array(z.string()),
       cols: z.array(z.string()),
       cells: z.array(z.array(z.string())),
@@ -88,6 +88,8 @@ export const VisualSchema = z.discriminatedUnion("kind", [
       view: z.object({ x: Range, y: Range, step: Range }),
       lines: z.array(z.object({ m: Num, b: Num, tex: z.string(), dashed: z.boolean() })),
       points: z.array(z.object({ x: Num, y: Num, label: z.string() })),
+      /** Curves, as SymPy-syntax rules in x. from/to bound the drawn piece; null runs off the graph. reveal: named only in the last frame. */
+      curves: z.array(z.object({ expr: z.string(), tex: z.string(), dashed: z.boolean(), from: Num.nullable(), to: Num.nullable(), reveal: z.boolean().optional() })).optional(),
       marks: z.array(
         z.discriminatedUnion("type", [
           z.object({ type: z.literal("riseRun"), from: Pt, to: Pt }),

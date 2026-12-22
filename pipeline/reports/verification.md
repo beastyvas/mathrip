@@ -1,10 +1,12 @@
 # Verification report
 
-Lessons: 41/41 verified.
+Lessons: 50/50 verified.
 
 ## PASS add-subtract-polynomials (10 steps, 8 gradable, 95 math strings)
 
 ## PASS combine-like-terms (11 steps, 10 gradable, 111 math strings)
+
+## PASS completing-the-square (11 steps, 9 gradable, 182 math strings)
 
 ## PASS compound-inequalities (9 steps, 8 gradable, 109 math strings)
 
@@ -16,6 +18,8 @@ Lessons: 41/41 verified.
 
 ## PASS distributive-property (12 steps, 10 gradable, 107 math strings)
 
+## PASS domain-range (11 steps, 9 gradable, 102 math strings)
+
 ## PASS evaluate-expressions (10 steps, 9 gradable, 113 math strings)
 
 ## PASS factor-gcf (11 steps, 9 gradable, 134 math strings)
@@ -26,6 +30,10 @@ Lessons: 41/41 verified.
 
 ## PASS fractions-operations (12 steps, 9 gradable, 76 math strings)
 
+## PASS function-notation (11 steps, 9 gradable, 151 math strings)
+
+## PASS function-shifts (11 steps, 9 gradable, 109 math strings)
+
 ## PASS graph-by-points (9 steps, 8 gradable, 119 math strings)
 
 ## PASS inequality-notation (9 steps, 8 gradable, 94 math strings)
@@ -35,6 +43,8 @@ Lessons: 41/41 verified.
 ## PASS integers-multiply-divide (11 steps, 9 gradable, 75 math strings)
 
 ## PASS intercepts (8 steps, 7 gradable, 119 math strings)
+
+## PASS inverse-functions (11 steps, 9 gradable, 152 math strings)
 
 ## PASS literal-equations (8 steps, 7 gradable, 86 math strings)
 
@@ -52,11 +62,15 @@ Lessons: 41/41 verified.
 
 ## PASS order-of-operations (12 steps, 10 gradable, 116 math strings)
 
+## PASS parabolas (11 steps, 9 gradable, 113 math strings)
+
 ## PASS parallel-perpendicular (8 steps, 7 gradable, 73 math strings)
 
 ## PASS point-slope-form (8 steps, 7 gradable, 128 math strings)
 
 ## PASS powers-of-powers (11 steps, 9 gradable, 131 math strings)
+
+## PASS quadratic-formula (11 steps, 9 gradable, 146 math strings)
 
 ## PASS simplify-expressions (10 steps, 9 gradable, 102 math strings)
 
@@ -65,6 +79,8 @@ Lessons: 41/41 verified.
 ## PASS slope (8 steps, 7 gradable, 87 math strings)
 
 ## PASS solve-by-factoring (11 steps, 9 gradable, 159 math strings)
+
+## PASS solve-by-square-roots (12 steps, 9 gradable, 112 math strings)
 
 ## PASS solve-linear-inequalities (9 steps, 8 gradable, 111 math strings)
 
@@ -84,4 +100,6 @@ Lessons: 41/41 verified.
 
 ## PASS variables-expressions (10 steps, 8 gradable, 122 math strings)
 
-## Problems: 697/697 pass
+## PASS vertex-form (11 steps, 9 gradable, 129 math strings)
+
+## Problems: 850/850 pass

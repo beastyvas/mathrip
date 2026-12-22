@@ -321,7 +321,7 @@ def attach_visual(step: dict, skill_id: str, res: Result) -> None:
     if v and v["kind"] == "graph":
         for f in v["params"]["frames"]:
             res.katex += [(f"{step['id']}.visual", tex, disp) for tex, disp in math_segments(f["note"])]
-        res.katex += [(f"{step['id']}.visual", ln["tex"], False) for ln in v["params"]["lines"]]
+        res.katex += [(f"{step['id']}.visual", ln["tex"], False) for ln in v["params"]["lines"] + v["params"].get("curves", [])]
 
 
 def check_problem(problem: dict, name: str, res: Result) -> None:

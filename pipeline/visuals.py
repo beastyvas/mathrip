@@ -11,8 +11,10 @@ confirms the picture ends on the verified answer. Kinds:
   percentBar     a percent of an amount, a fraction as a percent, or a percent off/up
   algebraSteps   an equation solved one move per line, or an expression distributed and
                  combined (built with SymPy in algebra_steps.py; every line is re-checked)
-  polyArea       the box for a product of two sums, or for factoring one (poly_steps.py)
-  graph          lines, points and a slope triangle / intercept / crossing (graphs.py)
+  polyArea       the box for a product of two sums, for factoring one (poly_steps.py), or
+                 a square with a missing corner (quad_steps.py)
+  graph          lines, points and a slope triangle / intercept / crossing (graphs.py),
+                 or a curve (curves.py)
 """
 from __future__ import annotations
 
@@ -22,8 +24,10 @@ import re
 from fractions import Fraction as F
 
 import algebra_steps
+import curves
 import graphs
 import poly_steps
+import quad_steps
 
 Num = F
 
@@ -207,6 +211,10 @@ def _algebra(step: dict, skill_id: str) -> dict | None:
 
 def derive(step: dict, skill_id: str) -> dict | None:
     """A visual for this step, or None when nothing fits."""
+    if curves.spec(step):
+        return curves.derive(step)
+    if skill_id in quad_steps.SKILLS:
+        return quad_steps.derive(step, skill_id)
     if skill_id in poly_steps.SKILLS:
         return poly_steps.derive(step, skill_id)
     g = graphs.derive(step, skill_id)
@@ -302,7 +310,9 @@ def check(step: dict) -> list[str]:
     if not visual:
         return []
     if visual["kind"] == "graph":
-        return graphs.check(step)
+        return curves.check(step) if visual["params"].get("curves") else graphs.check(step)
+    if visual["kind"] == "polyArea" and visual["params"]["mode"] == "complete":
+        return [f"{step['id']}: {e}" for e in quad_steps.check_square(visual, step["answer"]["value"])]
     if visual["kind"] == "polyArea":
         return [f"{step['id']}: {e}" for e in poly_steps.check_area(visual, step["answer"]["value"])]
     if visual["kind"] == "algebraSteps":

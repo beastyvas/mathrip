@@ -9,6 +9,15 @@ import json
 ORIGINAL = {"title": "Original lesson (Axiom)", "url": "", "license": "Original", "adapted": False}
 
 
+def _params(plot=None, **kw) -> dict | None:
+    """Extra information for a plain question. plot: the curve picture it wants (see curves.py)."""
+    params = {k: v for k, v in kw.items() if v}
+    kind = "form" if "form" in params else "equation" if params else "plot"
+    if plot:
+        params["plot"] = plot
+    return {"kind": kind, "params": json.dumps(params)} if params else None
+
+
 class Lesson:
     def __init__(self, skill_id: str, title: str, objective: str, source: dict | None = None):
         self.skill_id, self.title, self.objective = skill_id, title, objective
@@ -29,13 +38,13 @@ class Lesson:
     def explain(self, prompt: str) -> "Lesson":
         return self._add(type="explainer", prompt=prompt)
 
-    def mc(self, prompt, choices, correct, hints, explanation, ok="Yes!", no="Not quite.", sympy=None):
+    def mc(self, prompt, choices, correct, hints, explanation, ok="Yes!", no="Not quite.", sympy=None, plot=None):
         """choices: list of (text, feedback)."""
         return self._add(
             type="multipleChoice", prompt=prompt,
             choices=[{"text": t, "isCorrect": i == correct, "feedback": f} for i, (t, f) in enumerate(choices)],
             answer={"kind": "choiceIndex", "value": str(correct), "tolerance": None, "sympy": sympy},
-            feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation)
+            feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation, widget=_params(plot=plot))
 
     def tf(self, prompt, is_true, true_fb, false_fb, hints, explanation, ok="Right.", no="Not quite."):
         return self._add(
@@ -46,11 +55,9 @@ class Lesson:
             feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation)
 
     def num(self, prompt, value, sympy, wrong, hints, explanation, ok="Correct!", no="Not quite.",
-            tolerance=None, equation=None):
+            tolerance=None, equation=None, plot=None):
         """wrong: list of (value, feedback)."""
-        widget = None
-        if equation:
-            widget = {"kind": "equation", "params": json.dumps({"equation": equation, "variable": "x"})}
+        widget = _params(plot=plot, equation=equation, variable="x" if equation else None)
         return self._add(
             type="numericInput", prompt=prompt,
             answer={"kind": "number", "value": str(value), "tolerance": tolerance, "sympy": sympy},
@@ -58,14 +65,9 @@ class Lesson:
             feedback={"correct": ok, "incorrect": no}, hints=hints, explanation=explanation, widget=widget)
 
     def expr(self, prompt, value, sympy, wrong, hints, explanation, ok="Correct!", no="Not quite.",
-             form=None, equation=None):
+             form=None, equation=None, plot=None):
         """Algebraic answer in SymPy syntax. form: factored | expanded | simplified."""
-        params = {}
-        if form:
-            params["form"] = form
-        if equation:
-            params.update({"equation": equation, "variable": "x"})
-        widget = {"kind": "form" if form else "equation", "params": json.dumps(params)} if params else None
+        widget = _params(plot=plot, form=form, equation=equation, variable="x" if equation else None)
         return self._add(
             type="expressionInput", prompt=prompt,
             answer={"kind": "expression", "value": value, "tolerance": None, "sympy": sympy},
@@ -128,11 +130,17 @@ class Lesson:
 
     def match(self, prompt, pairs, shown, hints, explanation, sympy=None,
               ok="All matched.", no="Some pairs are off."):
-        """pairs: [(left, right)] in partner order; shown: display order of the right column (indices into pairs)."""
+        """pairs: [(left, right)] in partner order; shown: display order of the right column (indices into pairs).
+
+        sympy: when the items have words in them, ([left values], [right values]) in partner order,
+        each a SymPy expression or tuple saying what the item means.
+        """
         if sorted(shown) != list(range(len(pairs))):
             raise ValueError("shown must be a permutation of pair indices")
         params = {"left": [a for a, _ in pairs], "right": [pairs[i][1] for i in shown]}
         key = ",".join(str(shown.index(i)) for i in range(len(pairs)))
+        if sympy:
+            sympy = f"[[{', '.join(sympy[0])}], [{', '.join(sympy[1][i] for i in shown)}]]"
         return self._widget("matchPairs", prompt, params,
                             {"kind": "sequence", "value": key, "tolerance": None, "sympy": sympy},
                             hints, explanation, ok, no)

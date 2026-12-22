@@ -1,0 +1,779 @@
+{
+  "skillId": "completing-the-square",
+  "title": "Find the missing corner",
+  "objective": "Turn any quadratic into a perfect square plus a leftover.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "completing-the-square-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "The corner is $3$ wide **and** $3$ tall."
+        },
+        {
+          "value": "3",
+          "feedback": "That's one side of the corner."
+        },
+        {
+          "value": "36",
+          "feedback": "The strips split into two groups of $3$, so the corner is $3$ by $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "How wide is the gap? How tall?",
+        "$3$ by $3$."
+      ],
+      "explanation": "$3 \\cdot 3 = 9$. Now it's a full square with side $x + 3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "9",
+        "tolerance": null,
+        "sympy": "(6/2)**2"
+      },
+      "type": "numericInput",
+      "prompt": "You have one big $x$ by $x$ tile and $6$ strips that are $x$ by $1$. Put $3$ strips on the right and $3$ on the bottom. How many $1$ by $1$ tiles fill the missing corner?",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "complete",
+          "rows": [
+            "x",
+            "3"
+          ],
+          "cols": [
+            "x",
+            "3"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "3 x"
+            ],
+            [
+              "3 x",
+              "9"
+            ]
+          ],
+          "notes": [
+            "Build $x^2 + 6 x$ as a square.",
+            "Split $6 x$ into two equal strips: $3 x$ and $3 x$.",
+            "The missing corner is $3 \\cdot 3 = 9$. Now it's $(x + 3)^2$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "3"
+            ],
+            "cols": [
+              "x",
+              "3"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "3*x"
+              ],
+              [
+                "3*x",
+                "9"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "completing-the-square-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "That's **completing the square**. For $x^2 + bx$:\n\n- take **half** of $b$\n- **square** it\n\n$$x^2 + 6x + 9 = (x + 3)^2$$\n\nHalf of $6$ is $3$, and $3^2 = 9$ is the missing corner."
+    },
+    {
+      "id": "completing-the-square-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "100",
+          "feedback": "Halve it before you square."
+        },
+        {
+          "value": "5",
+          "feedback": "That's half. Now square it."
+        },
+        {
+          "value": "10",
+          "feedback": "Half of $10$ is $5$, then square."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Half of $10$.",
+        "$5^2$."
+      ],
+      "explanation": "$5^2 = 25$, and $x^2 + 10x + 25 = (x + 5)^2$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "25",
+        "tolerance": null,
+        "sympy": "(10/2)**2"
+      },
+      "type": "numericInput",
+      "prompt": "What number completes the square? $x^2 + 10x + {?}$",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "complete",
+          "rows": [
+            "x",
+            "5"
+          ],
+          "cols": [
+            "x",
+            "5"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "5 x"
+            ],
+            [
+              "5 x",
+              "25"
+            ]
+          ],
+          "notes": [
+            "Build $x^2 + 10 x$ as a square.",
+            "Split $10 x$ into two equal strips: $5 x$ and $5 x$.",
+            "The missing corner is $5 \\cdot 5 = 25$. Now it's $(x + 5)^2$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "5"
+            ],
+            "cols": [
+              "x",
+              "5"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "5*x"
+              ],
+              [
+                "5*x",
+                "25"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "completing-the-square-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-49",
+          "feedback": "A negative squared is positive."
+        },
+        {
+          "value": "196",
+          "feedback": "Halve it before you square."
+        },
+        {
+          "value": "-7",
+          "feedback": "That's half. Now square it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Half of $-14$ is $-7$.",
+        "$(-7)^2$."
+      ],
+      "explanation": "$(-7)^2 = 49$, and $x^2 - 14x + 49 = (x - 7)^2$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "49",
+        "tolerance": null,
+        "sympy": "(-14/2)**2"
+      },
+      "type": "numericInput",
+      "prompt": "What number completes the square? $x^2 - 14x + {?}$",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "complete",
+          "rows": [
+            "x",
+            "-7"
+          ],
+          "cols": [
+            "x",
+            "-7"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "- 7 x"
+            ],
+            [
+              "- 7 x",
+              "49"
+            ]
+          ],
+          "notes": [
+            "Build $x^2 - 14 x$ as a square.",
+            "Split $- 14 x$ into two equal strips: $- 7 x$ and $- 7 x$.",
+            "The missing corner is $(-7) \\cdot (-7) = 49$. Now it's $(x - 7)^2$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-7"
+            ],
+            "cols": [
+              "x",
+              "-7"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "-7*x"
+              ],
+              [
+                "-7*x",
+                "49"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "completing-the-square-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "To rewrite $x^2 + 6x + 5$, add the $9$ you need and take it away again. That changes nothing:\n\n$$\\begin{aligned}&x^2 + 6x + 9 - 9 + 5 \\\\ &= (x + 3)^2 - 4\\end{aligned}$$\n\nNow it's in vertex form: the vertex is $(-3, -4)$."
+    },
+    {
+      "id": "completing-the-square-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 4)**2 + 10",
+          "feedback": "You added $16$, so take $16$ away as well."
+        },
+        {
+          "value": "(x + 4)**2 + 26",
+          "feedback": "Take the $16$ away, don't add it."
+        },
+        {
+          "value": "(x + 8)**2 - 54",
+          "feedback": "Halve the $8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Half of $8$ is $4$, and $4^2 = 16$.",
+        "$10 - 16 = -6$."
+      ],
+      "explanation": "$(x^2 + 8x + 16) - 16 + 10 = (x + 4)^2 - 6$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"vertex\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 4)**2 - 6",
+        "tolerance": null,
+        "sympy": "x**2 + 8*x + 10"
+      },
+      "type": "expressionInput",
+      "prompt": "Write $x^2 + 8x + 10$ in the form $(x + h)^2 + k$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} + 8 x + 10",
+              "note": "Start here.",
+              "expr": "x**2 + 8*x + 10"
+            },
+            {
+              "tex": "x^2 + 8 x + 16 - 16 + 10",
+              "note": "Half of $8$ is $4$, and $4^2 = 16$. Add it and take it away again, so nothing changes.",
+              "expr": "x**2 + 8*x + 10"
+            },
+            {
+              "tex": "(x + 4)^2 - 6",
+              "note": "The first three terms are the perfect square $(x + 4)^2$. Combine the leftover numbers.",
+              "expr": "x**2 + 8*x + 10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "completing-the-square-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 2)**2 + 5",
+          "feedback": "Half of $-4$ is $-2$."
+        },
+        {
+          "value": "(x - 2)**2 + 9",
+          "feedback": "Take away the $4$ you added."
+        },
+        {
+          "value": "(x - 2)**2 + 13",
+          "feedback": "Take the $4$ away, don't add it."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Half of $-4$ is $-2$, and $(-2)^2 = 4$.",
+        "$9 - 4 = 5$."
+      ],
+      "explanation": "$(x^2 - 4x + 4) - 4 + 9 = (x - 2)^2 + 5$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"vertex\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x - 2)**2 + 5",
+        "tolerance": null,
+        "sympy": "x**2 - 4*x + 9"
+      },
+      "type": "expressionInput",
+      "prompt": "Write $x^2 - 4x + 9$ in the form $(x - h)^2 + k$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} - 4 x + 9",
+              "note": "Start here.",
+              "expr": "x**2 - 4*x + 9"
+            },
+            {
+              "tex": "x^2 - 4 x + 4 - 4 + 9",
+              "note": "Half of $-4$ is $-2$, and $(-2)^2 = 4$. Add it and take it away again, so nothing changes.",
+              "expr": "x**2 - 4*x + 9"
+            },
+            {
+              "tex": "(x - 2)^2 + 5",
+              "note": "The first three terms are the perfect square $(x - 2)^2$. Combine the leftover numbers.",
+              "expr": "x**2 - 4*x + 9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "completing-the-square-s08",
+      "choices": [
+        {
+          "text": "$x + 3 = \\pm\\sqrt{7}$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$x^2 + 6x = -2$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$x = -3 \\pm \\sqrt{7}$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$(x + 3)^2 = 7$",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "$x^2 + 6x + 9 = -2 + 9$",
+          "isCorrect": false,
+          "feedback": ""
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the order.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Move the plain number across first.",
+        "Add the missing corner to **both** sides."
+      ],
+      "explanation": "Move, add the corner to both sides, write the square, take roots, finish.",
+      "widget": null,
+      "answer": {
+        "kind": "sequence",
+        "value": "1,4,3,0,2",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "orderSteps",
+      "prompt": "Put the steps for solving $x^2 + 6x + 2 = 0$ in order."
+    },
+    {
+      "id": "completing-the-square-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5",
+          "feedback": "That's $x + 2$. Subtract the $2$."
+        },
+        {
+          "value": "-7",
+          "feedback": "That's the negative one."
+        },
+        {
+          "value": "7",
+          "feedback": "$x + 2 = 5$, so subtract $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add $4$ to both sides: $(x + 2)^2 = 25$.",
+        "$x + 2 = 5$."
+      ],
+      "explanation": "$(x + 2)^2 = 25$, so $x + 2 = \\pm 5$: $x = 3$ or $x = -7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "solve(Eq(x**2 + 4*x, 21), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x^2 + 4x = 21$ by completing the square. What is the **positive** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} + 4 x = 21",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 + 4*x - 21"
+              ]
+            },
+            {
+              "tex": "x^{2} + 4 x + 4 = 21 + 4",
+              "note": "Half of $4$ is $2$, squared is $4$. Add it to both sides.",
+              "solves": [
+                "x**2 + 4*x - 21"
+              ]
+            },
+            {
+              "tex": "(x + 2)^2 = 25",
+              "note": "The left side is now a perfect square.",
+              "solves": [
+                "x**2 + 4*x - 21"
+              ]
+            },
+            {
+              "tex": "x + 2 = 5 \\quad\\text{or}\\quad x + 2 = -5",
+              "note": "Take the square root of both sides, positive and negative.",
+              "solves": [
+                "x - 3",
+                "x + 7"
+              ]
+            },
+            {
+              "tex": "x = 3 \\quad\\text{or}\\quad x = -7",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 3",
+                "x + 7"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "completing-the-square-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "sqrt(5) - 3",
+          "feedback": "$x - 3 = \\sqrt{5}$, so add $3$."
+        },
+        {
+          "value": "3 - sqrt(5)",
+          "feedback": "That's the smaller one."
+        },
+        {
+          "value": "3 + sqrt(13)",
+          "feedback": "$-4 + 9 = 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x^2 - 6x + 9 = -4 + 9$.",
+        "$(x - 3)^2 = 5$."
+      ],
+      "explanation": "$(x - 3)^2 = 5$, so $x = 3 \\pm \\sqrt{5}$. This one doesn't factor, but completing the square doesn't care.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "3 + sqrt(5)",
+        "tolerance": null,
+        "sympy": "solve(Eq(x**2 - 6*x + 4, 0), x)[1]"
+      },
+      "type": "expressionInput",
+      "prompt": "Solve $x^2 - 6x + 4 = 0$. Enter the **larger** solution, exactly.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} - 6 x + 4 = 0",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 - 6*x + 4"
+              ]
+            },
+            {
+              "tex": "x^{2} - 6 x = -4",
+              "note": "Move the plain number to the other side.",
+              "solves": [
+                "x**2 - 6*x + 4"
+              ]
+            },
+            {
+              "tex": "x^{2} - 6 x + 9 = -4 + 9",
+              "note": "Half of $-6$ is $-3$, squared is $9$. Add it to both sides.",
+              "solves": [
+                "x**2 - 6*x + 4"
+              ]
+            },
+            {
+              "tex": "(x - 3)^2 = 5",
+              "note": "The left side is now a perfect square.",
+              "solves": [
+                "x**2 - 6*x + 4"
+              ]
+            },
+            {
+              "tex": "x - 3 = \\sqrt{5} \\quad\\text{or}\\quad x - 3 = -\\sqrt{5}",
+              "note": "Take the square root of both sides, positive and negative.",
+              "solves": [
+                "x - 3 - sqrt(5)",
+                "x - 3 + sqrt(5)"
+              ]
+            },
+            {
+              "tex": "x = 3 + \\sqrt{5} \\quad\\text{or}\\quad x = 3 - \\sqrt{5}",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 3 - sqrt(5)",
+                "x - 3 + sqrt(5)"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "completing-the-square-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "16",
+          "feedback": "That's the profit. The question asks for the price."
+        },
+        {
+          "value": "-6",
+          "feedback": "$x - 6$ is $0$ at $x = 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "It opens down, so the vertex is the highest point.",
+        "When is $(x - 6)^2$ equal to $0$?"
+      ],
+      "explanation": "The vertex is $(6, 16)$: a price of $6$ dollars makes the most, $16$ dollars.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"-x**2 + 12*x - 20\", \"tex\": \"y = -x^2 + 12x - 20\", \"ask\": \"vertexX\"}}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "6",
+        "tolerance": null,
+        "sympy": "-12/(2*(-1))"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A shop's daily profit is $-x^2 + 12x - 20$ dollars when a snack costs $x$ dollars. That equals $-(x - 6)^2 + 16$. What price makes the most profit?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              11
+            ],
+            "y": [
+              -2,
+              18
+            ],
+            "step": [
+              1,
+              2
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "2",
+              "y": "0",
+              "label": ""
+            },
+            {
+              "x": "10",
+              "y": "0",
+              "label": ""
+            },
+            {
+              "x": "6",
+              "y": "16",
+              "label": "(6, 16)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "-x**2 + 12*x - 20",
+              "tex": "y = -x^2 + 12x - 20",
+              "dashed": false,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "6",
+                "0"
+              ],
+              "to": [
+                "6",
+                "16"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "This is $ y = -x^2 + 12x - 20 $. It opens down, so the vertex is the highest point.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "It crosses the $x$-axis at $2$ and $10$. A parabola is symmetric, so the vertex is halfway: $x = 6$.",
+              "show": [
+                "c0",
+                "p0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Put $x = 6$ into the equation to get the height, $16$. The vertex is $(6, 16)$.",
+              "show": [
+                "c0",
+                "p0",
+                "p1",
+                "m0",
+                "p2"
+              ],
+              "focus": "p2"
+            }
+          ],
+          "ask": {
+            "what": "curve:vertexX",
+            "of": "p2"
+          },
+          "question": false
+        }
+      }
+    }
+  ],
+  "verified": true
+}

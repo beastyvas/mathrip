@@ -598,8 +598,8 @@
         "slope-intercept-form"
       ],
       "ccss": "F-IF.A.2",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "domain-range",
@@ -609,8 +609,8 @@
         "inequality-notation"
       ],
       "ccss": "F-IF.A.1",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "function-shifts",
@@ -619,8 +619,8 @@
         "function-notation"
       ],
       "ccss": "F-BF.B.3",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "inverse-functions",
@@ -630,8 +630,8 @@
         "literal-equations"
       ],
       "ccss": "F-BF.B.4",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "parabolas",
@@ -641,8 +641,8 @@
         "function-notation"
       ],
       "ccss": "F-IF.C.7a",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "vertex-form",
@@ -652,8 +652,8 @@
         "function-shifts"
       ],
       "ccss": "F-IF.C.8a",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "solve-by-square-roots",
@@ -662,8 +662,8 @@
         "solve-by-factoring"
       ],
       "ccss": "A-REI.B.4b",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "completing-the-square",
@@ -673,8 +673,8 @@
         "special-products"
       ],
       "ccss": "A-REI.B.4a",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "quadratic-formula",
@@ -683,8 +683,8 @@
         "completing-the-square"
       ],
       "ccss": "A-REI.B.4b",
-      "hasLesson": false,
-      "hasReview": false
+      "hasLesson": true,
+      "hasReview": true
     },
     {
       "id": "simplify-radicals",

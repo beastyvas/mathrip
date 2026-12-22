@@ -122,6 +122,12 @@ export function leafCount(j: MathJson): number {
   return j.slice(1).reduce<number>((n, a) => n + leafCount(a), 0);
 }
 
+/** How many times a variable is written: (x + 3)^2 - 4 has 1, x^2 + 6x has 2. */
+export function variableCount(j: MathJson): number {
+  if (Array.isArray(j)) return j.slice(1).reduce<number>((n, a) => n + variableCount(a as MathJson), 0);
+  return variables(j).size;
+}
+
 /** Terms of a sum, however it is nested: x^2 + 3x + 2x has 3. */
 export function termCount(j: MathJson): number {
   if (!Array.isArray(j)) return 1;

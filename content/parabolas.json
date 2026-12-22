@@ -1,0 +1,642 @@
+{
+  "skillId": "parabolas",
+  "title": "The shape of a throw",
+  "objective": "Read the vertex, symmetry and direction of a parabola from its equation.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "parabolas-s01",
+      "choices": [
+        {
+          "text": "A hill: up, then down",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "A straight line up",
+          "isCorrect": false,
+          "feedback": "It has to come back down."
+        },
+        {
+          "text": "A valley: down, then up",
+          "isCorrect": false,
+          "feedback": "It starts by going up."
+        },
+        {
+          "text": "A flat line",
+          "isCorrect": false,
+          "feedback": "Its height changes."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Does the ball go up first or down first?",
+        "Then what?"
+      ],
+      "explanation": "Up, slowing to a stop at the top, then down. That curve is a **parabola**.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "You toss a ball up and it comes back down. Which shape is a graph of its height over time?"
+    },
+    {
+      "id": "parabolas-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The graph of $y = ax^2 + bx + c$ is a **parabola**.\n\n- $a$ positive: opens **up**, like a valley.\n- $a$ negative: opens **down**, like a hill.\n\nThe turning point is the **vertex**. The left and right halves are mirror images."
+    },
+    {
+      "id": "parabolas-s03",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "All matched.",
+        "incorrect": "Some pairs are off."
+      },
+      "hints": [
+        "The number in front of $x^2$ tells you up or down.",
+        "Put in $x = 0$ to find where it crosses the $y$-axis."
+      ],
+      "explanation": "The sign of $a$ gives the direction. At $x = 0$ only $c$ is left, so $c$ is where it crosses the $y$-axis.",
+      "widget": {
+        "kind": "matchPairs",
+        "params": "{\"left\": [\"$y = 2x^2 + 1$\", \"$y = -x^2 + 1$\", \"$y = x^2 - 3$\", \"$y = -2x^2 - 3$\"], \"right\": [\"opens down, crosses the $y$-axis at $-3$\", \"opens up, crosses the $y$-axis at $1$\", \"opens up, crosses the $y$-axis at $-3$\", \"opens down, crosses the $y$-axis at $1$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "1,3,2,0",
+        "tolerance": null,
+        "sympy": "[[(sign(diff(2*x**2 + 1, x, 2)), (2*x**2 + 1).subs(x, 0)), (sign(diff(-x**2 + 1, x, 2)), (-x**2 + 1).subs(x, 0)), (sign(diff(x**2 - 3, x, 2)), (x**2 - 3).subs(x, 0)), (sign(diff(-2*x**2 - 3, x, 2)), (-2*x**2 - 3).subs(x, 0))], [(-1, -3), (1, 1), (1, -3), (-1, 1)]]"
+      },
+      "type": "matchPairs",
+      "prompt": "Match each equation to its parabola."
+    },
+    {
+      "id": "parabolas-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4",
+          "feedback": "That's how far apart they are. What's halfway between $1$ and $5$?"
+        },
+        {
+          "value": "6",
+          "feedback": "Halfway is the sum divided by $2$."
+        },
+        {
+          "value": "-4",
+          "feedback": "That's the height. The question asks for $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The two sides are mirror images.",
+        "So the vertex is halfway between $1$ and $5$."
+      ],
+      "explanation": "Halfway between $1$ and $5$ is $\\frac{1 + 5}{2} = 3$.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"x**2 - 6*x + 5\", \"tex\": \"y = x^2 - 6x + 5\", \"ask\": \"vertexX\", \"show\": true}}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "(1 + 5)/2"
+      },
+      "type": "numericInput",
+      "prompt": "This parabola crosses the $x$-axis at $1$ and $5$. What is the $x$-value of its vertex?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              6
+            ],
+            "y": [
+              -5,
+              1
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "1",
+              "y": "0",
+              "label": ""
+            },
+            {
+              "x": "5",
+              "y": "0",
+              "label": ""
+            },
+            {
+              "x": "3",
+              "y": "-4",
+              "label": "(3, -4)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "x**2 - 6*x + 5",
+              "tex": "y = x^2 - 6x + 5",
+              "dashed": false,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "3",
+                "0"
+              ],
+              "to": [
+                "3",
+                "-4"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "This is $ y = x^2 - 6x + 5 $. It opens up, so the vertex is the lowest point.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "It crosses the $x$-axis at $1$ and $5$. A parabola is symmetric, so the vertex is halfway: $x = 3$.",
+              "show": [
+                "c0",
+                "p0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Put $x = 3$ into the equation to get the height, $-4$. The vertex is $(3, -4)$.",
+              "show": [
+                "c0",
+                "p0",
+                "p1",
+                "m0",
+                "p2"
+              ],
+              "focus": "p2"
+            }
+          ],
+          "ask": {
+            "what": "curve:vertexX",
+            "of": "p2"
+          },
+          "question": true
+        }
+      }
+    },
+    {
+      "id": "parabolas-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Halfway always lands on the same formula, even when it never crosses the axis:\n\n$$x = \\frac{-b}{2a}$$\n\nThen put that $x$ back into the equation to get the height."
+    },
+    {
+      "id": "parabolas-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-4",
+          "feedback": "$b$ is $-8$, so $-b$ is $+8$."
+        },
+        {
+          "value": "8",
+          "feedback": "Divide by $2a$ as well."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$a = 1$ and $b = -8$.",
+        "$\\frac{-(-8)}{2 \\cdot 1}$."
+      ],
+      "explanation": "$\\frac{8}{2} = 4$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "-(-8)/(2*1)"
+      },
+      "type": "numericInput",
+      "prompt": "What is the $x$-value of the vertex of $y = x^2 - 8x + 3$?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "8 \\div \\boxed{2 \\times 1}",
+            "\\boxed{8 \\div 2}",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "parabolas-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2",
+          "feedback": "That's the $x$-value. Put it back in."
+        },
+        {
+          "value": "1",
+          "feedback": "That's where it crosses the $y$-axis."
+        },
+        {
+          "value": "13",
+          "feedback": "$x$ is $+2$ here, since $-b = 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "First $x = \\frac{4}{2} = 2$.",
+        "Then $2^2 - 4 \\cdot 2 + 1$."
+      ],
+      "explanation": "$x = 2$, and $4 - 8 + 1 = -3$. The vertex is $(2, -3)$.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"x**2 - 4*x + 1\", \"tex\": \"y = x^2 - 4x + 1\", \"ask\": \"vertexY\"}}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "-3",
+        "tolerance": null,
+        "sympy": "2**2 - 4*2 + 1"
+      },
+      "type": "numericInput",
+      "prompt": "Now the height. What is the $y$-value of the vertex of $y = x^2 - 4x + 1$?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              5
+            ],
+            "y": [
+              -4,
+              2
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "2",
+              "y": "-3",
+              "label": "(2, -3)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "x**2 - 4*x + 1",
+              "tex": "y = x^2 - 4x + 1",
+              "dashed": false,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "2",
+                "0"
+              ],
+              "to": [
+                "2",
+                "-3"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "This is $ y = x^2 - 4x + 1 $. It opens up, so the vertex is the lowest point.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "The two halves mirror each other across $x = 2$.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Put $x = 2$ into the equation to get the height, $-3$. The vertex is $(2, -3)$.",
+              "show": [
+                "c0",
+                "m0",
+                "p0"
+              ],
+              "focus": "p0"
+            }
+          ],
+          "ask": {
+            "what": "curve:vertexY",
+            "of": "p0"
+          },
+          "question": false
+        }
+      }
+    },
+    {
+      "id": "parabolas-s08",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right where it belongs.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x = \\frac{-2}{2 \\cdot (-1)} = 1$.",
+        "Then the height: $-1 + 2 + 3$."
+      ],
+      "explanation": "$x = 1$ and $y = -1 + 2 + 3 = 4$. It opens down, so $(1, 4)$ is the highest point.",
+      "widget": {
+        "kind": "graphPlot",
+        "params": "{\"mode\": \"points\", \"view\": {\"x\": [-5, 5], \"y\": [-5, 7]}, \"count\": 1, \"snap\": 1, \"lines\": []}"
+      },
+      "answer": {
+        "kind": "point",
+        "value": "(1, 4)",
+        "tolerance": null,
+        "sympy": "solve([y - (-x**2 + 2*x + 3), -2*x + 2], [x, y])"
+      },
+      "type": "graphPlot",
+      "prompt": "Tap the vertex of $y = -x^2 + 2x + 3$."
+    },
+    {
+      "id": "parabolas-s09",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right where it belongs.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(0, 1)$ is $2$ to the left of the middle.",
+        "The match is $2$ to the right, at the same height."
+      ],
+      "explanation": "$2$ left of the middle matches $2$ right of it: $(4, 1)$.",
+      "widget": {
+        "kind": "graphPlot",
+        "params": "{\"mode\": \"points\", \"view\": {\"x\": [-3, 7], \"y\": [-5, 6]}, \"count\": 1, \"snap\": 1, \"lines\": [{\"sympy\": \"x**2 - 4*x + 1\", \"tex\": \"y = x^2 - 4x + 1\"}]}"
+      },
+      "answer": {
+        "kind": "point",
+        "value": "(4, 1)",
+        "tolerance": null,
+        "sympy": "solve([y - 1, x - 2 - (2 - 0)], [x, y])"
+      },
+      "type": "graphPlot",
+      "prompt": "The vertex of this parabola is $(2, -3)$, and it goes through $(0, 1)$. Use the mirror: tap the matching point on the other side."
+    },
+    {
+      "id": "parabolas-s10",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "$a$ is $-3$. Which way does it open?"
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right. It opens down, so the vertex is the **highest** point."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Look at the sign of $a$.",
+        "Negative opens down, like a hill."
+      ],
+      "explanation": "A hill has a top, not a bottom.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: the vertex of $y = -3x^2 + 12x$ is its lowest point."
+    },
+    {
+      "id": "parabolas-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2",
+          "feedback": "That's **when** it's highest. How high is it then?"
+        },
+        {
+          "value": "4",
+          "feedback": "That's when it lands."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "When: $x = \\frac{-20}{2 \\cdot (-5)} = 2$.",
+        "How high: $-5 \\cdot 4 + 20 \\cdot 2$."
+      ],
+      "explanation": "It peaks at $x = 2$ seconds, at $-20 + 40 = 20$ metres.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"-5*x**2 + 20*x\", \"tex\": \"h = -5x^2 + 20x\", \"ask\": \"vertexY\"}}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "20",
+        "tolerance": null,
+        "sympy": "-5*2**2 + 20*2"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A ball's height after $x$ seconds is $h = -5x^2 + 20x$ metres. What is the highest it gets?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              5
+            ],
+            "y": [
+              -2,
+              22
+            ],
+            "step": [
+              1,
+              2
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "0",
+              "y": "0",
+              "label": ""
+            },
+            {
+              "x": "4",
+              "y": "0",
+              "label": ""
+            },
+            {
+              "x": "2",
+              "y": "20",
+              "label": "(2, 20)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "-5*x**2 + 20*x",
+              "tex": "h = -5x^2 + 20x",
+              "dashed": false,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "2",
+                "0"
+              ],
+              "to": [
+                "2",
+                "20"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "This is $ h = -5x^2 + 20x $. It opens down, so the vertex is the highest point.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "It crosses the $x$-axis at $0$ and $4$. A parabola is symmetric, so the vertex is halfway: $x = 2$.",
+              "show": [
+                "c0",
+                "p0",
+                "p1"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Put $x = 2$ into the equation to get the height, $20$. The vertex is $(2, 20)$.",
+              "show": [
+                "c0",
+                "p0",
+                "p1",
+                "m0",
+                "p2"
+              ],
+              "focus": "p2"
+            }
+          ],
+          "ask": {
+            "what": "curve:vertexY",
+            "of": "p2"
+          },
+          "question": false
+        }
+      }
+    }
+  ],
+  "verified": true
+}

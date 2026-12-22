@@ -1,0 +1,626 @@
+{
+  "skillId": "vertex-form",
+  "title": "The equation that shows its vertex",
+  "objective": "Read and write parabolas as y = a(x − h)² + k.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "vertex-form-s01",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Bang on.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "$h$ slides it sideways. $k$ moves it up and down.",
+        "What are the coordinates of the ring you want the bottom on?"
+      ],
+      "explanation": "$h = 2$ and $k = -3$: exactly the vertex $(2, -3)$.",
+      "widget": {
+        "kind": "sliderExplore",
+        "params": "{\"f\": \"(x - h)**2 + k\", \"tex\": \"y = (x - {h})^2 + ({k})\", \"view\": {\"x\": [-5, 7], \"y\": [-6, 7]}, \"targets\": [[2, -3], [4, 1]], \"sliders\": [{\"name\": \"h\", \"min\": 0, \"max\": 4, \"step\": 1, \"start\": 0}, {\"name\": \"k\", \"min\": -5, \"max\": 3, \"step\": 1, \"start\": 0}]}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "h=2, k=-3",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "sliderExplore",
+      "prompt": "Slide $h$ and $k$ until the bottom of the curve sits on the ring at $(2, -3)$ and it passes through the other ring."
+    },
+    {
+      "id": "vertex-form-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "That's **vertex form**:\n\n$$y = a(x - h)^2 + k$$\n\nThe vertex is $(h, k)$. You can read it straight off.\n\nWatch the sign inside: $(x - 2)$ means $h = 2$, and $(x + 2)$ means $h = -2$."
+    },
+    {
+      "id": "vertex-form-s03",
+      "choices": [
+        {
+          "text": "$(5, 2)$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$(-5, 2)$",
+          "isCorrect": false,
+          "feedback": "$x - 5$ is $0$ at $x = +5$."
+        },
+        {
+          "text": "$(2, 5)$",
+          "isCorrect": false,
+          "feedback": "$x$ comes from inside the bracket."
+        },
+        {
+          "text": "$(5, -2)$",
+          "isCorrect": false,
+          "feedback": "The $+ 2$ outside moves it up."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Inside: when is $x - 5 = 0$?",
+        "Outside: $+2$ is the height."
+      ],
+      "explanation": "$x - 5 = 0$ at $x = 5$, and the height there is $2$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "What is the vertex of $y = (x - 5)^2 + 2$?"
+    },
+    {
+      "id": "vertex-form-s04",
+      "choices": [
+        {
+          "text": "$(-1, 6)$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$(1, 6)$",
+          "isCorrect": false,
+          "feedback": "$x + 1$ is $0$ at $x = -1$."
+        },
+        {
+          "text": "$(-2, 6)$",
+          "isCorrect": false,
+          "feedback": "$-2$ is the stretch. It doesn't move the vertex."
+        },
+        {
+          "text": "$(-1, -6)$",
+          "isCorrect": false,
+          "feedback": "The $+6$ is outside, so the height is $6$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "When is $x + 1 = 0$?",
+        "The $-2$ only flips and stretches."
+      ],
+      "explanation": "$(-1, 6)$. The $-2$ makes it open down and steeper, but the vertex stays put.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "What is the vertex of $y = -2(x + 1)^2 + 6$?"
+    },
+    {
+      "id": "vertex-form-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x - 3)**2 - 1",
+          "feedback": "Left $3$ is $(x + 3)$."
+        },
+        {
+          "value": "(x + 1)**2 - 3",
+          "feedback": "Left $3$, down $1$. Check which is which."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The vertex is at $(-3, -1)$.",
+        "$h = -3$ gives $(x + 3)$."
+      ],
+      "explanation": "Vertex $(-3, -1)$: $(x - (-3))^2 + (-1) = (x + 3)^2 - 1$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"vertex\", \"plot\": {\"f\": \"(x + 3)**2 - 1\", \"tex\": \"y = (x + 3)^2 - 1\", \"base\": \"x**2\", \"baseTex\": \"y = x^2\", \"by\": [-3, -1], \"ask\": \"moved\", \"show\": true, \"hideTex\": true}}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 3)**2 - 1",
+        "tolerance": null,
+        "sympy": "(x + 3)**2 - 1"
+      },
+      "type": "expressionInput",
+      "prompt": "The solid curve is $y = x^2$ moved. Write its equation in vertex form. $y = $ ?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -6,
+              3
+            ],
+            "y": [
+              -2,
+              5
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "0",
+              "y": "0",
+              "label": "(0, 0)"
+            },
+            {
+              "x": "-3",
+              "y": "-1",
+              "label": "(-3, -1)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "(x + 3)**2 - 1",
+              "tex": "y = (x + 3)^2 - 1",
+              "dashed": false,
+              "from": null,
+              "to": null,
+              "reveal": true
+            },
+            {
+              "expr": "x**2",
+              "tex": "y = x^2",
+              "dashed": true,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "0",
+                "0"
+              ],
+              "to": [
+                "-3",
+                "0"
+              ]
+            },
+            {
+              "type": "segment",
+              "from": [
+                "-3",
+                "0"
+              ],
+              "to": [
+                "-3",
+                "-1"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "The dashed curve is the original. The solid one has moved.",
+              "show": [
+                "c1",
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Follow one point: it moved $3$ left and $1$ down.",
+              "show": [
+                "c1",
+                "c0",
+                "p0",
+                "m0",
+                "m1",
+                "p1"
+              ],
+              "focus": "p1"
+            },
+            {
+              "note": "Left $3$ means replace $x$ with $(x + 3)$ and down $1$ means subtract $1$ at the end: $ y = (x + 3)^2 - 1 $.",
+              "show": [
+                "c1",
+                "c0",
+                "p0",
+                "m0",
+                "m1",
+                "p1"
+              ],
+              "focus": "p1"
+            }
+          ],
+          "ask": {
+            "what": "curve:moved",
+            "of": "c0"
+          },
+          "question": true
+        }
+      }
+    },
+    {
+      "id": "vertex-form-s06",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "To get $a$, use one more point. Say the vertex is $(1, 2)$ and it goes through $(3, 10)$:\n\n$$\\begin{aligned}y &= a(x - 1)^2 + 2 \\\\ 10 &= a(3 - 1)^2 + 2 \\\\ 8 &= 4a\\end{aligned}$$\n\nso $a = 2$."
+    },
+    {
+      "id": "vertex-form-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "Square the $2$: $(4 - 2)^2 = 4$."
+        },
+        {
+          "value": "13/4",
+          "feedback": "Subtract the $1$ first."
+        },
+        {
+          "value": "12",
+          "feedback": "Divide by $(4 - 2)^2 = 4$ too."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Put in $x = 4$ and $y = 13$.",
+        "$13 = 4a + 1$."
+      ],
+      "explanation": "$13 = a \\cdot 2^2 + 1$, so $4a = 12$ and $a = 3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "solve(Eq(a*(4 - 2)**2 + 1, 13), a)"
+      },
+      "type": "numericInput",
+      "prompt": "A parabola has vertex $(2, 1)$ and goes through $(4, 13)$. What is $a$ in $y = a(x - 2)^2 + 1$?"
+    },
+    {
+      "id": "vertex-form-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 13",
+          "feedback": "$(x - 3)^2$ has a middle term: $-6x$."
+        },
+        {
+          "value": "x**2 - 6*x - 5",
+          "feedback": "$(-3)^2$ is $+9$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(x - 3)^2 = x^2 - 6x + 9$.",
+        "Then add the $4$."
+      ],
+      "explanation": "$x^2 - 6x + 9 + 4 = x^2 - 6x + 13$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 - 6*x + 13",
+        "tolerance": null,
+        "sympy": "(x - 3)**2 + 4"
+      },
+      "type": "expressionInput",
+      "prompt": "Vertex form can be multiplied out. Expand $y = (x - 3)^2 + 4$. $y = $ ?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "(x - 3)^2 + 4",
+              "note": "Start here.",
+              "expr": "(x - 3)**2 + 4"
+            },
+            {
+              "tex": "x^{2} - 6 x + 9 + 4",
+              "note": "Square the bracket: $(x - 3)(x - 3) = x^{2} - 6 x + 9$.",
+              "expr": "(x - 3)**2 + 4"
+            },
+            {
+              "tex": "x^{2} - 6 x + 13",
+              "note": "Combine the plain numbers.",
+              "expr": "(x - 3)**2 + 4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vertex-form-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4*x**2 + 8*x - 1",
+          "feedback": "Square first. The $2$ isn't part of the square."
+        },
+        {
+          "value": "2*x**2 + 2*x - 3",
+          "feedback": "$(x + 1)^2 = x^2 + 2x + 1$, and then everything doubles."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(x + 1)^2 = x^2 + 2x + 1$.",
+        "Double all of it, then subtract $5$."
+      ],
+      "explanation": "$2(x^2 + 2x + 1) - 5 = 2x^2 + 4x + 2 - 5 = 2x^2 + 4x - 3$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "2*x**2 + 4*x - 3",
+        "tolerance": null,
+        "sympy": "2*(x + 1)**2 - 5"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $y = 2(x + 1)^2 - 5$. $y = $ ?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2(x + 1)^2 - 5",
+              "note": "Start here.",
+              "expr": "2*(x + 1)**2 - 5"
+            },
+            {
+              "tex": "2(x^{2} + 2 x + 1) - 5",
+              "note": "Square the bracket: $(x + 1)(x + 1) = x^{2} + 2 x + 1$.",
+              "expr": "2*(x + 1)**2 - 5"
+            },
+            {
+              "tex": "2 x^{2} + 4 x + 2 - 5",
+              "note": "Multiply everything in the bracket by $2$.",
+              "expr": "2*(x + 1)**2 - 5"
+            },
+            {
+              "tex": "2 x^{2} + 4 x - 3",
+              "note": "Combine the plain numbers.",
+              "expr": "2*(x + 1)**2 - 5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vertex-form-s10",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": true,
+          "feedback": "Right. Its lowest point is at height $7$."
+        },
+        {
+          "text": "False",
+          "isCorrect": false,
+          "feedback": "Where's the vertex, and which way does it open?"
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The vertex is $(4, 7)$.",
+        "It opens up from there."
+      ],
+      "explanation": "The lowest it gets is $7$, so it never reaches $0$. That means $(x - 4)^2 + 7 = 0$ has no real solution.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $y = (x - 4)^2 + 7$ never touches the $x$-axis."
+    },
+    {
+      "id": "vertex-form-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3",
+          "feedback": "That's **where** the lowest point is. How high is it there?"
+        },
+        {
+          "value": "11/2",
+          "feedback": "That's the height at $x = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The bottom is the vertex.",
+        "Read off $k$."
+      ],
+      "explanation": "The vertex is $(3, 1)$, so the lowest point is $1$ metre up.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"(x - 3)**2/2 + 1\", \"tex\": \"y = \\\\frac{1}{2}(x - 3)^2 + 1\", \"ask\": \"vertexY\"}}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "1",
+        "tolerance": null,
+        "sympy": "(3 - 3)**2/2 + 1"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** The curve of a skate ramp is $y = \\frac{1}{2}(x - 3)^2 + 1$, in metres. How low does the ramp get?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              6
+            ],
+            "y": [
+              -1,
+              4
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "3",
+              "y": "1",
+              "label": "(3, 1)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "(x - 3)**2/2 + 1",
+              "tex": "y = \\frac{1}{2}(x - 3)^2 + 1",
+              "dashed": false,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "3",
+                "0"
+              ],
+              "to": [
+                "3",
+                "1"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "This is $ y = \\frac{1}{2}(x - 3)^2 + 1 $. It opens up, so the vertex is the lowest point.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "The two halves mirror each other across $x = 3$.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Put $x = 3$ into the equation to get the height, $1$. The vertex is $(3, 1)$.",
+              "show": [
+                "c0",
+                "m0",
+                "p0"
+              ],
+              "focus": "p0"
+            }
+          ],
+          "ask": {
+            "what": "curve:vertexY",
+            "of": "p0"
+          },
+          "question": false
+        }
+      }
+    }
+  ],
+  "verified": true
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { equivalent, expressionGrader, hasForm, parseLatex } from "./expression";
+import { equivalent, expressionGrader, formIssue, hasForm, parseLatex } from "./expression";
 import { latexToNumberText, parseNumber } from "./numbers";
 import { parseSympy } from "./sympyParse";
 import { makeStep } from "./testing";
@@ -121,5 +121,30 @@ describe("latexToNumberText", () => {
     ["3\\times4", null],
   ])("%s", (latex, want) => {
     expect(parseNumber(latexToNumberText(latex))).toBe(want);
+  });
+});
+
+describe("vertex form", () => {
+  const issue = (latex: string) => formIssue(latex, "vertex", "(x + 4)**2 - 6");
+  it("wants x written once", () => {
+    expect(issue("(x+4)^2-6")).toBeNull();
+    expect(issue("-2(x-1)^2+3")).toBeNull();
+    expect(issue("x^2+8x+10")).toMatch(/vertex form/);
+    expect(issue("(x+4)(x+4)-6")).toMatch(/vertex form/);
+  });
+});
+
+describe("answers with square roots", () => {
+  const same = (latex: string, sympy: string) => equivalent(parseLatex(latex)!, parseSympy(sympy));
+  it("reads what the keypad's root key makes", () => {
+    expect(same("2+\\sqrt{5}", "2 + sqrt(5)")).toBe(true);
+    expect(same("2+\\sqrt5", "2 + sqrt(5)")).toBe(true);
+    expect(same("\\frac{-3+\\sqrt{5}}{2}", "(-3 + sqrt(5))/2")).toBe(true);
+    expect(same("-\\frac32+\\frac{\\sqrt5}{2}", "(-3 + sqrt(5))/2")).toBe(true);
+  });
+  it("tells the two roots, and a rounded decimal, apart", () => {
+    expect(same("2-\\sqrt{5}", "2 + sqrt(5)")).toBe(false);
+    expect(same("4.236", "2 + sqrt(5)")).toBe(false);
+    expect(same("-3+\\frac{\\sqrt{5}}{2}", "(-3 + sqrt(5))/2")).toBe(false);
   });
 });

@@ -2,11 +2,11 @@
 // for a phone app. Parsed MathJSON is evaluated by our own small evaluator (mathjson.ts).
 import { parse } from "@cortex-js/compute-engine/latex-syntax";
 import type { Step } from "../content/types";
-import { evaluate, factorCount, hasNegativeExponent, hasProductOfSum, isTopLevelSum, leafCount, normalize, termCount, variables } from "./mathjson";
+import { evaluate, factorCount, hasNegativeExponent, hasProductOfSum, isTopLevelSum, leafCount, normalize, termCount, variableCount, variables } from "./mathjson";
 import { parseSympy, type MathJson } from "./sympyParse";
 import type { GradeResult, StepGrader } from "./types";
 
-export type RequiredForm = "factored" | "expanded" | "simplified" | "positive";
+export type RequiredForm = "factored" | "expanded" | "simplified" | "positive" | "vertex";
 
 /** Deterministic PRNG so grading is reproducible. */
 function mulberry32(seed: number) {
@@ -77,6 +77,7 @@ export function formIssue(latex: string, form: RequiredForm, keySympy: string): 
     if (hasProductOfSum(raw)) return "That's equal to the answer, but write it in expanded form.";
     return termCount(raw) > termCount(key) ? "That's equal, but some like terms can still be combined." : null;
   }
+  if (form === "vertex") return variableCount(raw) > 1 ? "That's equal, but write it in vertex form, with $x$ showing up only once." : null;
   if (form === "positive" && hasNegativeExponent(raw)) return "That's equal, but write it with positive exponents only.";
   return leafCount(raw) <= leafCount(key) ? null : "That's equal to the answer, but write it in simplified form.";
 }
@@ -89,7 +90,7 @@ export function requiredForm(step: Step): RequiredForm | null {
   if (!step.widget?.params) return null;
   try {
     const f = (JSON.parse(step.widget.params) as { form?: string }).form;
-    return f === "factored" || f === "expanded" || f === "simplified" || f === "positive" ? f : null;
+    return f === "factored" || f === "expanded" || f === "simplified" || f === "positive" || f === "vertex" ? f : null;
   } catch {
     return null;
   }

@@ -78,7 +78,7 @@ function expectKeyAccepted(step: Step) {
 
 /** Good enough for keys like "(12 - 3*x)/2" and "-2*x/3 + 2": the math field's LaTeX parser reads these. */
 function sympyToLatex(s: string): string {
-  return s.replace(/\*\*(\d+)/g, "^{$1}").replace(/\*\*/g, "^").replace(/\*/g, "\\cdot ");
+  return s.replace(/sqrt\((\d+)\)/g, "\\sqrt{$1}").replace(/\*\*(\d+)/g, "^{$1}").replace(/\*\*/g, "^").replace(/\*/g, "\\cdot ");
 }
 
 function keyResponse(step: Step): unknown {

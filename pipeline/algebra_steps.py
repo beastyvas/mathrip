@@ -28,10 +28,12 @@ def tex(e: sp.Basic, raw: bool = False) -> str:
 
 
 def split_equation(eq: str) -> tuple[str, str]:
-    """'lhs - (rhs)' -> ('lhs', 'rhs'); an expression with no top-level minus means '= 0'."""
+    """'lhs - (rhs)' or 'Eq(lhs, rhs)' -> ('lhs', 'rhs'); an expression with no top-level minus means '= 0'."""
     node = ast.parse(eq.strip(), mode="eval").body
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Sub):
         return ast.unparse(node.left), ast.unparse(node.right)
+    if isinstance(node, ast.Call) and ast.unparse(node.func) == "Eq":
+        return ast.unparse(node.args[0]), ast.unparse(node.args[1])
     return eq, "0"
 
 
@@ -125,6 +127,10 @@ def check_lines(lines: list[dict], answer: str) -> list[str]:
         from poly_steps import check_solves  # local import: poly_steps imports this module
 
         return check_solves(lines, answer)
+    if lines and "forward" in lines[0]:
+        from quad_steps import check_forward
+
+        return check_forward(lines, answer)
     errs = []
     key = parse_expr(answer)
     for i, ln in enumerate(lines):

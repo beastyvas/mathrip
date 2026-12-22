@@ -52,7 +52,7 @@ describe("visual frames", () => {
     for (const s of withVisual) {
       if (s.visual.kind !== "graph") continue;
       const p = s.visual.params;
-      const ids = new Set([...p.lines.map((_, i) => `l${i}`), ...p.points.map((_, i) => `p${i}`), ...p.marks.map((_, i) => `m${i}`)]);
+      const ids = new Set([...p.lines.map((_, i) => `l${i}`), ...p.points.map((_, i) => `p${i}`), ...p.marks.map((_, i) => `m${i}`), ...(p.curves ?? []).map((_, i) => `c${i}`)]);
       for (const f of p.frames) {
         expect(f.show.every((id) => ids.has(id)), s.id).toBe(true);
         if (f.focus) expect(f.show, s.id).toContain(f.focus);
@@ -63,9 +63,9 @@ describe("visual frames", () => {
         expect(num(pt.y), s.id).toBeGreaterThanOrEqual(p.view.y[0]);
         expect(num(pt.y), s.id).toBeLessThanOrEqual(p.view.y[1]);
       }
-      // A graph only shows with the question when its setup is just the prompt's own points.
+      // A graph only shows with the question when its setup is just the prompt's own points or curve.
       const first = p.frames[0]!.show;
-      if (showsInQuestion(s.visual)) expect(first.length > 0 && first.every((id) => id.startsWith("p")), s.id).toBe(true);
+      if (showsInQuestion(s.visual)) expect(first.length > 0 && (first.every((id) => id.startsWith("p")) || !!p.curves), s.id).toBe(true);
     }
   });
 

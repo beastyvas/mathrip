@@ -1,0 +1,582 @@
+{
+  "skillId": "solve-by-square-roots",
+  "title": "Undo the square",
+  "objective": "Solve equations with a squared part by taking square roots, and keep both answers.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "solve-by-square-roots-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "49/4",
+          "feedback": "That would be the perimeter idea. What times itself is $49$?"
+        },
+        {
+          "value": "49/2",
+          "feedback": "Square root, not half: what times itself is $49$?"
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Side times side is $49$.",
+        "What number times itself is $49$?"
+      ],
+      "explanation": "$7 \\cdot 7 = 49$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "sqrt(49)"
+      },
+      "type": "numericInput",
+      "prompt": "A square room has area $49$ m². How long is each wall, in metres?"
+    },
+    {
+      "id": "solve-by-square-roots-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "A room can't have a negative side, but an **equation** can. Both of these work:\n\n$$7^2 = 49 \\qquad (-7)^2 = 49$$\n\nSo $x^2 = 49$ has **two** solutions, $x = 7$ and $x = -7$. Write both at once as $x = \\pm 7$."
+    },
+    {
+      "id": "solve-by-square-roots-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9",
+          "feedback": "That's the positive one."
+        },
+        {
+          "value": "-81/2",
+          "feedback": "Square root, not half."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What squared is $81$?",
+        "$9$ and its opposite."
+      ],
+      "explanation": "$x = \\pm 9$. The negative one is $-9$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-9",
+        "tolerance": null,
+        "sympy": "solve(Eq(x**2, 81), x)[0]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x^2 = 81$. What is the **negative** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} = 81",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 - 81"
+              ]
+            },
+            {
+              "tex": "x = 9 \\quad\\text{or}\\quad x = -9",
+              "note": "Take the square root of both sides. Two numbers square to $81$: a positive and a negative. The question asks for the smaller one.",
+              "solves": [
+                "x - 9",
+                "x + 9"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-square-roots-s04",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "Check it: $(-5)^2 = 25$, not $-25$."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right. No real number squares to a negative."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Work out $(-5)^2$.",
+        "Can any number times itself be negative?"
+      ],
+      "explanation": "A square is never negative, so $x^2 = -25$ has no real solutions.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $x^2 = -25$ has the solution $x = -5$."
+    },
+    {
+      "id": "solve-by-square-roots-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "16",
+          "feedback": "That's $x^2$. Take the square root."
+        },
+        {
+          "value": "-4",
+          "feedback": "That's the negative one."
+        },
+        {
+          "value": "12",
+          "feedback": "Divide by $3$, then take the root."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Add $5$: $3x^2 = 48$.",
+        "Divide by $3$: $x^2 = 16$."
+      ],
+      "explanation": "$3x^2 = 48$, so $x^2 = 16$ and $x = \\pm 4$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "solve(Eq(3*x**2 - 5, 43), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Get the square alone first. Solve $3x^2 - 5 = 43$. What is the **positive** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x^{2} - 5 = 43",
+              "note": "Start with the equation.",
+              "solves": [
+                "3*x**2 - 48"
+              ]
+            },
+            {
+              "tex": "3x^2 = 48",
+              "note": "Add $5$ to both sides to get the square on its own.",
+              "solves": [
+                "3*x**2 - 48"
+              ]
+            },
+            {
+              "tex": "x^2 = 16",
+              "note": "Divide both sides by $3$.",
+              "solves": [
+                "3*x**2 - 48"
+              ]
+            },
+            {
+              "tex": "x = 4 \\quad\\text{or}\\quad x = -4",
+              "note": "Take the square root of both sides. Two numbers square to $16$: a positive and a negative. The question asks for the larger one.",
+              "solves": [
+                "x - 4",
+                "x + 4"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-square-roots-s06",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "A whole bracket can be squared. Same move, then finish each side:\n\n$$\\begin{aligned}(x - 3)^2 &= 25 \\\\ x - 3 &= \\pm 5\\end{aligned}$$\n\nso $x = 3 + 5 = 8$ or $x = 3 - 5 = -2$."
+    },
+    {
+      "id": "solve-by-square-roots-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "That's $x - 1$. Add the $1$ back."
+        },
+        {
+          "value": "-5",
+          "feedback": "That's the smaller one."
+        },
+        {
+          "value": "5",
+          "feedback": "$x - 1 = 6$, so **add** $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x - 1 = \\pm 6$.",
+        "Use $+6$ for the larger one."
+      ],
+      "explanation": "$x - 1 = 6$ gives $7$, and $x - 1 = -6$ gives $-5$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "7",
+        "tolerance": null,
+        "sympy": "solve(Eq((x - 1)**2, 36), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $(x - 1)^2 = 36$. What is the **larger** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\left(x - 1\\right)^{2} = 36",
+              "note": "Start with the equation.",
+              "solves": [
+                "(x - 1)**2 - 36"
+              ]
+            },
+            {
+              "tex": "x - 1 = 6 \\quad\\text{or}\\quad x - 1 = -6",
+              "note": "Take the square root of both sides. Two numbers square to $36$: a positive and a negative.",
+              "solves": [
+                "x - 7",
+                "x + 5"
+              ]
+            },
+            {
+              "tex": "x = 7 \\quad\\text{or}\\quad x = -5",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 7",
+                "x + 5"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-square-roots-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-1",
+          "feedback": "That's the larger one."
+        },
+        {
+          "value": "-13",
+          "feedback": "Divide by $2$ and take the root: $x + 4 = \\pm 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Divide by $2$: $(x + 4)^2 = 9$.",
+        "$x + 4 = -3$ gives the smaller one."
+      ],
+      "explanation": "$x + 4 = \\pm 3$, so $x = -1$ or $x = -7$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-7",
+        "tolerance": null,
+        "sympy": "solve(Eq(2*(x + 4)**2, 18), x)[0]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $2(x + 4)^2 = 18$. What is the **smaller** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 \\left(x + 4\\right)^{2} = 18",
+              "note": "Start with the equation.",
+              "solves": [
+                "2*(x + 4)**2 - 18"
+              ]
+            },
+            {
+              "tex": "(x + 4)^2 = 9",
+              "note": "Divide both sides by $2$.",
+              "solves": [
+                "2*x**2 + 16*x + 14"
+              ]
+            },
+            {
+              "tex": "x + 4 = 3 \\quad\\text{or}\\quad x + 4 = -3",
+              "note": "Take the square root of both sides. Two numbers square to $9$: a positive and a negative.",
+              "solves": [
+                "x + 1",
+                "x + 7"
+              ]
+            },
+            {
+              "tex": "x = -1 \\quad\\text{or}\\quad x = -7",
+              "note": "Solve each little equation. The question asks for the smaller one.",
+              "solves": [
+                "x + 1",
+                "x + 7"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-square-roots-s09",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Not every number has a neat square root. $x^2 = 7$ still has two answers, and you just leave them as roots:\n\n$$x = \\sqrt{7} \\;\\text{ or }\\; x = -\\sqrt{7}$$\n\nThat's the **exact** answer. On the keypad, $\\sqrt{\\ }$ is on the **f(x)** page."
+    },
+    {
+      "id": "solve-by-square-roots-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "11/2",
+          "feedback": "Square root, not half."
+        },
+        {
+          "value": "-sqrt(11)",
+          "feedback": "That's the negative one."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$11$ isn't a perfect square.",
+        "Leave it as a root. The key is on the f(x) page."
+      ],
+      "explanation": "$x = \\pm\\sqrt{11}$. A calculator says about $3.317$, but $\\sqrt{11}$ is exact.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "sqrt(11)",
+        "tolerance": null,
+        "sympy": "solve(Eq(x**2, 11), x)[1]"
+      },
+      "type": "expressionInput",
+      "prompt": "Solve $x^2 = 11$. Enter the **positive** solution, exactly.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} = 11",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 - 11"
+              ]
+            },
+            {
+              "tex": "x = \\sqrt{11} \\quad\\text{or}\\quad x = - \\sqrt{11}",
+              "note": "Take the square root of both sides. Two numbers square to $11$: a positive and a negative. The question asks for the larger one.",
+              "solves": [
+                "x - sqrt(11)",
+                "x + sqrt(11)"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-square-roots-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "sqrt(5) - 2",
+          "feedback": "$x - 2 = \\sqrt{5}$, so **add** $2$."
+        },
+        {
+          "value": "sqrt(7)",
+          "feedback": "The $2$ isn't under the root. Add it separately."
+        },
+        {
+          "value": "2 - sqrt(5)",
+          "feedback": "That's the smaller one."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x - 2 = \\pm\\sqrt{5}$.",
+        "Add $2$ to both sides."
+      ],
+      "explanation": "$x = 2 + \\sqrt{5}$ or $x = 2 - \\sqrt{5}$.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "2 + sqrt(5)",
+        "tolerance": null,
+        "sympy": "solve(Eq((x - 2)**2, 5), x)[1]"
+      },
+      "type": "expressionInput",
+      "prompt": "Solve $(x - 2)^2 = 5$. Enter the **larger** solution, exactly.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\left(x - 2\\right)^{2} = 5",
+              "note": "Start with the equation.",
+              "solves": [
+                "(x - 2)**2 - 5"
+              ]
+            },
+            {
+              "tex": "x - 2 = \\sqrt{5} \\quad\\text{or}\\quad x - 2 = -\\sqrt{5}",
+              "note": "Take the square root of both sides. Two numbers square to $5$: a positive and a negative.",
+              "solves": [
+                "x - sqrt(5) - 2",
+                "x - 2 + sqrt(5)"
+              ]
+            },
+            {
+              "tex": "x = 2 + \\sqrt{5} \\quad\\text{or}\\quad x = 2 - \\sqrt{5}",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - sqrt(5) - 2",
+                "x - 2 + sqrt(5)"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-square-roots-s12",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "9",
+          "feedback": "That's $x^2$. Take the square root."
+        },
+        {
+          "value": "-3",
+          "feedback": "Time can't be negative here."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$5x^2 = 45$.",
+        "$x^2 = 9$."
+      ],
+      "explanation": "$x^2 = 9$ gives $x = \\pm 3$, and time can't be negative, so $3$ seconds.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "solve(Eq(5*x**2, 45), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A stone dropped from a $45$ m cliff has fallen $5x^2$ metres after $x$ seconds. How many seconds until it lands?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5 x^{2} = 45",
+              "note": "Start with the equation.",
+              "solves": [
+                "5*x**2 - 45"
+              ]
+            },
+            {
+              "tex": "x^2 = 9",
+              "note": "Divide both sides by $5$.",
+              "solves": [
+                "5*x**2 - 45"
+              ]
+            },
+            {
+              "tex": "x = 3 \\quad\\text{or}\\quad x = -3",
+              "note": "Take the square root of both sides. Two numbers square to $9$: a positive and a negative. The question asks for the larger one.",
+              "solves": [
+                "x - 3",
+                "x + 3"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "verified": true
+}

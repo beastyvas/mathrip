@@ -162,6 +162,7 @@ class Scene:
         self.axes = list(axes)
         self.lines: list[dict] = []
         self.points: list[dict] = []
+        self.curves: list[dict] = []  # filled by curves.py
         self.marks: list[dict] = []
         self.frames: list[dict] = []
         self.ask = {"what": "none", "of": None}
@@ -214,7 +215,7 @@ class Scene:
         yr, sy = rng(ys)
         return {"x": xr, "y": yr, "step": [sx, sy]}
 
-    def out(self) -> dict:
+    def out(self, extra=()) -> dict:
         if len(self.frames) < 2:
             raise NoGraph("needs at least two frames")
         conv = lambda d: {k: (s(v) if isinstance(v, F) else [s(a) for a in v] if isinstance(v, tuple) else v) for k, v in d.items()}  # noqa: E731
@@ -233,9 +234,10 @@ class Scene:
             marks.append(mm)
         return {"kind": "graph", "params": {
             "axes": self.axes,
-            "view": self.view(),
+            "view": self.view(extra),
             "lines": [conv(ln) for ln in self.lines],
             "points": [conv(p) for p in self.points],
+            **({"curves": self.curves} if self.curves else {}),
             "marks": marks,
             "frames": self.frames,
             "ask": self.ask,

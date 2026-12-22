@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from authoring import Lesson  # noqa: E402
 from common import PROBLEMS, write_json  # noqa: E402
 from pools_a2 import GENERATORS_A2  # noqa: E402
+from pools_fq import GENERATORS_FQ  # noqa: E402
 from pools_more import GENERATORS_MORE  # noqa: E402
 
 PER_LEVEL = 4
@@ -93,7 +94,7 @@ class Pool:
         self.items.append((skill, level, tidy_step(L.steps[0])))
         return True
 
-    def num(self, skill, level, prompt, value, sympy, wrong, hints, explanation, equation=None) -> bool:
+    def num(self, skill, level, prompt, value, sympy, wrong, hints, explanation, equation=None, plot=None) -> bool:
         """Numeric item; value may be a Fraction. equation: an expression in x equal to 0 at the answer."""
         if (skill, prompt) in self.seen:
             return False
@@ -105,17 +106,17 @@ class Pool:
             if F(w) != F(value):
                 dedup.setdefault(w, fb)
         L = Lesson(skill, "review", "review")
-        L.num(prompt, value, sympy, list(dedup.items()), hints, explanation, equation=equation)
+        L.num(prompt, value, sympy, list(dedup.items()), hints, explanation, equation=equation, plot=plot)
         self.items.append((skill, level, tidy_step(L.steps[0])))
         return True
 
-    def expr(self, skill, level, prompt, value, sympy_src, wrong, hints, explanation, form=None) -> bool:
+    def expr(self, skill, level, prompt, value, sympy_src, wrong, hints, explanation, form=None, plot=None) -> bool:
         """Algebraic item in SymPy syntax (variables x and y, which the keypad has)."""
         if (skill, prompt) in self.seen:
             return False
         self.seen.add((skill, prompt))
         key = sympy.sympify(value)
-        if form not in ("factored", "positive"):  # SymPy would rewrite 3*(x + 2) as 3*x + 6
+        if form not in ("factored", "positive", "vertex"):  # SymPy would rewrite 3*(x + 2) as 3*x + 6
             value = str(key)  # tidy "(12)*x + (6)" -> "12*x + 6"
         dedup = {}
         for w, fb in wrong:
@@ -123,7 +124,7 @@ class Pool:
             if sympy.simplify(wv - key) != 0:
                 dedup.setdefault(str(wv), fb)
         L = Lesson(skill, "review", "review")
-        L.expr(prompt, value, sympy_src, list(dedup.items()), hints, explanation, form=form)
+        L.expr(prompt, value, sympy_src, list(dedup.items()), hints, explanation, form=form, plot=plot)
         self.items.append((skill, level, tidy_step(L.steps[0])))
         return True
 
@@ -334,7 +335,7 @@ def decimals(p: Pool, r: random.Random, level: int) -> bool:
                  f"${pct}\\%$ of ${price}$ is ${dec(price * F(pct, 100))}$, so the price is ${price} - {dec(price * F(pct, 100))} = {dec(v)}$.")
 
 
-GENERATORS = [int_add, int_mul, ooo, fractions, decimals, *GENERATORS_MORE, *GENERATORS_A2]
+GENERATORS = [int_add, int_mul, ooo, fractions, decimals, *GENERATORS_MORE, *GENERATORS_A2, *GENERATORS_FQ]
 
 
 def build() -> list[dict]:

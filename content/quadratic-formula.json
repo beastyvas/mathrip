@@ -1,0 +1,611 @@
+{
+  "skillId": "quadratic-formula",
+  "title": "One formula for all of them",
+  "objective": "Solve any quadratic with the formula, and predict how many solutions it has.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "quadratic-formula-s01",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Some quadratics won't factor nicely. Complete the square on $ax^2 + bx + c = 0$ **once**, with letters, and you get a formula that solves every one:\n\n$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$\n\nPut in $a$, $b$ and $c$, and out come the solutions."
+    },
+    {
+      "id": "quadratic-formula-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "All matched.",
+        "incorrect": "Some pairs are off."
+      },
+      "hints": [
+        "Find the number in front of $x^2$ first.",
+        "Keep the sign: it's $-5x$."
+      ],
+      "explanation": "$a = 2$, $b = -5$, $c = 1$. The sign belongs to the number.",
+      "widget": {
+        "kind": "matchPairs",
+        "params": "{\"left\": [\"$a$, with $x^2$\", \"$b$, with $x$\", \"$c$, on its own\"], \"right\": [\"$1$\", \"$2$\", \"$-5$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "1,2,0",
+        "tolerance": null,
+        "sympy": "[[Poly(2*x**2 - 5*x + 1, x).coeff_monomial(x**2), Poly(2*x**2 - 5*x + 1, x).coeff_monomial(x), Poly(2*x**2 - 5*x + 1, x).coeff_monomial(1)], [1, 2, -5]]"
+      },
+      "type": "matchPairs",
+      "prompt": "For $2x^2 - 5x + 1 = 0$, match each letter to its number."
+    },
+    {
+      "id": "quadratic-formula-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "73",
+          "feedback": "It's **minus** $4ac$."
+        },
+        {
+          "value": "37",
+          "feedback": "$4ac = 4 \\cdot 2 \\cdot 3 = 24$."
+        },
+        {
+          "value": "-10",
+          "feedback": "$7^2$ is $49$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$a = 2$, $b = 7$, $c = 3$.",
+        "$49 - 24$."
+      ],
+      "explanation": "$49 - 24 = 25$, a perfect square, so this one comes out neat.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "25",
+        "tolerance": null,
+        "sympy": "7**2 - 4*2*3"
+      },
+      "type": "numericInput",
+      "prompt": "Do the part under the root first. For $2x^2 + 7x + 3 = 0$, what is $b^2 - 4ac$?",
+      "visual": {
+        "kind": "exprSteps",
+        "params": {
+          "steps": [
+            "\\boxed{7^{2}} - 4 \\times 2 \\times 3",
+            "49 - \\boxed{4 \\times 2} \\times 3",
+            "49 - \\boxed{8 \\times 3}",
+            "\\boxed{49 - 24}",
+            "25"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quadratic-formula-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-3",
+          "feedback": "That's the smaller one, from the minus."
+        },
+        {
+          "value": "1/2",
+          "feedback": "$-7 + 5 = -2$."
+        },
+        {
+          "value": "3",
+          "feedback": "Use $-b = -7$ on top."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$\\sqrt{25} = 5$.",
+        "$\\frac{-7 + 5}{4}$."
+      ],
+      "explanation": "$\\frac{-7 + 5}{4} = \\frac{-2}{4} = -\\frac{1}{2}$. The other is $\\frac{-12}{4} = -3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-1/2",
+        "tolerance": null,
+        "sympy": "solve(Eq(2*x**2 + 7*x + 3, 0), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Now finish it: $x = \\frac{-7 \\pm \\sqrt{25}}{4}$. What is the **larger** solution of $2x^2 + 7x + 3 = 0$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x^{2} + 7 x + 3 = 0",
+              "note": "Read off $a = 2$, $b = 7$, $c = 3$.",
+              "solves": [
+                "2*x**2 + 7*x + 3"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-7 \\pm \\sqrt{7^2 - 4 \\cdot 2 \\cdot 3}}{2 \\cdot 2}",
+              "note": "Put them into the formula. Keep the brackets around negatives.",
+              "solves": [
+                "2*x**2 + 7*x + 3"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-7 \\pm \\sqrt{25}}{4}",
+              "note": "Under the root: $49 - 24 = 25$.",
+              "solves": [
+                "2*x**2 + 7*x + 3"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-7 \\pm 5}{4}",
+              "note": "$\\sqrt{25} = 5$.",
+              "solves": [
+                "2*x**2 + 7*x + 3"
+              ]
+            },
+            {
+              "tex": "x = - \\frac{1}{2} \\quad\\text{or}\\quad x = -3",
+              "note": "One with $+$, one with $-$. The question asks for the larger one.",
+              "solves": [
+                "x + 1/2",
+                "x + 3"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "quadratic-formula-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-2/3",
+          "feedback": "That's the negative one."
+        },
+        {
+          "value": "2/3",
+          "feedback": "$-b$ is $+4$ here: $\\frac{4 + 8}{6}$."
+        },
+        {
+          "value": "4",
+          "feedback": "Divide by $2a = 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$b^2 - 4ac = 16 - 4(3)(-4) = 16 + 48$.",
+        "$\\frac{4 + 8}{6}$."
+      ],
+      "explanation": "$16 + 48 = 64$, so $x = \\frac{4 \\pm 8}{6}$: $2$ or $-\\frac{2}{3}$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "2",
+        "tolerance": null,
+        "sympy": "solve(Eq(3*x**2 - 4*x - 4, 0), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Mind the signs. Solve $3x^2 - 4x - 4 = 0$. What is the **positive** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x^{2} - 4 x - 4 = 0",
+              "note": "Read off $a = 3$, $b = -4$, $c = -4$.",
+              "solves": [
+                "3*x**2 - 4*x - 4"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-(-4) \\pm \\sqrt{(-4)^2 - 4 \\cdot 3 \\cdot (-4)}}{2 \\cdot 3}",
+              "note": "Put them into the formula. Keep the brackets around negatives.",
+              "solves": [
+                "3*x**2 - 4*x - 4"
+              ]
+            },
+            {
+              "tex": "x = \\frac{4 \\pm \\sqrt{64}}{6}",
+              "note": "Under the root: $16 + 48 = 64$.",
+              "solves": [
+                "3*x**2 - 4*x - 4"
+              ]
+            },
+            {
+              "tex": "x = \\frac{4 \\pm 8}{6}",
+              "note": "$\\sqrt{64} = 8$.",
+              "solves": [
+                "3*x**2 - 4*x - 4"
+              ]
+            },
+            {
+              "tex": "x = 2 \\quad\\text{or}\\quad x = - \\frac{2}{3}",
+              "note": "One with $+$, one with $-$. The question asks for the larger one.",
+              "solves": [
+                "x - 2",
+                "x + 2/3"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "quadratic-formula-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(3 + sqrt(5))/2",
+          "feedback": "$-b$ is $-3$."
+        },
+        {
+          "value": "-3 + sqrt(5)/2",
+          "feedback": "The whole top is divided by $2$."
+        },
+        {
+          "value": "(-3 - sqrt(5))/2",
+          "feedback": "That's the smaller one."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$b^2 - 4ac = 9 - 4 = 5$.",
+        "$\\frac{-3 + \\sqrt{5}}{2}$."
+      ],
+      "explanation": "$\\frac{-3 \\pm \\sqrt{5}}{2}$, and the larger one uses the $+$. The $\\sqrt{\\ }$ key is on the f(x) page.",
+      "widget": null,
+      "answer": {
+        "kind": "expression",
+        "value": "(-3 + sqrt(5))/2",
+        "tolerance": null,
+        "sympy": "solve(Eq(x**2 + 3*x + 1, 0), x)[1]"
+      },
+      "type": "expressionInput",
+      "prompt": "Solve $x^2 + 3x + 1 = 0$. Enter the **larger** solution, exactly.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} + 3 x + 1 = 0",
+              "note": "Read off $a = 1$, $b = 3$, $c = 1$.",
+              "solves": [
+                "x**2 + 3*x + 1"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-3 \\pm \\sqrt{3^2 - 4 \\cdot 1 \\cdot 1}}{2 \\cdot 1}",
+              "note": "Put them into the formula. Keep the brackets around negatives.",
+              "solves": [
+                "x**2 + 3*x + 1"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-3 \\pm \\sqrt{5}}{2}",
+              "note": "Under the root: $9 - 4 = 5$.",
+              "solves": [
+                "x**2 + 3*x + 1"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-3 + \\sqrt{5}}{2} \\quad\\text{or}\\quad x = \\frac{-3 - \\sqrt{5}}{2}",
+              "note": "One with $+$, one with $-$. The question asks for the larger one.",
+              "solves": [
+                "x - sqrt(5)/2 + 3/2",
+                "x + sqrt(5)/2 + 3/2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "quadratic-formula-s07",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The part under the root, $b^2 - 4ac$, is the **discriminant**. It tells you how many real solutions there are before you solve:\n\n- **positive**: two\n- **zero**: one\n- **negative**: none, since you can't take the root of a negative"
+    },
+    {
+      "id": "quadratic-formula-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2",
+          "feedback": "Does the curve reach the $x$-axis?"
+        },
+        {
+          "value": "1",
+          "feedback": "It would have to touch the $x$-axis."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Solutions are where the curve meets the $x$-axis.",
+        "$b^2 - 4ac = 16 - 28 = -12$."
+      ],
+      "explanation": "$16 - 28 = -12$ is negative, so there are none. The curve floats above the axis.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"x**2 - 4*x + 7\", \"tex\": \"y = x^2 - 4x + 7\", \"ask\": \"count\", \"show\": true}}"
+      },
+      "answer": {
+        "kind": "number",
+        "value": "0",
+        "tolerance": null,
+        "sympy": "0"
+      },
+      "type": "numericInput",
+      "prompt": "How many real solutions does $x^2 - 4x + 7 = 0$ have? Here is $y = x^2 - 4x + 7$.",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -1,
+              5
+            ],
+            "y": [
+              -1,
+              8
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [],
+          "curves": [
+            {
+              "expr": "x**2 - 4*x + 7",
+              "tex": "y = x^2 - 4x + 7",
+              "dashed": false,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [],
+          "frames": [
+            {
+              "note": "This is $ y = x^2 - 4x + 7 $.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Real solutions are where it meets the $x$-axis. It never reaches the $x$-axis, so there are no real solutions.",
+              "show": [
+                "c0"
+              ],
+              "focus": null
+            }
+          ],
+          "ask": {
+            "what": "curve:count",
+            "of": null
+          },
+          "question": true
+        }
+      }
+    },
+    {
+      "id": "quadratic-formula-s09",
+      "choices": [
+        {
+          "text": "$x^2 - 6x + 9 = 0$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x^2 - 6x + 8 = 0$",
+          "isCorrect": false,
+          "feedback": "$36 - 32 = 4$ is positive, so two."
+        },
+        {
+          "text": "$x^2 - 6x + 10 = 0$",
+          "isCorrect": false,
+          "feedback": "$36 - 40 = -4$ is negative, so none."
+        },
+        {
+          "text": "$x^2 - 9 = 0$",
+          "isCorrect": false,
+          "feedback": "$x = 3$ and $x = -3$: two."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "You need $b^2 - 4ac = 0$.",
+        "$36 - 4c = 0$."
+      ],
+      "explanation": "$36 - 36 = 0$. It's the perfect square $(x - 3)^2 = 0$, so just $x = 3$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which equation has exactly **one** real solution?"
+    },
+    {
+      "id": "quadratic-formula-s10",
+      "choices": [
+        {
+          "text": "Take square roots",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "Factor it",
+          "isCorrect": false,
+          "feedback": "$10$ isn't a perfect square, so it won't factor nicely."
+        },
+        {
+          "text": "Quadratic formula",
+          "isCorrect": false,
+          "feedback": "That works, but you'd have to expand first. The square is already done for you."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What's already on the left side?",
+        "One move undoes a square."
+      ],
+      "explanation": "$x = 4 \\pm \\sqrt{10}$ in two lines. Pick the shortest road: square roots if it's already a square, factoring if you spot it, the formula for everything else.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which way would you solve $(x - 4)^2 = 10$?"
+    },
+    {
+      "id": "quadratic-formula-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-1",
+          "feedback": "Time can't be negative here."
+        },
+        {
+          "value": "20",
+          "feedback": "That's the height it's thrown from."
+        },
+        {
+          "value": "3/2",
+          "feedback": "That's when it's highest."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "On the ground the height is $0$.",
+        "$b^2 - 4ac = 225 + 400 = 625$, and $\\sqrt{625} = 25$."
+      ],
+      "explanation": "$x = \\frac{-15 \\pm 25}{-10}$, so $x = -1$ or $x = 4$. Time can't be negative, so $4$ seconds.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "solve(Eq(-5*x**2 + 15*x + 20, 0), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A ball is thrown from a balcony. Its height after $x$ seconds is $-5x^2 + 15x + 20$ metres. When does it hit the ground, in seconds?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "- 5 x^{2} + 15 x + 20 = 0",
+              "note": "Read off $a = -5$, $b = 15$, $c = 20$.",
+              "solves": [
+                "-5*x**2 + 15*x + 20"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-15 \\pm \\sqrt{15^2 - 4 \\cdot (-5) \\cdot 20}}{2 \\cdot (-5)}",
+              "note": "Put them into the formula. Keep the brackets around negatives.",
+              "solves": [
+                "-5*x**2 + 15*x + 20"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-15 \\pm \\sqrt{625}}{-10}",
+              "note": "Under the root: $225 + 400 = 625$.",
+              "solves": [
+                "-5*x**2 + 15*x + 20"
+              ]
+            },
+            {
+              "tex": "x = \\frac{-15 \\pm 25}{-10}",
+              "note": "$\\sqrt{625} = 25$.",
+              "solves": [
+                "-5*x**2 + 15*x + 20"
+              ]
+            },
+            {
+              "tex": "x = 4 \\quad\\text{or}\\quad x = -1",
+              "note": "One with $+$, one with $-$. The question asks for the larger one.",
+              "solves": [
+                "x - 4",
+                "x + 1"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "verified": true
+}

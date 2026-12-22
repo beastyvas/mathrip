@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { MathText } from "../components/MathText";
 import { isMultiSelect } from "../graders/choice";
 import { sounds } from "../lib/sound";
+import { showsInQuestion } from "../visuals/frames";
+import { QuestionVisual } from "../visuals/Visual";
 import type { StepProps } from "./types";
 
 export function ChoiceStep({ step, value, onChange, result }: StepProps<number[]>) {
@@ -23,6 +25,7 @@ export function ChoiceStep({ step, value, onChange, result }: StepProps<number[]
   return (
     <div className="space-y-5">
       <MathText text={step.prompt} className="text-[19px] leading-relaxed" />
+      {step.visual && showsInQuestion(step.visual) && <QuestionVisual visual={step.visual} />}
       {multi && <p className="text-[15px] text-ink-soft">Select all that apply.</p>}
       <div className={isTF ? "grid grid-cols-2 gap-3" : "space-y-3"} role={multi ? "group" : "radiogroup"}>
         {(step.choices ?? []).map((c, i) => {

@@ -1,0 +1,565 @@
+{
+  "skillId": "function-shifts",
+  "title": "Slide the graph",
+  "objective": "Move and stretch a graph by changing its equation.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "function-shifts-s01",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Bang on.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Watch what $k$ does to the whole curve.",
+        "The bottom of the curve is at height $k$."
+      ],
+      "explanation": "Adding $3$ lifts every point up $3$.",
+      "widget": {
+        "kind": "sliderExplore",
+        "params": "{\"f\": \"x**2 + k\", \"tex\": \"y = x^2 + {k}\", \"view\": {\"x\": [-5, 5], \"y\": [-4, 8]}, \"targets\": [[0, 3]], \"sliders\": [{\"name\": \"k\", \"min\": -3, \"max\": 5, \"step\": 1, \"start\": 0}]}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "k=3",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "sliderExplore",
+      "prompt": "Here's $y = x^2$ with a number added. Slide $k$ until the curve passes through the ring."
+    },
+    {
+      "id": "function-shifts-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Adding **outside** changes the output, so the graph moves **up or down**:\n\n$$y = f(x) + 3$$\n\nis the graph of $f$ moved up $3$. Subtracting moves it down. It works for any graph, not just curves."
+    },
+    {
+      "id": "function-shifts-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 2",
+          "feedback": "Down means subtract."
+        },
+        {
+          "value": "(x - 2)**2",
+          "feedback": "That moves it sideways."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "How did the lowest point move?",
+        "Down $2$."
+      ],
+      "explanation": "Every point dropped $2$, so $y = x^2 - 2$.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"x**2 - 2\", \"tex\": \"y = x^2 - 2\", \"base\": \"x**2\", \"baseTex\": \"y = x^2\", \"by\": [0, -2], \"ask\": \"moved\", \"show\": true, \"hideTex\": true}}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 - 2",
+        "tolerance": null,
+        "sympy": "x**2 - 2"
+      },
+      "type": "expressionInput",
+      "prompt": "The solid curve is $y = x^2$ moved. What's its equation? $y = $ ?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -3,
+              3
+            ],
+            "y": [
+              -3,
+              5
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "0",
+              "y": "0",
+              "label": "(0, 0)"
+            },
+            {
+              "x": "0",
+              "y": "-2",
+              "label": "(0, -2)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "x**2 - 2",
+              "tex": "y = x^2 - 2",
+              "dashed": false,
+              "from": null,
+              "to": null,
+              "reveal": true
+            },
+            {
+              "expr": "x**2",
+              "tex": "y = x^2",
+              "dashed": true,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "0",
+                "0"
+              ],
+              "to": [
+                "0",
+                "-2"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "The dashed curve is the original. The solid one has moved.",
+              "show": [
+                "c1",
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Follow one point: it moved $2$ down.",
+              "show": [
+                "c1",
+                "c0",
+                "p0",
+                "m0",
+                "p1"
+              ],
+              "focus": "p1"
+            },
+            {
+              "note": "Down $2$ means subtract $2$ at the end: $ y = x^2 - 2 $.",
+              "show": [
+                "c1",
+                "c0",
+                "p0",
+                "m0",
+                "p1"
+              ],
+              "focus": "p1"
+            }
+          ],
+          "ask": {
+            "what": "curve:moved",
+            "of": "c0"
+          },
+          "question": true
+        }
+      }
+    },
+    {
+      "id": "function-shifts-s04",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Bang on.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "The curve should touch the axis at $3$.",
+        "Try a few values. Which way does it go?"
+      ],
+      "explanation": "$(x - 3)^2$ is $0$ when $x = 3$, so the bottom sits at $x = 3$. Minus $3$ inside moves it **right** $3$.",
+      "widget": {
+        "kind": "sliderExplore",
+        "params": "{\"f\": \"(x - h)**2\", \"tex\": \"y = (x - {h})^2\", \"view\": {\"x\": [-5, 5], \"y\": [-4, 8]}, \"targets\": [[3, 0], [1, 4]], \"sliders\": [{\"name\": \"h\", \"min\": 0, \"max\": 4, \"step\": 1, \"start\": 0}]}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "h=3",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "sliderExplore",
+      "prompt": "Now the number is **inside** the bracket. Slide $h$ until the curve touches the ring."
+    },
+    {
+      "id": "function-shifts-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Inside changes feel backwards:\n\n- $f(x - 3)$ moves **right** $3$\n- $f(x + 3)$ moves **left** $3$\n\nWhy? The curve's bottom is where the bracket is $0$. For $(x - 3)$, that's at $x = 3$."
+    },
+    {
+      "id": "function-shifts-s06",
+      "choices": [
+        {
+          "text": "Left $5$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "Right $5$",
+          "isCorrect": false,
+          "feedback": "Where is $x + 5$ equal to $0$?"
+        },
+        {
+          "text": "Up $5$",
+          "isCorrect": false,
+          "feedback": "That would be added outside."
+        },
+        {
+          "text": "Down $5$",
+          "isCorrect": false,
+          "feedback": "That would be subtracted outside."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "It's inside, so it's sideways.",
+        "$x + 5 = 0$ at $x = -5$."
+      ],
+      "explanation": "The bracket is $0$ at $x = -5$, so the bottom moved to $-5$: left $5$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which way does $y = (x + 5)^2$ move from $y = x^2$?"
+    },
+    {
+      "id": "function-shifts-s07",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "All matched.",
+        "incorrect": "Some pairs are off."
+      },
+      "hints": [
+        "Outside: up and down.",
+        "Inside: sideways, and backwards."
+      ],
+      "explanation": "Outside goes the way you'd expect. Inside goes the other way.",
+      "widget": {
+        "kind": "matchPairs",
+        "params": "{\"left\": [\"$y = x^2 + 4$\", \"$y = x^2 - 4$\", \"$y = (x + 4)^2$\", \"$y = (x - 4)^2$\"], \"right\": [\"right $4$\", \"down $4$\", \"up $4$\", \"left $4$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "2,1,3,0",
+        "tolerance": null,
+        "sympy": "[[x**2 + 4, x**2 - 4, (x + 4)**2, (x - 4)**2], [(x - 4)**2 + 0, (x - 0)**2 + (-4), (x - 0)**2 + 4, (x - (-4))**2 + 0]]"
+      },
+      "type": "matchPairs",
+      "prompt": "Match each equation to how it moves $y = x^2$."
+    },
+    {
+      "id": "function-shifts-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 2)**2 + 1",
+          "feedback": "Right $2$ is $(x - 2)$."
+        },
+        {
+          "value": "(x - 1)**2 + 2",
+          "feedback": "Right $2$, up $1$. Check which is which."
+        },
+        {
+          "value": "(x - 2)**2 - 1",
+          "feedback": "It went up, so add."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The lowest point went from $(0, 0)$ to $(2, 1)$.",
+        "Right $2$ goes inside. Up $1$ goes outside."
+      ],
+      "explanation": "Right $2$ is $(x - 2)$ inside, up $1$ is $+ 1$ outside.",
+      "widget": {
+        "kind": "plot",
+        "params": "{\"plot\": {\"f\": \"(x - 2)**2 + 1\", \"tex\": \"y = (x - 2)^2 + 1\", \"base\": \"x**2\", \"baseTex\": \"y = x^2\", \"by\": [2, 1], \"ask\": \"moved\", \"show\": true, \"hideTex\": true}}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x - 2)**2 + 1",
+        "tolerance": null,
+        "sympy": "(x - 2)**2 + 1"
+      },
+      "type": "expressionInput",
+      "prompt": "The solid curve is $y = x^2$ moved two ways. What's its equation? $y = $ ?",
+      "visual": {
+        "kind": "graph",
+        "params": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "view": {
+            "x": [
+              -3,
+              5
+            ],
+            "y": [
+              -1,
+              6
+            ],
+            "step": [
+              1,
+              1
+            ]
+          },
+          "lines": [],
+          "points": [
+            {
+              "x": "0",
+              "y": "0",
+              "label": "(0, 0)"
+            },
+            {
+              "x": "2",
+              "y": "1",
+              "label": "(2, 1)"
+            }
+          ],
+          "curves": [
+            {
+              "expr": "(x - 2)**2 + 1",
+              "tex": "y = (x - 2)^2 + 1",
+              "dashed": false,
+              "from": null,
+              "to": null,
+              "reveal": true
+            },
+            {
+              "expr": "x**2",
+              "tex": "y = x^2",
+              "dashed": true,
+              "from": null,
+              "to": null
+            }
+          ],
+          "marks": [
+            {
+              "type": "segment",
+              "from": [
+                "0",
+                "0"
+              ],
+              "to": [
+                "2",
+                "0"
+              ]
+            },
+            {
+              "type": "segment",
+              "from": [
+                "2",
+                "0"
+              ],
+              "to": [
+                "2",
+                "1"
+              ]
+            }
+          ],
+          "frames": [
+            {
+              "note": "The dashed curve is the original. The solid one has moved.",
+              "show": [
+                "c1",
+                "c0"
+              ],
+              "focus": null
+            },
+            {
+              "note": "Follow one point: it moved $2$ right and $1$ up.",
+              "show": [
+                "c1",
+                "c0",
+                "p0",
+                "m0",
+                "m1",
+                "p1"
+              ],
+              "focus": "p1"
+            },
+            {
+              "note": "Right $2$ means replace $x$ with $(x - 2)$ and up $1$ means add $1$ at the end: $ y = (x - 2)^2 + 1 $.",
+              "show": [
+                "c1",
+                "c0",
+                "p0",
+                "m0",
+                "m1",
+                "p1"
+              ],
+              "focus": "p1"
+            }
+          ],
+          "ask": {
+            "what": "curve:moved",
+            "of": "c0"
+          },
+          "question": true
+        }
+      }
+    },
+    {
+      "id": "function-shifts-s09",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Bang on.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "Try negative values. What happens?",
+        "At $x = 1$ the height is just $a$."
+      ],
+      "explanation": "A bigger number makes it steeper, and a minus flips it upside down.",
+      "widget": {
+        "kind": "sliderExplore",
+        "params": "{\"f\": \"a*x**2\", \"tex\": \"y = {a}x^2\", \"view\": {\"x\": [-5, 5], \"y\": [-8, 6]}, \"targets\": [[1, -2], [-1, -2]], \"sliders\": [{\"name\": \"a\", \"min\": -3, \"max\": 3, \"step\": 1, \"start\": 1}]}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "a=-2",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "sliderExplore",
+      "prompt": "**Multiplying** stretches. Slide $a$ until the curve passes through both rings."
+    },
+    {
+      "id": "function-shifts-s10",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right where it belongs.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Inside: right $1$. Outside: up $3$.",
+        "$2 + 1$ and $1 + 3$."
+      ],
+      "explanation": "Right $1$ and up $3$: $(2 + 1, 1 + 3) = (3, 4)$.",
+      "widget": {
+        "kind": "graphPlot",
+        "params": "{\"mode\": \"points\", \"view\": {\"x\": [-3, 6], \"y\": [-2, 6]}, \"count\": 1, \"snap\": 1, \"lines\": []}"
+      },
+      "answer": {
+        "kind": "point",
+        "value": "(3, 4)",
+        "tolerance": null,
+        "sympy": "solve([x - 1 - 2, y - 3 - 1], [x, y])"
+      },
+      "type": "graphPlot",
+      "prompt": "The graph of $f$ goes through $(2, 1)$. Tap where that point lands on $y = f(x - 1) + 3$."
+    },
+    {
+      "id": "function-shifts-s11",
+      "choices": [
+        {
+          "text": "$T(h) + 4$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$T(h + 4)$",
+          "isCorrect": false,
+          "feedback": "That's the same temperatures, $4$ hours earlier."
+        },
+        {
+          "text": "$4T(h)$",
+          "isCorrect": false,
+          "feedback": "That's four times as warm."
+        },
+        {
+          "text": "$T(h - 4)$",
+          "isCorrect": false,
+          "feedback": "That's the same temperatures, $4$ hours later."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Does the time change, or the temperature?",
+        "The temperature is the output, so change the outside."
+      ],
+      "explanation": "The output goes up by $4$, so add $4$ outside.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "**Transfer.** $T(h)$ is the temperature $h$ hours after midnight. Tomorrow will be exactly the same, but $4$ degrees warmer. Which rule gives tomorrow?"
+    }
+  ],
+  "verified": true
+}

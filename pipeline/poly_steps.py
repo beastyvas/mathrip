@@ -279,11 +279,11 @@ def check_solves(lines: list[dict], answer: str) -> list[str]:
     for i, ln in enumerate(lines):
         got = set()
         for q in ln["solves"]:
-            got |= set(sp.solve(parse_expr(q), x))
+            got |= {sp.nsimplify(sp.expand(r)) for r in sp.solve(parse_expr(q), x)}
         want = want or got
         if got != want:
             errs.append(f"line {i} ({ln['tex']}) has solutions {got}, the first line has {want}")
-    if sp.nsimplify(parse_expr(answer)) not in (want or set()):
+    if sp.nsimplify(sp.expand(parse_expr(answer))) not in (want or set()):
         errs.append(f"the answer {answer} isn't one of {want}")
     return errs
 

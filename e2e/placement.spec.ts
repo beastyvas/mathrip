@@ -36,9 +36,9 @@ test("someone who knows it all places past every lesson", async ({ page }) => {
     await page.getByTestId("placement-submit").click();
     await expect(page.locator(`[data-testid="placement-item"][data-skill="${skill}"]`)).toHaveCount(0);
     asked++;
-    expect(asked).toBeLessThanOrEqual(20);
+    expect(asked).toBeLessThanOrEqual(24);
   }
-  await expect(page.getByTestId("placement-results")).toContainText("You know 41 of 41 skills");
+  await expect(page.getByTestId("placement-results")).toContainText("You know 50 of 50 skills");
   await page.screenshot({ path: "test-results/placement-results.png" });
   await page.getByTestId("placement-done").click();
   await page.getByTestId("course-algebra-foundations").click(); // Learn opens on the course you're up to
@@ -58,7 +58,7 @@ test("skipping everything starts at the beginning", async ({ page }) => {
     await page.getByTestId("placement-skip").click();
     await expect(page.locator(`[data-testid="placement-item"][data-skill="${skill}"]`)).toHaveCount(0);
   }
-  await expect(page.getByTestId("placement-results")).toContainText("You know 0 of 41 skills");
+  await expect(page.getByTestId("placement-results")).toContainText("You know 0 of 50 skills");
   await expect(page.getByTestId("placement-start-at")).toContainText("Adding and subtracting integers");
   await page.getByTestId("placement-done").click();
   await expect(page.getByTestId("tile-integers-add-subtract")).toHaveAttribute("data-status", "available");

@@ -65,6 +65,32 @@ def main() -> None:
     assert check(q) == [] and "x = -6" in q["visual"]["params"]["lines"][-1]["tex"], q["visual"]
     q["answer"]["value"] = "6"
     assert check(q), "a number that isn't a solution must fail"
+    # curves, completing the square, the formula and inverses: right answers pass, wrong ones fail
+    import json
+
+    def plotted(plot: dict, expr: str, value: str) -> dict:
+        s = step(expr, value)
+        s["widget"] = {"kind": "plot", "params": json.dumps({"plot": plot})}
+        return s
+
+    parab = {"f": "x**2 - 6*x + 5", "tex": "y = x^2 - 6x + 5"}
+    cases = [
+        (plotted({**parab, "ask": "vertexX"}, "(1 + 5)/2", "3"), "parabolas", "4"),
+        (plotted({**parab, "ask": "vertexY"}, "9 - 18 + 5", "-4"), "parabolas", "3"),
+        (plotted({**parab, "ask": "value", "at": 4}, "16 - 24 + 5", "-3"), "function-notation", "3"),
+        (plotted({**parab, "ask": "count"}, "2", "2"), "quadratic-formula", "1"),
+        (step("(8/2)**2", "16"), "completing-the-square", "64"),
+        ({**step("x**2 + 6*x + 5", "(x + 3)**2 - 4"), "type": "expressionInput"}, "completing-the-square", "(x + 3)**2 + 5"),
+        ({**step("solve(Eq(x**2 + 3*x + 1, 0), x)[1]", "(-3 + sqrt(5))/2"), "type": "expressionInput"}, "quadratic-formula", "(3 + sqrt(5))/2"),
+        ({**step("solve(Eq(x, 2*y - 5), y)", "(x + 5)/2"), "type": "expressionInput"}, "inverse-functions", "(x - 5)/2"),
+    ]
+    for s, skill, bad in cases:
+        s["visual"] = derive(s, skill)
+        assert s["visual"], (skill, s)
+        assert check(s) == [], (skill, check(s))
+        s["answer"]["value"] = bad
+        assert check(s), f"{skill}: a wrong answer must fail the visual check"
+
     print("visuals: ok")
 
 

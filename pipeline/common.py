@@ -83,7 +83,7 @@ or "(x - 2 >= -1) & (x - 2 < 3)"}. Endpoints on the grid; markers = number of fi
 matchPairs: params {"left": ["$3x + 2x$", ...], "right": ["$3x + 3$", "$5x$", ...]} (2-6 each, the right \
 column shuffled). answer {"kind": "sequence", "value": "1,0,3,2"}: for each left item, the index of its \
 partner on the right. If every item is pure $math$, pairs are checked for equivalence; otherwise give \
-"sympy" as a list of true statements, one per pair.
+"sympy" as a value for every item: "[[left values], [right values in the order shown]]".
 
 fillBlanks: params {"template": "$3(x + 4) =$ [] $x \\\\, +$ []", "tokens": ["$3$", "$4$", "$12$", "$7$"]} \
 ([] marks a blank, never inside $...$; include at least one spare token). answer {"kind": "sequence", \

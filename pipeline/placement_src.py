@@ -166,6 +166,26 @@ def build() -> list[dict]:
     item("solve-by-factoring", 5).num("Solve $x^2 - 3x - 28 = 0$. What is the positive solution?", 7, "solve(x**2 - 3*x - 28, x)[1]",
         [(4, "Check the signs."), (-4, "That is the negative one.")], [], "")
 
+    # --- Algebra 2: functions, quadratics ---
+    item("function-notation", 5).num("$f(x) = 2x^2 - 5$. Find $f(-3)$.", 13, "2*(-3)**2 - 5",
+        [(-23, "$(-3)^2$ is positive.")], [], "")
+    item("domain-range", 5).num("Which number is not in the domain of $f(x) = \\frac{7}{x + 4}$?", -4, "solve(Eq(x + 4, 0), x)",
+        [(4, "Check the sign.")], [], "")
+    item("function-shifts", 5).expr("The graph of $y = x^2$ moves right $4$ and down $1$. What is its new equation? $y = $ ?", "(x - 4)**2 - 1", "(x - (4))**2 - 1",
+        [("(x + 4)**2 - 1", "Right means subtract inside.")], [], "")
+    item("inverse-functions", 5).expr("$f(x) = 3x - 6$. Find $f^{-1}(x)$.", "(x + 6)/3", "solve(Eq(x, 3*y - 6), y)",
+        [("x/3 + 6", "Divide everything by $3$.")], [], "")
+    item("parabolas", 5).num("What is the $x$-value of the vertex of $y = x^2 - 10x + 7$?", 5, "-(-10)/(2*1)",
+        [(-5, "Check the sign."), (10, "Divide by $2$.")], [], "")
+    item("vertex-form", 5).num("What is the smallest value of $y = (x - 6)^2 + 3$?", 3, "(6 - 6)**2 + 3",
+        [(6, "That is where it happens.")], [], "")
+    item("solve-by-square-roots", 5).num("Solve $(x + 2)^2 = 49$. What is the positive solution?", 5, "solve(Eq((x + 2)**2, 49), x)[1]",
+        [(7, "Subtract the $2$."), (-9, "That is the negative one.")], [], "")
+    item("completing-the-square", 5).num("What number completes the square? $x^2 - 12x + {?}$", 36, "(-12/2)**2",
+        [(144, "Halve it first."), (-6, "Square it.")], [], "")
+    item("quadratic-formula", 5).num("Solve $2x^2 + 5x - 3 = 0$. What is the positive solution?", "1/2", "solve(2*x**2 + 5*x - 3, x)[1]",
+        [(-3, "That is the negative one.")], [], "")
+
     problems = []
     for skill, difficulty, L in ITEMS:
         step = L.steps[0]

@@ -246,9 +246,9 @@ function AlgebraSteps({ p, frame }: { p: Kind<"algebraSteps">; frame: number }) 
  */
 function PolyArea({ p, frame, compact }: { p: Kind<"polyArea">; frame: number; compact: boolean }) {
   const factor = p.mode === "factor";
-  const adding = !factor && frame > p.rows.length;
-  const sides = !factor || frame >= 2;
-  const side = (tex: string, key: string, tone: string) => (
+  const complete = p.mode === "complete"; // a square with its last corner missing
+  const adding = p.mode === "multiply" && frame > p.rows.length;
+  const side = (tex: string, key: string, tone: string, sides: boolean) => (
     <div key={key} className={`grid place-items-center text-[18px] ${tone}`}>
       {sides ? <MathText text={`$${tex}$`} inline /> : <span className="font-round font-bold text-ink-soft">?</span>}
     </div>
@@ -258,17 +258,17 @@ function PolyArea({ p, frame, compact }: { p: Kind<"polyArea">; frame: number; c
       className="mx-auto grid max-w-[300px] gap-1.5"
       style={{ gridTemplateColumns: `44px repeat(${p.cols.length}, minmax(0, 1fr))`, gridTemplateRows: compact ? `24px repeat(${p.rows.length}, 38px)` : `28px repeat(${p.rows.length}, 48px)` }}
       role="img"
-      aria-label={factor ? "Factoring box" : "Multiplication box"}
+      aria-label={complete ? "Square with a missing corner" : factor ? "Factoring box" : "Multiplication box"}
       data-testid="poly-area"
     >
       <div />
-      {p.cols.map((c, j) => side(c, `c${j}`, "text-accent"))}
+      {p.cols.map((c, j) => side(c, `c${j}`, "text-accent", complete ? j === 0 || frame >= 1 : !factor || frame >= 2))}
       {p.rows.map((r, i) => [
-        side(r, `r${i}`, "text-good"),
+        side(r, `r${i}`, "text-good", complete ? i === 0 || frame >= 1 : !factor || frame >= 2),
         ...p.cols.map((_, j) => {
           const middle = i !== j;
-          const shown = factor ? !middle || frame >= 1 : frame > i;
-          const hot = factor ? (frame === 1 ? middle : false) : adding || frame === i + 1;
+          const shown = complete ? frame >= i + j : factor ? !middle || frame >= 1 : frame > i;
+          const hot = complete ? frame > 0 && frame === i + j : factor ? (frame === 1 ? middle : false) : adding || frame === i + 1;
           return (
             <div
               key={`${i}-${j}`}

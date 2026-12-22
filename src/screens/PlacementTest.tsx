@@ -131,7 +131,7 @@ function Intro({ ready, onStart, onExit }: { ready: boolean; onStart: () => void
         <Logo size={56} />
         <h1 className="mt-6 font-round text-[30px] font-bold leading-tight">Find your level</h1>
         <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
-          About 5 to 20 questions, from integers up to factoring. Each answer tells the test which skills to check next, so
+          About 5 to 24 questions, from integers up to quadratics. Each answer tells the test which skills to check next, so
           questions jump around in difficulty.
         </p>
         <ul className="mt-5 space-y-2 text-[16px]">

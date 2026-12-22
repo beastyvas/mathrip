@@ -2,6 +2,8 @@ import { type CardinalDirection, Coordinates, Line, Mafs, Plot, Point, Polygon, 
 import "mafs/core.css";
 import { MathText } from "../components/MathText";
 import type { Visual } from "../content/types";
+import { evaluate } from "../graders/mathjson";
+import { parseSympy } from "../graders/sympyParse";
 import { num } from "./frames";
 
 type P = Extract<Visual, { kind: "graph" }>["params"];
@@ -25,7 +27,10 @@ export default function Graph({ p, frame, compact = false }: { p: P; frame: numb
   // Numbers on the axes, but not at the very edges where they'd be clipped.
   const label = (lo: number, hi: number) => (n: number) => (n === 0 || n <= lo || n >= hi ? "" : fmt(n));
   const lines = p.lines.map((l, i) => ({ ...l, id: `l${i}`, color: COLORS[i % COLORS.length] ?? COLORS[0] }));
+  const curves = (p.curves ?? []).map((c, i) => ({ ...c, id: `c${i}`, color: c.dashed ? "var(--color-ink-soft)" : COLORS[0]! }));
   const visibleLines = lines.filter((l) => show.has(l.id));
+  const visibleCurves = curves.filter((c) => show.has(c.id));
+  const legend = [...visibleCurves.filter((c) => !c.reveal || frame >= p.frames.length - 1), ...visibleLines];
   const [x0, x1] = p.view.x;
   const [y0, y1] = p.view.y;
   // Labels go above a point (below it near the top), and inwards near the sides.
@@ -95,6 +100,12 @@ export default function Graph({ p, frame, compact = false }: { p: P; frame: numb
           return <Plot.OfX key={l.id} y={(x) => m * x + b} color={l.color} weight={3} style={l.dashed ? "dashed" : "solid"} />;
         })}
 
+        {visibleCurves.map((c) => {
+          const rule = parseSympy(c.expr);
+          const domain: [number, number] = [c.from === null ? p.view.x[0] : num(c.from), c.to === null ? p.view.x[1] : num(c.to)];
+          return <Plot.OfX key={c.id} y={(x) => evaluate(rule, { x })} domain={domain} color={c.color} weight={3} style={c.dashed ? "dashed" : "solid"} />;
+        })}
+
         {p.points.map((pt, i) => {
           const id = `p${i}`;
           if (!show.has(id)) return null;
@@ -111,9 +122,9 @@ export default function Graph({ p, frame, compact = false }: { p: P; frame: numb
           );
         })}
       </Mafs>
-      {visibleLines.length > 0 && (
+      {legend.length > 0 && (
         <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 px-1 text-[15px]" data-testid="graph-legend">
-          {visibleLines.map((l) => (
+          {legend.map((l) => (
             <span key={l.id} className="flex items-center gap-1.5">
               <span className="inline-block h-[3px] w-4 rounded-full" style={{ background: l.color }} />
               <MathText text={`$${l.tex}$`} />
