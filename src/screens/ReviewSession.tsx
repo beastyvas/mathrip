@@ -194,7 +194,7 @@ function Session({ mode, plan: initial, onExit }: { mode: ReviewMode; plan: Plan
               <div ref={shakeScope}>
                 <StepView step={step} value={value} onChange={setValue} result={result} />
               </div>
-              <Hints hints={step.hints} shown={hintsShown} onMore={() => setHintsShown(hintsShown + 1)} locked={!!result} />
+              <Hints step={step} value={value} shown={hintsShown} onMore={() => setHintsShown((n) => n + 1)} locked={!!result} />
             </motion.div>
           </AnimatePresence>
         </div>

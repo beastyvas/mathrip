@@ -40,6 +40,18 @@ Interactive steps (`graphPlot` place points / drag a line, `sliderExplore`, `num
 
 Problem reports: the flag on every step saves `{stepId, skillId, where, prompt, note, at}` on the phone. Profile → Export reports gives `axiom-reports-YYYY-MM-DD.json`; the `stepId` matches the step `id` in `content/*.json` (or the problem `id` in `content/problems/*.json` for review and placement), so find it in the matching `pipeline/lessons_src` file, fix it, and re-verify.
 
+## Smarter hints (`/api/hint`)
+
+When a step's built-in hints run out, "Ask for a smarter hint" sends the step and your answer to a Vercel function (`api/hint.ts`, logic in `server/hint.ts`), which asks Claude for one Socratic hint. It never grades anything, and hints are cached on the phone by step and answer.
+
+Set these in Vercel (Project > Settings > Environment Variables), then redeploy:
+
+- `ANTHROPIC_API_KEY`: a key from the Anthropic Console. Set a monthly spend limit there too; that is the hard stop.
+- `HINT_PASSCODE`: any passcode you make up. Enter the same one in the app under Profile > Smarter hints.
+- `HINT_MONTHLY_CAP_USD` (optional, default 1): the phone totals each month's cost and stops asking at this amount. The function counts too, but its counter and rate limits (8 a minute, 150 a day) reset when Vercel restarts it.
+
+`npm run dev` doesn't serve the function, so hints say they're unavailable locally.
+
 ## Deploy
 
 Vercel builds every push (`vercel.json`). On the iPhone: open the site in Safari, then Share > Add to Home Screen.

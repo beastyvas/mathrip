@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import type { GradeResult } from "../graders";
-import type { Visual } from "../content/types";
+import type { Step, Visual } from "../content/types";
 import { Walkthrough } from "../visuals/Visual";
 import { MathText } from "./MathText";
+import { SmartHint } from "./SmartHint";
 
 /** Hints revealed one at a time, with a button for the next one. */
-export function Hints({ hints, shown, onMore, locked }: { hints: string[]; shown: number; onMore: () => void; locked: boolean }) {
-  if (hints.length === 0) return null;
+export function Hints({ step, value, shown, onMore, locked }: { step: Step; value: unknown; shown: number; onMore: () => void; locked: boolean }) {
+  const hints = step.hints;
   return (
     <div className="mt-5 space-y-2">
       {hints.slice(0, shown).map((h, i) => (
@@ -24,6 +25,7 @@ export function Hints({ hints, shown, onMore, locked }: { hints: string[]; shown
           {shown === 0 ? "Hint" : "Another hint"}
         </button>
       )}
+      {shown >= hints.length && <SmartHint step={step} value={value} level={shown + 1} locked={locked} onUsed={onMore} />}
     </div>
   );
 }

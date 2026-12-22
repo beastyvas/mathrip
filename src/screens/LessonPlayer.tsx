@@ -59,6 +59,8 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
   const [value, setValue] = useState<unknown>(null);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [misses, setMisses] = useState(0);
+  /** The last wrong answer, so a smarter hint can talk about it after a pick is cleared. */
+  const [lastMiss, setLastMiss] = useState<unknown>(null);
   const [hintsShown, setHintsShown] = useState(0);
   const [showWhy, setShowWhy] = useState(false);
   const outcomes = useRef<StepOutcome[]>([]);
@@ -82,6 +84,7 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
     const nextMisses = r.correct ? misses : misses + 1;
     setResult(r);
     setMisses(nextMisses);
+    if (!r.correct) setLastMiss(value);
     if (r.correct) sounds.correct();
     else {
       sounds.incorrect();
@@ -125,6 +128,7 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
     setValue(null);
     setResult(null);
     setMisses(0);
+    setLastMiss(null);
     setHintsShown(0);
     setShowWhy(false);
     stepStartedAt.current = Date.now();
@@ -154,7 +158,7 @@ function Player({ lesson, onExit, onDone }: { lesson: Lesson; onExit: () => void
               <StepView step={step} value={value} onChange={setValue} result={result} />
             </div>
 
-            {gradable && <Hints hints={step.hints} shown={hintsShown} onMore={() => setHintsShown(hintsShown + 1)} locked={finished} />}
+            {gradable && <Hints step={step} value={value ?? lastMiss} shown={hintsShown} onMore={() => setHintsShown((n) => n + 1)} locked={finished} />}
           </motion.div>
         </AnimatePresence>
       </div>

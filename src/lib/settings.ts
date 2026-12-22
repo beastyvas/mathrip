@@ -7,12 +7,14 @@ export interface Settings {
   theme: Theme;
   /** Problems to solve each day. */
   dailyGoal: number;
+  /** Unlocks /api/hint. Stays on this device: backups don't include settings. */
+  hintPasscode: string;
 }
 
 export const GOALS = [5, 10, 20, 40] as const;
 
 const KEY = "axiom.settings";
-const DEFAULTS: Settings = { muted: false, theme: "system", dailyGoal: 10 };
+const DEFAULTS: Settings = { muted: false, theme: "system", dailyGoal: 10, hintPasscode: "" };
 const listeners = new Set<() => void>();
 let current: Settings = load();
 

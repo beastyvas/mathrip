@@ -80,6 +80,21 @@ export function Profile({ onOpenPlacement }: { onOpenPlacement: () => void }) {
         ))}
       </div>
 
+      <h2 className="mt-8 font-round text-[20px] font-semibold">Smarter hints</h2>
+      <p className="mt-1 text-[15px] text-ink-soft">
+        When the built-in hints run out, get one about your own answer. Needs a connection and your passcode.
+      </p>
+      <input
+        type="password"
+        data-testid="hint-passcode"
+        aria-label="Hint passcode"
+        placeholder="Passcode"
+        autoComplete="off"
+        value={settings.hintPasscode}
+        onChange={(e) => updateSettings({ hintPasscode: e.target.value.trim() })}
+        className="mt-3 min-h-[56px] w-full rounded-3xl bg-sheet px-5 text-[17px] ring-1 ring-grid placeholder:text-ink-soft focus:outline-none focus:ring-2 focus:ring-accent"
+      />
+
       <h2 className="mt-8 font-round text-[20px] font-semibold">Placement</h2>
       <p className="mt-1 text-[15px] text-ink-soft">
         {placement
