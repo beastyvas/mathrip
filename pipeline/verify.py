@@ -95,6 +95,7 @@ def strip_math(text: str) -> str:
     t = t.replace("\\cdot", "*").replace("\\times", "*").replace("\\div", "/")
     t = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", t)
     t = t.replace("{", "(").replace("}", ")").replace("\\left", "").replace("\\right", "")
+    t = re.sub(r"(?<![a-zA-Z])([xy])\s*\(", r"\1*(", t)  # x(x + 3) is a product, not a function call
     if "=" in t:  # "x = 4" -> "4"
         lhs, rhs = t.rsplit("=", 1)
         if re.fullmatch(r"\s*[a-zA-Z]\s*", lhs):
@@ -313,6 +314,10 @@ def attach_visual(step: dict, skill_id: str, res: Result) -> None:
         for line in v["params"]["lines"]:
             res.katex.append((f"{step['id']}.visual", line["tex"], False))
             res.katex += [(f"{step['id']}.visual", tex, disp) for tex, disp in math_segments(line["note"])]
+    if v and v["kind"] == "polyArea":
+        p = v["params"]
+        res.katex += [(f"{step['id']}.visual", t, False) for t in p["rows"] + p["cols"] + sum(p["cells"], [])]
+        res.katex += [(f"{step['id']}.visual", tex, disp) for n in p["notes"] for tex, disp in math_segments(n)]
     if v and v["kind"] == "graph":
         for f in v["params"]["frames"]:
             res.katex += [(f"{step['id']}.visual", tex, disp) for tex, disp in math_segments(f["note"])]
@@ -353,10 +358,9 @@ def run_katex(results: list[Result]) -> None:
 def build_course(skills: dict, verified_ids: set[str], review_ids: set[str] | None = None) -> dict:
     review_ids = review_ids or set()
     return {
-        "id": skills["course"]["id"],
-        "title": skills["course"]["title"],
+        "courses": skills["courses"],
         "units": [
-            {"id": u["id"], "title": u["title"], "skills": u["skills"]}
+            {"id": u["id"], "course": u["course"], "title": u["title"], "skills": u["skills"]}
             for u in skills["units"]
         ],
         "skills": [

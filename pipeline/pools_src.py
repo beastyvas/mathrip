@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from authoring import Lesson  # noqa: E402
 from common import PROBLEMS, write_json  # noqa: E402
+from pools_a2 import GENERATORS_A2  # noqa: E402
 from pools_more import GENERATORS_MORE  # noqa: E402
 
 PER_LEVEL = 4
@@ -114,7 +115,8 @@ class Pool:
             return False
         self.seen.add((skill, prompt))
         key = sympy.sympify(value)
-        value = str(key)  # tidy "(12)*x + (6)" -> "12*x + 6"
+        if form not in ("factored", "positive"):  # SymPy would rewrite 3*(x + 2) as 3*x + 6
+            value = str(key)  # tidy "(12)*x + (6)" -> "12*x + 6"
         dedup = {}
         for w, fb in wrong:
             wv = sympy.sympify(w)
@@ -332,7 +334,7 @@ def decimals(p: Pool, r: random.Random, level: int) -> bool:
                  f"${pct}\\%$ of ${price}$ is ${dec(price * F(pct, 100))}$, so the price is ${price} - {dec(price * F(pct, 100))} = {dec(v)}$.")
 
 
-GENERATORS = [int_add, int_mul, ooo, fractions, decimals, *GENERATORS_MORE]
+GENERATORS = [int_add, int_mul, ooo, fractions, decimals, *GENERATORS_MORE, *GENERATORS_A2]
 
 
 def build() -> list[dict]:

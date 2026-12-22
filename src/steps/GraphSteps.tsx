@@ -113,6 +113,7 @@ export function GraphPlotStep({ step, value, onChange, result }: StepProps<Graph
           <Plot.OfX key={i} y={(x) => evaluate(r.f, { x })} color="var(--color-ink-soft)" style="dashed" />
         ))}
         {refs.map((r, i) => {
+          if (r.tex.includes("^")) return null; // the question names the curve; a label would sit on the axis numbers
           const at = labelSpot((x) => evaluate(r.f, { x }), p.view, i);
           return at ? (
             <Text key={`l${i}`} x={at[0]} y={at[1]} attach={i % 2 ? "ne" : "nw"} attachDistance={10} size={14}>

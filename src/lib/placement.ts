@@ -14,8 +14,8 @@ export interface PlacementState {
   answers: PlacementAnswer[];
 }
 
-/** Hard cap so the test stays around five minutes. */
-export const MAX_QUESTIONS = 16;
+/** Hard cap so the test stays under ten minutes. */
+export const MAX_QUESTIONS = 20;
 
 export function initPlacement(skills: Skill[]): PlacementState {
   return { status: Object.fromEntries(skills.map((s) => [s.id, "open" as const])), answers: [] };

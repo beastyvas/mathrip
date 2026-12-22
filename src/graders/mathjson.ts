@@ -107,7 +107,7 @@ const isSum = (j: MathJson) => Array.isArray(j) && (j[0] === "Add" || j[0] === "
 export function hasProductOfSum(j: MathJson): boolean {
   if (!Array.isArray(j)) return false;
   const [head, ...args] = j;
-  if ((head === "Multiply" || head === "Negate" || head === "Power") && args.some(isSum)) return true;
+  if ((head === "Multiply" || head === "Negate" || head === "Power" || head === "Square") && args.some(isSum)) return true;
   if (head === "Divide" && isSum(args[0]!)) return true;
   return args.some(hasProductOfSum);
 }
@@ -120,4 +120,38 @@ export function isTopLevelSum(j: MathJson): boolean {
 export function leafCount(j: MathJson): number {
   if (!Array.isArray(j)) return 1;
   return j.slice(1).reduce<number>((n, a) => n + leafCount(a), 0);
+}
+
+/** Terms of a sum, however it is nested: x^2 + 3x + 2x has 3. */
+export function termCount(j: MathJson): number {
+  if (!Array.isArray(j)) return 1;
+  if (j[0] === "Add" || j[0] === "Subtract") return j.slice(1).reduce<number>((n, a) => n + termCount(a), 0);
+  return j[0] === "Negate" ? termCount(j[1]!) : 1;
+}
+
+/** Factors of a product: how many hold a variable (x^2 counts twice), and the size of the number in front. */
+export function factorCount(j: MathJson): { withVariable: number; number: number } {
+  if (Array.isArray(j)) {
+    const [head, a, b] = j as [string, MathJson, MathJson];
+    if (head === "Negate") return factorCount(a);
+    if (head === "Multiply") {
+      return j.slice(1).map((f) => factorCount(f as MathJson)).reduce((s, f) => ({ withVariable: s.withVariable + f.withVariable, number: s.number * f.number }));
+    }
+    const power = head === "Square" ? 2 : head === "Power" && typeof b === "number" && Number.isInteger(b) && b > 0 ? b : null;
+    if (power !== null) {
+      const base = factorCount(a);
+      return { withVariable: base.withVariable * power, number: base.number ** power };
+    }
+  }
+  if (variables(j).size === 0) {
+    const v = Math.abs(evaluate(j, {}));
+    return { withVariable: 0, number: Number.isFinite(v) ? v : 1 };
+  }
+  return { withVariable: 1, number: 1 };
+}
+
+export function hasNegativeExponent(j: MathJson): boolean {
+  if (!Array.isArray(j)) return false;
+  if (j[0] === "Power" && variables(j[2]!).size === 0 && evaluate(j[2]!, {}) < 0) return true;
+  return j.slice(1).some((a) => hasNegativeExponent(a as MathJson));
 }

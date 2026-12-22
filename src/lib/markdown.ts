@@ -13,40 +13,34 @@ export type Block =
   | { t: "ol"; items: Inline[][] };
 
 const ESC = "\u0000";
+const MARK = "\u0001";
 
 /** Split text into inline math and the rest. `\$` is a literal dollar sign. */
 export function parseInline(src: string): Inline[] {
-  const s = src.replace(/\\\$/g, ESC);
-  const out: Inline[] = [];
-  const re = /\$([^$]+?)\$/g;
-  let last = 0;
-  for (let m = re.exec(s); m; m = re.exec(s)) {
-    if (m.index > last) out.push(...parseEmphasis(s.slice(last, m.index)));
-    out.push({ t: "math", v: m[1]!.replaceAll(ESC, "\\$") });
-    last = re.lastIndex;
-  }
-  if (last < s.length) out.push(...parseEmphasis(s.slice(last)));
-  return out.map(restoreDollar);
-}
-
-function restoreDollar(n: Inline): Inline {
-  if (n.t === "text") return { t: "text", v: n.v.replaceAll(ESC, "$") };
-  if (n.t === "bold" || n.t === "italic") return { t: n.t, v: n.v.map(restoreDollar) };
-  return n;
-}
-
-function parseEmphasis(s: string): Inline[] {
+  // Math is swapped for a marker first, so **bold** and *italic* can wrap around it.
+  const math: string[] = [];
+  const s = src.replace(/\\\$/g, ESC).replace(/\$([^$]+?)\$/g, (_, tex: string) => {
+    math.push(tex.replaceAll(ESC, "\\$"));
+    return `${MARK}${math.length - 1}${MARK}`;
+  });
   const out: Inline[] = [];
   const re = /\*\*(.+?)\*\*|\*(.+?)\*/g;
   let last = 0;
   for (let m = re.exec(s); m; m = re.exec(s)) {
-    if (m.index > last) out.push({ t: "text", v: s.slice(last, m.index) });
-    if (m[1] !== undefined) out.push({ t: "bold", v: [{ t: "text", v: m[1] }] });
-    else out.push({ t: "italic", v: [{ t: "text", v: m[2]! }] });
+    out.push(...splitMath(s.slice(last, m.index), math));
+    out.push(m[1] !== undefined ? { t: "bold", v: splitMath(m[1], math) } : { t: "italic", v: splitMath(m[2]!, math) });
     last = re.lastIndex;
   }
-  if (last < s.length) out.push({ t: "text", v: s.slice(last) });
+  out.push(...splitMath(s.slice(last), math));
   return out;
+}
+
+/** Plain text with math markers -> text and math nodes. */
+function splitMath(s: string, math: string[]): Inline[] {
+  return s
+    .split(MARK)
+    .map((part, i): Inline => (i % 2 ? { t: "math", v: math[Number(part)]! } : { t: "text", v: part.replaceAll(ESC, "$") }))
+    .filter((n) => n.t !== "text" || n.v !== "");
 }
 
 export function parseBlocks(src: string): Block[] {

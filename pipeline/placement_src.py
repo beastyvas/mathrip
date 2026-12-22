@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from authoring import Lesson  # noqa: E402
-from common import PROBLEMS, load_skills, write_json  # noqa: E402
+from common import CONTENT, PROBLEMS, load_skills, write_json  # noqa: E402
 
 ITEMS: list[tuple[str, int, object]] = []
 
@@ -142,6 +142,30 @@ def build() -> list[dict]:
         7, "solve(Eq(8*a + 5*(10 - a), 71), a)",
         [(3, "That is the number of child tickets.")], [], "")
 
+    # --- Algebra 2: exponents, polynomials, factoring ---
+    item("multiply-divide-powers", 4).expr("Simplify $3x^2 \\cdot 4x^5$.", "12*x**7", "3*x**2*4*x**5",
+        [("12*x**10", "The exponents add.")], [], "", form="simplified")
+    item("powers-of-powers", 4).expr("Simplify $(2x^3)^4$.", "16*x**12", "(2*x**3)**4",
+        [("2*x**12", "The $2$ gets the power too.")], [], "", form="simplified")
+    item("negative-exponents", 4).num("What is $4^{-2}$? Enter a fraction.", "1/16", "4**(-2)",
+        [(-16, "A negative exponent means divide.")], [], "")
+    item("add-subtract-polynomials", 4).expr("Subtract: $(4x^2 + x) - (x^2 - 6x)$.", "3*x**2 + 7*x", "(4*x**2 + x) - (x**2 - 6*x)",
+        [("3*x**2 - 5*x", "Both signs flip.")], [], "", form="expanded")
+    item("multiply-polynomials", 5).expr("Expand $(x + 6)(x - 2)$.", "x**2 + 4*x - 12", "(x + 6)*(x - 2)",
+        [("x**2 - 12", "The middle terms count too.")], [], "", form="expanded")
+    item("special-products", 5).expr("Expand $(x - 7)^2$.", "x**2 - 14*x + 49", "(x - 7)**2",
+        [("x**2 + 49", "The middle terms count too.")], [], "", form="expanded")
+    item("factor-gcf", 5).expr("Factor $8x^2 + 12x$ completely.", "4*x*(2*x + 3)", "8*x**2 + 12*x",
+        [("4*x*(2*x + 12)", "Divide the $12$ too.")], [], "", form="factored")
+    item("factor-trinomials", 5).expr("Factor $x^2 + 3x - 18$.", "(x + 6)*(x - 3)", "x**2 + 3*x - 18",
+        [("(x - 6)*(x + 3)", "Check the signs.")], [], "", form="factored")
+    item("difference-of-squares", 5).expr("Factor $9x^2 - 16$.", "(3*x + 4)*(3*x - 4)", "9*x**2 - 16",
+        [("(3*x - 4)**2", "One plus, one minus.")], [], "", form="factored")
+    item("factor-leading-coefficient", 5).expr("Factor $2x^2 + 11x + 5$.", "(2*x + 1)*(x + 5)", "2*x**2 + 11*x + 5",
+        [("(2*x + 5)*(x + 1)", "Check the middle term.")], [], "", form="factored")
+    item("solve-by-factoring", 5).num("Solve $x^2 - 3x - 28 = 0$. What is the positive solution?", 7, "solve(x**2 - 3*x - 28, x)[1]",
+        [(4, "Check the signs."), (-4, "That is the negative one.")], [], "")
+
     problems = []
     for skill, difficulty, L in ITEMS:
         step = L.steps[0]
@@ -153,7 +177,7 @@ def build() -> list[dict]:
 
 if __name__ == "__main__":
     problems = build()
-    known = set(load_skills()["by_id"])
+    known = {sid for sid in load_skills()["by_id"] if (CONTENT / f"{sid}.json").exists()}
     missing = known - {p["skillId"] for p in problems}
     if missing:
         sys.exit(f"no placement item for: {sorted(missing)}")

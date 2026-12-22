@@ -1,0 +1,598 @@
+{
+  "skillId": "solve-by-factoring",
+  "title": "When is it zero?",
+  "objective": "Solve quadratic equations by factoring and setting each factor to zero.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "solve-by-factoring-s01",
+      "choices": [
+        {
+          "text": "At least one of them is $0$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "Both are $0$",
+          "isCorrect": false,
+          "feedback": "$5 \\cdot 0 = 0$, so only one has to be."
+        },
+        {
+          "text": "They're opposites",
+          "isCorrect": false,
+          "feedback": "$3 \\cdot (-3) = -9$."
+        },
+        {
+          "text": "Nothing",
+          "isCorrect": false,
+          "feedback": "Try to make $0$ without using $0$. You can't."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Try some: $5 \\cdot 0$, $0 \\cdot 8$.",
+        "Can you get $0$ without a $0$?"
+      ],
+      "explanation": "The only way to multiply to $0$ is to have a $0$ in there.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Two secret numbers multiply to $0$. What do you know for sure?"
+    },
+    {
+      "id": "solve-by-factoring-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "That's the whole method. If $(x - 3)(x + 2) = 0$, then one bracket **is** $0$:\n\n$$x - 3 = 0 \\;\\text{ or }\\; x + 2 = 0$$\n\nso $x = 3$ or $x = -2$. **Two answers**, and both work. It only works when the other side is $0$."
+    },
+    {
+      "id": "solve-by-factoring-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-4",
+          "feedback": "$x - 4 = 0$ when $x = 4$."
+        },
+        {
+          "value": "-1",
+          "feedback": "That's the smaller one."
+        },
+        {
+          "value": "1",
+          "feedback": "$x + 1 = 0$ gives $x = -1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Set each bracket to $0$.",
+        "$x - 4 = 0$ or $x + 1 = 0$."
+      ],
+      "explanation": "$x = 4$ or $x = -1$. The larger is $4$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "solve((x - 4)*(x + 1), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $(x - 4)(x + 1) = 0$. What is the **larger** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "\\left(x - 4\\right) \\left(x + 1\\right) = 0",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 - 3*x - 4"
+              ]
+            },
+            {
+              "tex": "x - 4 = 0 \\quad\\text{or}\\quad x + 1 = 0",
+              "note": "A product is $0$ only when one of its factors is $0$.",
+              "solves": [
+                "x - 4",
+                "x + 1"
+              ]
+            },
+            {
+              "tex": "x = 4 \\quad\\text{or}\\quad x = -1",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 4",
+                "x + 1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-factoring-s04",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right where it belongs.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Height $0$ means on the $x$-axis.",
+        "It factors as $(x + 1)(x - 3)$."
+      ],
+      "explanation": "It crosses at $x = -1$ and $x = 3$: the two solutions. A curve can hit the axis twice, which is why there are two answers.",
+      "widget": {
+        "kind": "graphPlot",
+        "params": "{\"mode\": \"points\", \"view\": {\"x\": [-4, 6], \"y\": [-5, 6]}, \"count\": 2, \"snap\": 1, \"lines\": [{\"sympy\": \"x**2 - 2*x - 3\", \"tex\": \"y = x^2 - 2x - 3\"}]}"
+      },
+      "answer": {
+        "kind": "point",
+        "value": "(-1, 0); (3, 0)",
+        "tolerance": null,
+        "sympy": "solve([y - (x**2 - 2*x - 3), y], [x, y])"
+      },
+      "type": "graphPlot",
+      "prompt": "The curve $y = x^2 - 2x - 3$ is drawn. The equation $x^2 - 2x - 3 = 0$ asks where its height is $0$. Tap **both** places it crosses the $x$-axis."
+    },
+    {
+      "id": "solve-by-factoring-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5",
+          "feedback": "$x + 5 = 0$ gives a negative."
+        },
+        {
+          "value": "-2",
+          "feedback": "That's the larger one: $-2$ is greater than $-5$."
+        },
+        {
+          "value": "2",
+          "feedback": "$x + 2 = 0$ gives $x = -2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Factor: multiply to $10$, add to $7$.",
+        "$(x + 2)(x + 5) = 0$."
+      ],
+      "explanation": "$(x + 2)(x + 5) = 0$, so $x = -2$ or $x = -5$. The smaller is $-5$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "-5",
+        "tolerance": null,
+        "sympy": "solve(x**2 + 7*x + 10, x)[0]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x^2 + 7x + 10 = 0$. What is the **smaller** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} + 7 x + 10 = 0",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 + 7*x + 10"
+              ]
+            },
+            {
+              "tex": "\\left(x + 2\\right) \\left(x + 5\\right) = 0",
+              "note": "Factor.",
+              "solves": [
+                "(x + 2)*(x + 5)"
+              ]
+            },
+            {
+              "tex": "x + 2 = 0 \\quad\\text{or}\\quad x + 5 = 0",
+              "note": "A product is $0$ only when one of its factors is $0$.",
+              "solves": [
+                "x + 2",
+                "x + 5"
+              ]
+            },
+            {
+              "tex": "x = -2 \\quad\\text{or}\\quad x = -5",
+              "note": "Solve each little equation. The question asks for the smaller one.",
+              "solves": [
+                "x + 2",
+                "x + 5"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-factoring-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3",
+          "feedback": "$x + 3 = 0$ gives $x = -3$. The positive one is from $x - 4$."
+        },
+        {
+          "value": "-3",
+          "feedback": "That's the negative one."
+        },
+        {
+          "value": "12",
+          "feedback": "Factor first: multiply to $-12$, add to $-1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(x - 4)(x + 3) = 0$.",
+        "$x - 4 = 0$."
+      ],
+      "explanation": "$x = 4$ or $x = -3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "solve(x**2 - x - 12, x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x^2 - x - 12 = 0$. What is the **positive** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} - x - 12 = 0",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 - x - 12"
+              ]
+            },
+            {
+              "tex": "\\left(x - 4\\right) \\left(x + 3\\right) = 0",
+              "note": "Factor.",
+              "solves": [
+                "(x - 4)*(x + 3)"
+              ]
+            },
+            {
+              "tex": "x - 4 = 0 \\quad\\text{or}\\quad x + 3 = 0",
+              "note": "A product is $0$ only when one of its factors is $0$.",
+              "solves": [
+                "x - 4",
+                "x + 3"
+              ]
+            },
+            {
+              "tex": "x = 4 \\quad\\text{or}\\quad x = -3",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 4",
+                "x + 3"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-factoring-s07",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "If the other side isn't $0$, **make it $0$ first**:\n\n$$\\begin{aligned}x^2 &= 5x \\\\ x^2 - 5x &= 0 \\\\ x(x - 5) &= 0\\end{aligned}$$\n\nso $x = 0$ or $x = 5$. Don't divide by $x$: you'd lose the answer $x = 0$."
+    },
+    {
+      "id": "solve-by-factoring-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-8",
+          "feedback": "$x - 8 = 0$ gives $+8$."
+        },
+        {
+          "value": "4",
+          "feedback": "Move everything over: $x^2 - 8x = 0$. Then factor out $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x^2 - 8x = 0$.",
+        "$x(x - 8) = 0$."
+      ],
+      "explanation": "$x(x - 8) = 0$, so $x = 0$ or $x = 8$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "8",
+        "tolerance": null,
+        "sympy": "solve(Eq(x**2, 8*x), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x^2 = 8x$. What is the solution that **isn't** $0$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} = 8 x",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 - 8*x"
+              ]
+            },
+            {
+              "tex": "x^{2} - 8 x = 0",
+              "note": "Move everything to one side so the other side is $0$.",
+              "solves": [
+                "x**2 - 8*x"
+              ]
+            },
+            {
+              "tex": "x \\left(x - 8\\right) = 0",
+              "note": "Factor.",
+              "solves": [
+                "x*(x - 8)"
+              ]
+            },
+            {
+              "tex": "x - 8 = 0 \\quad\\text{or}\\quad x = 0",
+              "note": "A product is $0$ only when one of its factors is $0$.",
+              "solves": [
+                "x - 8",
+                "x"
+              ]
+            },
+            {
+              "tex": "x = 8 \\quad\\text{or}\\quad x = 0",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 8",
+                "x"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-factoring-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "6",
+          "feedback": "$x + 6 = 0$ gives $-6$."
+        },
+        {
+          "value": "-6",
+          "feedback": "That's the negative one."
+        },
+        {
+          "value": "18",
+          "feedback": "Make one side $0$ first."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x^2 + 3x - 18 = 0$.",
+        "Multiply to $-18$, add to $3$: $6$ and $-3$."
+      ],
+      "explanation": "$(x + 6)(x - 3) = 0$, so $x = -6$ or $x = 3$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "3",
+        "tolerance": null,
+        "sympy": "solve(Eq(x**2 + 3*x, 18), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "Solve $x^2 + 3x = 18$. What is the **positive** solution?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} + 3 x = 18",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 + 3*x - 18"
+              ]
+            },
+            {
+              "tex": "x^{2} + 3 x - 18 = 0",
+              "note": "Move everything to one side so the other side is $0$.",
+              "solves": [
+                "x**2 + 3*x - 18"
+              ]
+            },
+            {
+              "tex": "\\left(x - 3\\right) \\left(x + 6\\right) = 0",
+              "note": "Factor.",
+              "solves": [
+                "(x - 3)*(x + 6)"
+              ]
+            },
+            {
+              "tex": "x - 3 = 0 \\quad\\text{or}\\quad x + 6 = 0",
+              "note": "A product is $0$ only when one of its factors is $0$.",
+              "solves": [
+                "x - 3",
+                "x + 6"
+              ]
+            },
+            {
+              "tex": "x = 3 \\quad\\text{or}\\quad x = -6",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 3",
+                "x + 6"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solve-by-factoring-s10",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Bang on.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "If it crosses at $-3$ and $2$, it factors as $(x + 3)(x - 2)$.",
+        "The middle is $-2x + 3x$."
+      ],
+      "explanation": "$(x + 3)(x - 2) = x^2 + x - 6$, so $b = 1$. Solutions and factors are the same information.",
+      "widget": {
+        "kind": "sliderExplore",
+        "params": "{\"f\": \"x**2 + b*x - 6\", \"tex\": \"y = x^2 + {b}x - 6\", \"view\": {\"x\": [-6, 6], \"y\": [-9, 7]}, \"targets\": [[-3, 0], [2, 0]], \"sliders\": [{\"name\": \"b\", \"min\": -5, \"max\": 5, \"step\": 1, \"start\": -2}]}"
+      },
+      "answer": {
+        "kind": "set",
+        "value": "b=1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "sliderExplore",
+      "prompt": "Slide $b$ until the curve $y = x^2 + bx - 6$ crosses the axis at **both** rings, $x = -3$ and $x = 2$."
+    },
+    {
+      "id": "solve-by-factoring-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "8",
+          "feedback": "That's the length."
+        },
+        {
+          "value": "-8",
+          "feedback": "A width can't be negative."
+        },
+        {
+          "value": "40",
+          "feedback": "Expand first and make one side $0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x^2 + 3x - 40 = 0$.",
+        "Multiply to $-40$, add to $3$: $8$ and $-5$."
+      ],
+      "explanation": "$(x + 8)(x - 5) = 0$, so $x = 5$ or $x = -8$. A width can't be negative, so it's $5$ m by $8$ m.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "5",
+        "tolerance": null,
+        "sympy": "solve(Eq(x*(x + 3), 40), x)[1]"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A garden is $3$ m longer than it is wide, and its area is $40$ m². So $x(x + 3) = 40$. How wide is it, in metres?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x \\left(x + 3\\right) = 40",
+              "note": "Start with the equation.",
+              "solves": [
+                "x**2 + 3*x - 40"
+              ]
+            },
+            {
+              "tex": "x^{2} + 3 x - 40 = 0",
+              "note": "Move everything to one side so the other side is $0$.",
+              "solves": [
+                "x**2 + 3*x - 40"
+              ]
+            },
+            {
+              "tex": "\\left(x - 5\\right) \\left(x + 8\\right) = 0",
+              "note": "Factor.",
+              "solves": [
+                "(x - 5)*(x + 8)"
+              ]
+            },
+            {
+              "tex": "x - 5 = 0 \\quad\\text{or}\\quad x + 8 = 0",
+              "note": "A product is $0$ only when one of its factors is $0$.",
+              "solves": [
+                "x - 5",
+                "x + 8"
+              ]
+            },
+            {
+              "tex": "x = 5 \\quad\\text{or}\\quad x = -8",
+              "note": "Solve each little equation. The question asks for the larger one.",
+              "solves": [
+                "x - 5",
+                "x + 8"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "verified": true
+}

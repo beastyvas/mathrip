@@ -1,0 +1,528 @@
+{
+  "skillId": "factor-gcf",
+  "title": "Pull it out front",
+  "objective": "Undo the distributive property by pulling out the biggest shared factor.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "factor-gcf-s01",
+      "choices": [
+        {
+          "text": "$6$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$3$",
+          "isCorrect": false,
+          "feedback": "That works, but you can make more bags."
+        },
+        {
+          "text": "$12$",
+          "isCorrect": false,
+          "feedback": "$18$ pencils don't split evenly into $12$ bags."
+        },
+        {
+          "text": "$2$",
+          "isCorrect": false,
+          "feedback": "That works, but you can make more bags."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The number of bags has to divide both $12$ and $18$.",
+        "Try $6$: $12 = 6 \\cdot 2$ and $18 = 6 \\cdot 3$."
+      ],
+      "explanation": "$6$ is the greatest common factor: $6$ bags, each with $2$ pens and $3$ pencils. So $12 + 18 = 6(2 + 3)$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "You're packing $12$ pens and $18$ pencils into identical bags with nothing left over. What's the most bags you can make?"
+    },
+    {
+      "id": "factor-gcf-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Factoring** is multiplying in reverse: start with the answer and find what was multiplied.\n\n$$\\begin{aligned}12x + 18 &= 6 \\cdot 2x + 6 \\cdot 3 \\\\ &= 6(2x + 3)\\end{aligned}$$\n\nFirst move, every time: pull out the **greatest common factor**. Multiply back to check."
+    },
+    {
+      "id": "factor-gcf-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5*(x + 20)",
+          "feedback": "Divide the $20$ by $5$ as well."
+        },
+        {
+          "value": "5*(x + 15)",
+          "feedback": "$20 \\div 5 = 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What number goes into both $5$ and $20$?",
+        "$5 \\cdot x$ and $5 \\cdot 4$."
+      ],
+      "explanation": "$5 \\cdot x + 5 \\cdot 4 = 5(x + 4)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*(x + 4)",
+        "tolerance": null,
+        "sympy": "5*x + 20"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $5x + 20$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5 x + 20",
+              "note": "Look at what every term shares.",
+              "expr": "5*x + 20"
+            },
+            {
+              "tex": "5 \\cdot x + 5 \\cdot 4",
+              "note": "The biggest thing that divides $5 x$ and $20$ is $5$. Split it off each term.",
+              "expr": "5*x + 20"
+            },
+            {
+              "tex": "5\\left(x + 4\\right)",
+              "note": "Write $5$ once in front and keep what's left in the brackets.",
+              "expr": "(5)*(x + 4)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factor-gcf-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "7*(2*x + 3)",
+          "feedback": "Keep the minus."
+        },
+        {
+          "value": "7*(2*x - 21)",
+          "feedback": "Divide the $21$ by $7$ too."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$14 = 7 \\cdot 2$ and $21 = 7 \\cdot 3$.",
+        "Pull the $7$ out front."
+      ],
+      "explanation": "$7 \\cdot 2x - 7 \\cdot 3 = 7(2x - 3)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "7*(2*x - 3)",
+        "tolerance": null,
+        "sympy": "14*x - 21"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $14x - 21$ completely.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "14 x - 21",
+              "note": "Look at what every term shares.",
+              "expr": "14*x - 21"
+            },
+            {
+              "tex": "7 \\cdot 2 x - 7 \\cdot 3",
+              "note": "The biggest thing that divides $14 x$ and $21$ is $7$. Split it off each term.",
+              "expr": "14*x - 21"
+            },
+            {
+              "tex": "7\\left(2 x - 3\\right)",
+              "note": "Write $7$ once in front and keep what's left in the brackets.",
+              "expr": "(7)*(2*x - 3)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factor-gcf-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Letters can be shared too. $x^2$ is $x \\cdot x$, so $x^2$ and $3x$ share one $x$:\n\n$$x^2 + 3x = x(x + 3)$$\n\nTake the **smallest power** that shows up in every term."
+    },
+    {
+      "id": "factor-gcf-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x*(x + 7)",
+          "feedback": "Keep the minus."
+        },
+        {
+          "value": "x*(x**2 - 7)",
+          "feedback": "One $x$ comes out of $x^2$, leaving just $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Both terms have at least one $x$.",
+        "$x \\cdot x - x \\cdot 7$."
+      ],
+      "explanation": "$x \\cdot x - x \\cdot 7 = x(x - 7)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x*(x - 7)",
+        "tolerance": null,
+        "sympy": "x**2 - 7*x"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 - 7x$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} - 7 x",
+              "note": "Look at what every term shares.",
+              "expr": "x**2 - 7*x"
+            },
+            {
+              "tex": "x \\cdot x - x \\cdot 7",
+              "note": "The biggest thing that divides $x^{2}$ and $7 x$ is $x$. Split it off each term.",
+              "expr": "x**2 - 7*x"
+            },
+            {
+              "tex": "x\\left(x - 7\\right)",
+              "note": "Write $x$ once in front and keep what's left in the brackets.",
+              "expr": "(x)*(x - 7)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factor-gcf-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x*(2*x + 9)",
+          "feedback": "Divide the $9$ by $3$ too."
+        },
+        {
+          "value": "3*x*(3*x + 2)",
+          "feedback": "$6x^2 = 3x \\cdot 2x$ and $9x = 3x \\cdot 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Numbers: what goes into $6$ and $9$?",
+        "Letters: both have one $x$. So pull out $3x$."
+      ],
+      "explanation": "$3x \\cdot 2x + 3x \\cdot 3 = 3x(2x + 3)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "3*x*(2*x + 3)",
+        "tolerance": null,
+        "sympy": "6*x**2 + 9*x"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $6x^2 + 9x$ completely.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "6 x^{2} + 9 x",
+              "note": "Look at what every term shares.",
+              "expr": "6*x**2 + 9*x"
+            },
+            {
+              "tex": "3 x \\cdot 2 x + 3 x \\cdot 3",
+              "note": "The biggest thing that divides $6 x^{2}$ and $9 x$ is $3 x$. Split it off each term.",
+              "expr": "6*x**2 + 9*x"
+            },
+            {
+              "tex": "3 x\\left(2 x + 3\\right)",
+              "note": "Write $3 x$ once in front and keep what's left in the brackets.",
+              "expr": "(3*x)*(2*x + 3)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factor-gcf-s08",
+      "choices": [
+        {
+          "text": "$4x^2$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$4x$",
+          "isCorrect": false,
+          "feedback": "Shared, but not the greatest: there's another $x$ in both."
+        },
+        {
+          "text": "$4$",
+          "isCorrect": false,
+          "feedback": "Shared, but both have $x$'s too."
+        },
+        {
+          "text": "$4x^3$",
+          "isCorrect": false,
+          "feedback": "$4x^2$ only has two $x$'s."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Both have a $4$.",
+        "Smallest power of $x$ that's in both: $x^2$."
+      ],
+      "explanation": "So $4x^3 - 4x^2 = 4x^2 \\cdot x - 4x^2 \\cdot 1 = 4x^2(x - 1)$. When a whole term comes out, it leaves a $1$ behind, not a $0$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "What is the **greatest** common factor of $4x^3$ and $4x^2$?"
+    },
+    {
+      "id": "factor-gcf-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5*x**2*(2*x)",
+          "feedback": "The second term leaves a $1$ behind."
+        },
+        {
+          "value": "5*x**2*(2*x + 5)",
+          "feedback": "$5x^2 \\div 5x^2 = 1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Shared: $5$ and $x^2$.",
+        "$10x^3 = 5x^2 \\cdot 2x$ and $5x^2 = 5x^2 \\cdot 1$."
+      ],
+      "explanation": "$5x^2(2x + 1)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*x**2*(2*x + 1)",
+        "tolerance": null,
+        "sympy": "10*x**3 + 5*x**2"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $10x^3 + 5x^2$ completely.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "10 x^{3} + 5 x^{2}",
+              "note": "Look at what every term shares.",
+              "expr": "10*x**3 + 5*x**2"
+            },
+            {
+              "tex": "5 x^{2} \\cdot 2 x + 5 x^{2} \\cdot 1",
+              "note": "The biggest thing that divides $10 x^{3}$ and $5 x^{2}$ is $5 x^{2}$. Split it off each term.",
+              "expr": "10*x**3 + 5*x**2"
+            },
+            {
+              "tex": "5 x^{2}\\left(2 x + 1\\right)",
+              "note": "Write $5 x^{2}$ once in front and keep what's left in the brackets.",
+              "expr": "(5*x**2)*(2*x + 1)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factor-gcf-s10",
+      "choices": [
+        {
+          "text": "Write that common factor in front of brackets",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "Find the biggest number that divides every term",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "Multiply back to check",
+          "isCorrect": false,
+          "feedback": ""
+        },
+        {
+          "text": "Find the smallest power of $x$ in every term",
+          "isCorrect": false,
+          "feedback": ""
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "That's the order.",
+        "incorrect": "Not yet."
+      },
+      "hints": [
+        "You need the common factor before you can write it.",
+        "Checking comes last."
+      ],
+      "explanation": "Number, letter, write it, check it.",
+      "widget": null,
+      "answer": {
+        "kind": "sequence",
+        "value": "1,3,0,2",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "orderSteps",
+      "prompt": "Put the steps for factoring in order."
+    },
+    {
+      "id": "factor-gcf-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "5*x*(4 + x)",
+          "feedback": "Keep the minus."
+        },
+        {
+          "value": "5*(4*x - x)",
+          "feedback": "$5x^2 = 5x \\cdot x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Shared: $5$ and one $x$.",
+        "$5x \\cdot 4 - 5x \\cdot x$."
+      ],
+      "explanation": "$5x(4 - x)$. That form shows it's on the ground at $x = 0$ and $x = 4$. You'll use that soon.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "5*x*(4 - x)",
+        "tolerance": null,
+        "sympy": "20*x - 5*x**2"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A ball's height after $x$ seconds is $20x - 5x^2$ metres. Factor it.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "- 5 x^{2} + 20 x",
+              "note": "Look at what every term shares.",
+              "expr": "-5*x**2 + 20*x"
+            },
+            {
+              "tex": "5 x \\cdot 4 - 5 x \\cdot x",
+              "note": "The biggest thing that divides $5 x^{2}$ and $20 x$ is $5 x$. Split it off each term.",
+              "expr": "-5*x**2 + 20*x"
+            },
+            {
+              "tex": "5 x\\left(4 - x\\right)",
+              "note": "Write $5 x$ once in front and keep what's left in the brackets.",
+              "expr": "(5*x)*(4 - x)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "verified": true
+}

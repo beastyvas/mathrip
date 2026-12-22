@@ -2,11 +2,11 @@
 // for a phone app. Parsed MathJSON is evaluated by our own small evaluator (mathjson.ts).
 import { parse } from "@cortex-js/compute-engine/latex-syntax";
 import type { Step } from "../content/types";
-import { evaluate, hasProductOfSum, isTopLevelSum, leafCount, normalize, variables } from "./mathjson";
+import { evaluate, factorCount, hasNegativeExponent, hasProductOfSum, isTopLevelSum, leafCount, normalize, termCount, variables } from "./mathjson";
 import { parseSympy, type MathJson } from "./sympyParse";
 import type { GradeResult, StepGrader } from "./types";
 
-export type RequiredForm = "factored" | "expanded" | "simplified";
+export type RequiredForm = "factored" | "expanded" | "simplified" | "positive";
 
 /** Deterministic PRNG so grading is reproducible. */
 function mulberry32(seed: number) {
@@ -58,19 +58,38 @@ export function equivalent(a: MathJson, b: MathJson, seed = 7): boolean {
   return agreed >= 3;
 }
 
-export function hasForm(latex: string, form: RequiredForm, keySympy: string): boolean {
+/**
+ * Why an answer of the right value isn't in the form the question asks for, or null if it is.
+ * The key is written in that form, so it sets the bar: as many factors, no more terms.
+ */
+export function formIssue(latex: string, form: RequiredForm, keySympy: string): string | null {
   const raw = parseLatex(latex);
-  if (!raw) return false;
-  if (form === "expanded") return !hasProductOfSum(raw);
-  if (form === "factored") return !isTopLevelSum(raw);
-  return leafCount(raw) <= leafCount(parseSympy(keySympy));
+  if (!raw) return "That doesn't read as math yet.";
+  const key = parseSympy(keySympy);
+  if (form === "factored") {
+    if (isTopLevelSum(raw)) return "That's equal to the answer, but write it in factored form.";
+    const got = factorCount(raw);
+    const want = factorCount(key);
+    if (got.withVariable < want.withVariable || got.number < want.number - 1e-9) return "So far so good, but there's still something left to factor.";
+    return null;
+  }
+  if (form === "expanded") {
+    if (hasProductOfSum(raw)) return "That's equal to the answer, but write it in expanded form.";
+    return termCount(raw) > termCount(key) ? "That's equal, but some like terms can still be combined." : null;
+  }
+  if (form === "positive" && hasNegativeExponent(raw)) return "That's equal, but write it with positive exponents only.";
+  return leafCount(raw) <= leafCount(key) ? null : "That's equal to the answer, but write it in simplified form.";
+}
+
+export function hasForm(latex: string, form: RequiredForm, keySympy: string): boolean {
+  return formIssue(latex, form, keySympy) === null;
 }
 
 export function requiredForm(step: Step): RequiredForm | null {
   if (!step.widget?.params) return null;
   try {
     const f = (JSON.parse(step.widget.params) as { form?: string }).form;
-    return f === "factored" || f === "expanded" || f === "simplified" ? f : null;
+    return f === "factored" || f === "expanded" || f === "simplified" || f === "positive" ? f : null;
   } catch {
     return null;
   }
@@ -85,9 +104,8 @@ export const expressionGrader: StepGrader<string> = {
     if (!got) return { correct: false, feedback: "That doesn't read as math yet. Check for a missing number or bracket.", specific: true };
     if (equivalent(got, parseSympy(step.answer.value))) {
       const form = requiredForm(step);
-      if (form && !hasForm(response, form, step.answer.value)) {
-        return { correct: false, feedback: `That's equal to the answer, but write it in ${form} form.`, specific: true };
-      }
+      const issue = form && formIssue(response, form, step.answer.value);
+      if (issue) return { correct: false, feedback: issue, specific: true };
       return { correct: true, feedback: step.feedback.correct, specific: false };
     }
     for (const w of step.commonWrongAnswers ?? []) {

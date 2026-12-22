@@ -11,6 +11,7 @@ confirms the picture ends on the verified answer. Kinds:
   percentBar     a percent of an amount, a fraction as a percent, or a percent off/up
   algebraSteps   an equation solved one move per line, or an expression distributed and
                  combined (built with SymPy in algebra_steps.py; every line is re-checked)
+  polyArea       the box for a product of two sums, or for factoring one (poly_steps.py)
   graph          lines, points and a slope triangle / intercept / crossing (graphs.py)
 """
 from __future__ import annotations
@@ -22,6 +23,7 @@ from fractions import Fraction as F
 
 import algebra_steps
 import graphs
+import poly_steps
 
 Num = F
 
@@ -179,7 +181,7 @@ def _int_chain(t, ops):
 
 # Equation steps whose unknown isn't called x in the problem (the equation solves for b).
 NOT_X = {"point-slope-form", "parallel-perpendicular"}
-REWRITE = {"combine-like-terms", "distributive-property", "simplify-expressions"}
+REWRITE = {"combine-like-terms", "distributive-property", "simplify-expressions", "add-subtract-polynomials"}
 REL_RE = re.compile(r"\$[^$]*?(\\le|\\ge|<|>)[^$]*\$")
 
 
@@ -205,6 +207,8 @@ def _algebra(step: dict, skill_id: str) -> dict | None:
 
 def derive(step: dict, skill_id: str) -> dict | None:
     """A visual for this step, or None when nothing fits."""
+    if skill_id in poly_steps.SKILLS:
+        return poly_steps.derive(step, skill_id)
     g = graphs.derive(step, skill_id)
     if g:
         return g
@@ -299,6 +303,8 @@ def check(step: dict) -> list[str]:
         return []
     if visual["kind"] == "graph":
         return graphs.check(step)
+    if visual["kind"] == "polyArea":
+        return [f"{step['id']}: {e}" for e in poly_steps.check_area(visual, step["answer"]["value"])]
     if visual["kind"] == "algebraSteps":
         return [f"{step['id']}: {e}" for e in algebra_steps.check_lines(visual["params"]["lines"], step["answer"]["value"])]
     try:

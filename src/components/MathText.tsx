@@ -13,17 +13,32 @@ function renderTex(tex: string, display: boolean): ReactNode {
   }
 }
 
+/**
+ * KaTeX lets a line break fall after any + or =, even inside brackets: "(x -" / "3)".
+ * Grouping a formula in braces keeps it on one line, for ones short enough to fit.
+ */
+function keepTogether(tex: string): string {
+  return tex.replace(/\\[a-zA-Z]+/g, "x").replace(/[\\s{}^_]/g, "").length <= 18 ? `{${tex}}` : tex;
+}
+
+/** A full stop right after a formula is drawn as part of it, so it can't wrap onto a line of its own. */
+const CLOSING = /^[.,;:?!]/;
+function closing(next: Inline | undefined): string {
+  const mark = next?.t === "text" ? CLOSING.exec(next.v)?.[0] : undefined;
+  return mark ? `\\text{${mark}}` : "";
+}
+
 function renderInline(nodes: Inline[]): ReactNode {
   return nodes.map((n, i) => {
     switch (n.t) {
       case "text":
-        return <Fragment key={i}>{n.v}</Fragment>;
+        return <Fragment key={i}>{nodes[i - 1]?.t === "math" ? n.v.replace(CLOSING, "") : n.v}</Fragment>;
       case "bold":
         return <strong key={i} className="font-semibold">{renderInline(n.v)}</strong>;
       case "italic":
         return <em key={i}>{renderInline(n.v)}</em>;
       case "math":
-        return <Fragment key={i}>{renderTex(n.v, false)}</Fragment>;
+        return <Fragment key={i}>{renderTex(keepTogether(n.v) + closing(nodes[i + 1]), false)}</Fragment>;
     }
   });
 }

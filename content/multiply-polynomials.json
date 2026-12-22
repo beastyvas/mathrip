@@ -1,0 +1,710 @@
+{
+  "skillId": "multiply-polynomials",
+  "title": "Fill the box",
+  "objective": "Multiply polynomials by making sure every term meets every other term.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "multiply-polynomials-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "106",
+          "feedback": "That's only two of the four rectangles."
+        },
+        {
+          "value": "150",
+          "feedback": "Don't forget the little $2 \\cdot 3$ corner."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$100 + 30 + 20 + 6$.",
+        "Check: it should equal $12 \\cdot 13$."
+      ],
+      "explanation": "$100 + 30 + 20 + 6 = 156 = 12 \\cdot 13$. All four pieces count.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "156",
+        "tolerance": null,
+        "sympy": "10*10 + 10*3 + 2*10 + 2*3"
+      },
+      "type": "numericInput",
+      "prompt": "A room is $10 + 2$ metres wide and $10 + 3$ metres long. Split the floor into four rectangles: $10 \\cdot 10$, $10 \\cdot 3$, $2 \\cdot 10$ and $2 \\cdot 3$. What's the total area?"
+    },
+    {
+      "id": "multiply-polynomials-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Letters work exactly the same. Draw a **box** with one factor on each side:\n\n$$\\begin{aligned}&(x + 2)(x + 3) \\\\ &= \\underbrace{x^2}_{x \\cdot x} + \\underbrace{3x}_{x \\cdot 3} + \\underbrace{2x}_{2 \\cdot x} + \\underbrace{6}_{2 \\cdot 3} \\\\ &= x^2 + 5x + 6\\end{aligned}$$\n\nFour boxes, four products. Then combine like terms."
+    },
+    {
+      "id": "multiply-polynomials-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2*x**2 + 5",
+          "feedback": "The $2x$ multiplies the $5$ too."
+        },
+        {
+          "value": "2*x + 10*x",
+          "feedback": "$2x \\cdot x = 2x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2x \\cdot x$ and $2x \\cdot 5$.",
+        "$x \\cdot x = x^2$."
+      ],
+      "explanation": "$2x \\cdot x = 2x^2$ and $2x \\cdot 5 = 10x$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "2*x**2 + 10*x",
+        "tolerance": null,
+        "sympy": "2*x*(x + 5)"
+      },
+      "type": "expressionInput",
+      "prompt": "Warm up with one row. Expand $2x(x + 5)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "2 x"
+          ],
+          "cols": [
+            "x",
+            "5"
+          ],
+          "cells": [
+            [
+              "2 x^{2}",
+              "10 x"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $2 x$ by everything on top: $2 x \\cdot x = 2 x^{2}$, $2 x \\cdot 5 = 10 x$.",
+            "Add up the boxes: $2 x^{2} + 10 x$."
+          ],
+          "sym": {
+            "rows": [
+              "2*x"
+            ],
+            "cols": [
+              "x",
+              "5"
+            ],
+            "cells": [
+              [
+                "2*x**2",
+                "10*x"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply-polynomials-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 8",
+          "feedback": "That's two of the four boxes. You also need $2x$ and $4x$."
+        },
+        {
+          "value": "x**2 + 8*x + 8",
+          "feedback": "The middle terms add: $2x + 4x$."
+        },
+        {
+          "value": "x**2 + 6*x + 6",
+          "feedback": "The last box is $4 \\cdot 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The four boxes: $x^2$, $2x$, $4x$, $8$.",
+        "Combine $2x + 4x$."
+      ],
+      "explanation": "$x^2 + 2x + 4x + 8 = x^2 + 6x + 8$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 + 6*x + 8",
+        "tolerance": null,
+        "sympy": "(x + 4)*(x + 2)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(x + 4)(x + 2)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "4"
+          ],
+          "cols": [
+            "x",
+            "2"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "2 x"
+            ],
+            [
+              "4 x",
+              "8"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot 2 = 2 x$.",
+            "Multiply $4$ by everything on top: $4 \\cdot x = 4 x$, $4 \\cdot 2 = 8$.",
+            "Add up the boxes: $x^{2} + 2 x + 4 x + 8$ $= x^{2} + 6 x + 8$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "4"
+            ],
+            "cols": [
+              "x",
+              "2"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "2*x"
+              ],
+              [
+                "4*x",
+                "8"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply-polynomials-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Filled in right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Middle: $7x + 3x$.",
+        "Last: $3 \\cdot 7$."
+      ],
+      "explanation": "$7x + 3x = 10x$ and $3 \\cdot 7 = 21$.",
+      "widget": {
+        "kind": "fillBlanks",
+        "params": "{\"template\": \"$(x + 3)(x + 7) = x^2 +$ [] $x +$ []\", \"tokens\": [\"$10$\", \"$21$\", \"$20$\", \"$4$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "0,1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "fillBlanks",
+      "prompt": "Fill in the blanks."
+    },
+    {
+      "id": "multiply-polynomials-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 8*x - 15",
+          "feedback": "The middle boxes are $5x$ and $-3x$."
+        },
+        {
+          "value": "x**2 + 2*x + 15",
+          "feedback": "$-3 \\cdot 5$ is negative."
+        },
+        {
+          "value": "x**2 - 15",
+          "feedback": "Don't skip the middle boxes: $5x$ and $-3x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Keep the sign with its number: $-3$ goes on the side of the box.",
+        "$5x - 3x$ and $-3 \\cdot 5$."
+      ],
+      "explanation": "$x^2 + 5x - 3x - 15 = x^2 + 2x - 15$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 + 2*x - 15",
+        "tolerance": null,
+        "sympy": "(x - 3)*(x + 5)"
+      },
+      "type": "expressionInput",
+      "prompt": "Now with a minus. Expand $(x - 3)(x + 5)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "-3"
+          ],
+          "cols": [
+            "x",
+            "5"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "5 x"
+            ],
+            [
+              "- 3 x",
+              "-15"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot 5 = 5 x$.",
+            "Multiply $-3$ by everything on top: $-3 \\cdot x = - 3 x$, $-3 \\cdot 5 = -15$.",
+            "Add up the boxes: $x^{2} + 5 x - 3 x - 15$ $= x^{2} + 2 x - 15$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-3"
+            ],
+            "cols": [
+              "x",
+              "5"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "5*x"
+              ],
+              [
+                "-3*x",
+                "-15"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply-polynomials-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 - 8*x - 12",
+          "feedback": "Negative times negative is positive."
+        },
+        {
+          "value": "x**2 + 8*x + 12",
+          "feedback": "The middle boxes are $-6x$ and $-2x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$-6x$ and $-2x$ in the middle.",
+        "$(-2)(-6) = ?$"
+      ],
+      "explanation": "$x^2 - 6x - 2x + 12 = x^2 - 8x + 12$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 - 8*x + 12",
+        "tolerance": null,
+        "sympy": "(x - 2)*(x - 6)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(x - 2)(x - 6)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "-2"
+          ],
+          "cols": [
+            "x",
+            "-6"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "- 6 x"
+            ],
+            [
+              "- 2 x",
+              "12"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot (-6) = - 6 x$.",
+            "Multiply $-2$ by everything on top: $-2 \\cdot x = - 2 x$, $-2 \\cdot (-6) = 12$.",
+            "Add up the boxes: $x^{2} - 6 x - 2 x + 12$ $= x^{2} - 8 x + 12$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-2"
+            ],
+            "cols": [
+              "x",
+              "-6"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "-6*x"
+              ],
+              [
+                "-2*x",
+                "12"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply-polynomials-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2*x**2 + 5*x + 3",
+          "feedback": "$2x \\cdot 3 = 6x$, plus $1 \\cdot x$."
+        },
+        {
+          "value": "2*x**2 + 3",
+          "feedback": "The middle boxes are $6x$ and $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2x \\cdot x$, $2x \\cdot 3$, $1 \\cdot x$, $1 \\cdot 3$.",
+        "$6x + x$."
+      ],
+      "explanation": "$2x^2 + 6x + x + 3 = 2x^2 + 7x + 3$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "2*x**2 + 7*x + 3",
+        "tolerance": null,
+        "sympy": "(2*x + 1)*(x + 3)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(2x + 1)(x + 3)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "2 x",
+            "1"
+          ],
+          "cols": [
+            "x",
+            "3"
+          ],
+          "cells": [
+            [
+              "2 x^{2}",
+              "6 x"
+            ],
+            [
+              "x",
+              "3"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $2 x$ by everything on top: $2 x \\cdot x = 2 x^{2}$, $2 x \\cdot 3 = 6 x$.",
+            "Multiply $1$ by everything on top: $1 \\cdot x = x$, $1 \\cdot 3 = 3$.",
+            "Add up the boxes: $2 x^{2} + 6 x + x + 3$ $= 2 x^{2} + 7 x + 3$."
+          ],
+          "sym": {
+            "rows": [
+              "2*x",
+              "1"
+            ],
+            "cols": [
+              "x",
+              "3"
+            ],
+            "cells": [
+              [
+                "2*x**2",
+                "6*x"
+              ],
+              [
+                "x",
+                "3"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply-polynomials-s09",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Bigger brackets just mean a bigger box. $(x + 2)(x^2 + 3x + 1)$ is $2$ by $3$, so there are **six** products before you combine."
+    },
+    {
+      "id": "multiply-polynomials-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**3 + 3*x**2 + x + 2",
+          "feedback": "The $2$ has to multiply all three terms."
+        },
+        {
+          "value": "x**3 + 5*x**2 + 6*x + 2",
+          "feedback": "$x$ terms: $x \\cdot 1$ and $2 \\cdot 3x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Row $x$: $x^3 + 3x^2 + x$. Row $2$: $2x^2 + 6x + 2$.",
+        "Add matching powers."
+      ],
+      "explanation": "$x^3 + 3x^2 + x + 2x^2 + 6x + 2 = x^3 + 5x^2 + 7x + 2$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**3 + 5*x**2 + 7*x + 2",
+        "tolerance": null,
+        "sympy": "(x + 2)*(x**2 + 3*x + 1)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(x + 2)(x^2 + 3x + 1)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "2"
+          ],
+          "cols": [
+            "x^{2}",
+            "3 x",
+            "1"
+          ],
+          "cells": [
+            [
+              "x^{3}",
+              "3 x^{2}",
+              "x"
+            ],
+            [
+              "2 x^{2}",
+              "6 x",
+              "2"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x^{2} = x^{3}$, $x \\cdot 3 x = 3 x^{2}$, $x \\cdot 1 = x$.",
+            "Multiply $2$ by everything on top: $2 \\cdot x^{2} = 2 x^{2}$, $2 \\cdot 3 x = 6 x$, $2 \\cdot 1 = 2$.",
+            "Add up the boxes: $x^{3} + 3 x^{2} + x + 2 x^{2} + 6 x + 2$ $= x^{3} + 5 x^{2} + 7 x + 2$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "2"
+            ],
+            "cols": [
+              "x**2",
+              "3*x",
+              "1"
+            ],
+            "cells": [
+              [
+                "x**3",
+                "3*x**2",
+                "x"
+              ],
+              [
+                "2*x**2",
+                "6*x",
+                "2"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply-polynomials-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 12",
+          "feedback": "The middle boxes are $6x$ and $2x$."
+        },
+        {
+          "value": "x**2 + 4*x + 12",
+          "feedback": "$6x + 2x = 8x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Four boxes: $x^2$, $6x$, $2x$, $12$.",
+        "Combine the middle."
+      ],
+      "explanation": "$x^2 + 6x + 2x + 12 = x^2 + 8x + 12$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 + 8*x + 12",
+        "tolerance": null,
+        "sympy": "(x + 2)*(x + 6)"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A photo is $x$ by $x + 4$. A frame makes both sides $2$ longer: $(x + 2)(x + 6)$. Write the framed area, expanded.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "2"
+          ],
+          "cols": [
+            "x",
+            "6"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "6 x"
+            ],
+            [
+              "2 x",
+              "12"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot 6 = 6 x$.",
+            "Multiply $2$ by everything on top: $2 \\cdot x = 2 x$, $2 \\cdot 6 = 12$.",
+            "Add up the boxes: $x^{2} + 6 x + 2 x + 12$ $= x^{2} + 8 x + 12$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "2"
+            ],
+            "cols": [
+              "x",
+              "6"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "6*x"
+              ],
+              [
+                "2*x",
+                "12"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "verified": true
+}

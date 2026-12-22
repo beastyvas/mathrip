@@ -219,7 +219,7 @@ export function MatchStep({ step, value, onChange, result }: StepProps<MatchResp
                 data-testid={`match-left-${i}`}
                 aria-pressed={sel === i}
                 onClick={() => tapLeft(i)}
-                className={`flex min-h-[56px] w-full items-center gap-2 rounded-2xl px-3 py-2 text-left text-[17px] ${ring(pairs[i]! >= 0, ok, sel === i)}`}
+                className={`flex min-h-[56px] w-full items-center gap-1.5 rounded-2xl px-2.5 py-2 text-left text-[16px] ${ring(pairs[i]! >= 0, ok, sel === i)}`}
               >
                 <Badge n={pairs[i]! >= 0 ? i + 1 : null} />
                 <MathText text={t} inline className="min-w-0" />
@@ -238,7 +238,7 @@ export function MatchStep({ step, value, onChange, result }: StepProps<MatchResp
                 whileTap={locked ? undefined : { scale: 0.97 }}
                 data-testid={`match-right-${r}`}
                 onClick={() => tapRight(r)}
-                className={`flex min-h-[56px] w-full items-center gap-2 rounded-2xl px-3 py-2 text-left text-[17px] ${ring(owner >= 0, ok, false)}`}
+                className={`flex min-h-[56px] w-full items-center gap-1.5 rounded-2xl px-2.5 py-2 text-left text-[16px] ${ring(owner >= 0, ok, false)}`}
               >
                 <Badge n={owner >= 0 ? owner + 1 : null} />
                 <MathText text={t} inline className="min-w-0" />

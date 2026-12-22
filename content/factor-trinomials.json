@@ -1,0 +1,697 @@
+{
+  "skillId": "factor-trinomials",
+  "title": "The two-number puzzle",
+  "objective": "Factor x² + bx + c by finding two numbers that multiply to c and add to b.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "factor-trinomials-s01",
+      "choices": [
+        {
+          "text": "$3$ and $4$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$2$ and $6$",
+          "isCorrect": false,
+          "feedback": "They multiply to $12$ but add to $8$."
+        },
+        {
+          "text": "$1$ and $12$",
+          "isCorrect": false,
+          "feedback": "They add to $13$."
+        },
+        {
+          "text": "$5$ and $2$",
+          "isCorrect": false,
+          "feedback": "They add to $7$ but multiply to $10$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "List pairs that multiply to $12$: $1 \\cdot 12$, $2 \\cdot 6$, $3 \\cdot 4$.",
+        "Which pair adds to $7$?"
+      ],
+      "explanation": "$3 \\cdot 4 = 12$ and $3 + 4 = 7$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Puzzle: two numbers **multiply** to $12$ and **add** to $7$. Which two?"
+    },
+    {
+      "id": "factor-trinomials-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "That puzzle **is** factoring. When you fill the box for $(x + 3)(x + 4)$:\n\n$$\\begin{aligned}&x^2 + \\underbrace{(3 + 4)}_{\\text{add}}x + \\underbrace{3 \\cdot 4}_{\\text{multiply}} \\\\ &= x^2 + 7x + 12\\end{aligned}$$\n\nSo to go backwards, find two numbers that **multiply to the last** and **add to the middle**."
+    },
+    {
+      "id": "factor-trinomials-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 1)*(x + 6)",
+          "feedback": "$1 + 6 = 7$. You need a sum of $5$."
+        },
+        {
+          "value": "(x + 5)*(x + 1)",
+          "feedback": "They have to multiply to $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Pairs that multiply to $6$: $1 \\cdot 6$ and $2 \\cdot 3$.",
+        "Which pair adds to $5$?"
+      ],
+      "explanation": "$2 \\cdot 3 = 6$ and $2 + 3 = 5$: $(x + 2)(x + 3)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 2)*(x + 3)",
+        "tolerance": null,
+        "sympy": "x**2 + 5*x + 6"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 + 5x + 6$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "2"
+          ],
+          "cols": [
+            "x",
+            "3"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "3 x"
+            ],
+            [
+              "2 x",
+              "6"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $6$ in opposite corners.",
+            "The other two boxes must add to $5 x$. Which numbers multiply to $6$ and add to $5$? $3$ and $2$.",
+            "Now read the sides: what multiplies to make each box? $(x + 2)(x + 3)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "2"
+            ],
+            "cols": [
+              "x",
+              "3"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "3*x"
+              ],
+              [
+                "2*x",
+                "6"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "factor-trinomials-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 2)*(x + 10)",
+          "feedback": "$2 + 10 = 12$."
+        },
+        {
+          "value": "(x + 1)*(x + 20)",
+          "feedback": "$1 + 20 = 21$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$1 \\cdot 20$, $2 \\cdot 10$, $4 \\cdot 5$.",
+        "Sum of $9$."
+      ],
+      "explanation": "$4 \\cdot 5 = 20$ and $4 + 5 = 9$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 4)*(x + 5)",
+        "tolerance": null,
+        "sympy": "x**2 + 9*x + 20"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 + 9x + 20$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "4"
+          ],
+          "cols": [
+            "x",
+            "5"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "5 x"
+            ],
+            [
+              "4 x",
+              "20"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $20$ in opposite corners.",
+            "The other two boxes must add to $9 x$. Which numbers multiply to $20$ and add to $9$? $5$ and $4$.",
+            "Now read the sides: what multiplies to make each box? $(x + 4)(x + 5)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "4"
+            ],
+            "cols": [
+              "x",
+              "5"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "5*x"
+              ],
+              [
+                "4*x",
+                "20"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "factor-trinomials-s05",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The **signs** tell you what to look for:\n\n- Last is **positive**: both numbers have the same sign, the sign of the middle.\n- Last is **negative**: one of each.\n\n$x^2 - 8x + 15$: multiply to $+15$, add to $-8$, so $-3$ and $-5$."
+    },
+    {
+      "id": "factor-trinomials-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 3)*(x + 5)",
+          "feedback": "Those add to $+8$."
+        },
+        {
+          "value": "(x - 1)*(x - 15)",
+          "feedback": "Those add to $-16$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Both negative: they multiply to $+15$.",
+        "$-3$ and $-5$."
+      ],
+      "explanation": "$(-3)(-5) = 15$ and $-3 - 5 = -8$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x - 3)*(x - 5)",
+        "tolerance": null,
+        "sympy": "x**2 - 8*x + 15"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 - 8x + 15$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "-5"
+          ],
+          "cols": [
+            "x",
+            "-3"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "- 3 x"
+            ],
+            [
+              "- 5 x",
+              "15"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $15$ in opposite corners.",
+            "The other two boxes must add to $- 8 x$. Which numbers multiply to $15$ and add to $-8$? $-3$ and $-5$.",
+            "Now read the sides: what multiplies to make each box? $(x - 5)(x - 3)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-5"
+            ],
+            "cols": [
+              "x",
+              "-3"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "-3*x"
+              ],
+              [
+                "-5*x",
+                "15"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "factor-trinomials-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x - 4)*(x + 2)",
+          "feedback": "Those add to $-2$. Swap the signs."
+        },
+        {
+          "value": "(x + 8)*(x - 1)",
+          "feedback": "Those add to $7$."
+        },
+        {
+          "value": "(x + 4)*(x + 2)",
+          "feedback": "Those multiply to $+8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "One positive, one negative.",
+        "The bigger one is positive, since they add to $+2$."
+      ],
+      "explanation": "$4 \\cdot (-2) = -8$ and $4 - 2 = 2$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 4)*(x - 2)",
+        "tolerance": null,
+        "sympy": "x**2 + 2*x - 8"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 + 2x - 8$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "-2"
+          ],
+          "cols": [
+            "x",
+            "4"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "4 x"
+            ],
+            [
+              "- 2 x",
+              "-8"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $-8$ in opposite corners.",
+            "The other two boxes must add to $2 x$. Which numbers multiply to $-8$ and add to $2$? $4$ and $-2$.",
+            "Now read the sides: what multiplies to make each box? $(x - 2)(x + 4)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-2"
+            ],
+            "cols": [
+              "x",
+              "4"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "4*x"
+              ],
+              [
+                "-2*x",
+                "-8"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "factor-trinomials-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 5)*(x - 2)",
+          "feedback": "Those add to $+3$. Swap the signs."
+        },
+        {
+          "value": "(x - 10)*(x + 1)",
+          "feedback": "Those add to $-9$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "One of each sign.",
+        "They add to $-3$, so the bigger one is negative."
+      ],
+      "explanation": "$-5 \\cdot 2 = -10$ and $-5 + 2 = -3$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x - 5)*(x + 2)",
+        "tolerance": null,
+        "sympy": "x**2 - 3*x - 10"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 - 3x - 10$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "-5"
+          ],
+          "cols": [
+            "x",
+            "2"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "2 x"
+            ],
+            [
+              "- 5 x",
+              "-10"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $-10$ in opposite corners.",
+            "The other two boxes must add to $- 3 x$. Which numbers multiply to $-10$ and add to $-3$? $2$ and $-5$.",
+            "Now read the sides: what multiplies to make each box? $(x - 5)(x + 2)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-5"
+            ],
+            "cols": [
+              "x",
+              "2"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "2*x"
+              ],
+              [
+                "-5*x",
+                "-10"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "factor-trinomials-s09",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "Try the pairs: $1 \\cdot 5$ adds to $6$, and $-1 \\cdot -5$ adds to $-6$."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right: no pair multiplies to $5$ and adds to $4$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What multiplies to $5$?",
+        "Only $1 \\cdot 5$ and $(-1)(-5)$. Do they add to $4$?"
+      ],
+      "explanation": "Not everything factors with whole numbers. Later on, the quadratic formula handles the rest.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $x^2 + 4x + 5$ factors with whole numbers."
+    },
+    {
+      "id": "factor-trinomials-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 3)*(x + 4)",
+          "feedback": "Don't drop the $2$ you pulled out."
+        },
+        {
+          "value": "2*(x + 2)*(x + 6)",
+          "feedback": "Those add to $8$. After pulling out $2$ the middle is $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Pull out $2$: $2(x^2 + 7x + 12)$.",
+        "Multiply to $12$, add to $7$."
+      ],
+      "explanation": "$2(x^2 + 7x + 12) = 2(x + 3)(x + 4)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "2*(x + 3)*(x + 4)",
+        "tolerance": null,
+        "sympy": "2*x**2 + 14*x + 24"
+      },
+      "type": "expressionInput",
+      "prompt": "Common factor first! Factor $2x^2 + 14x + 24$ completely.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x^{2} + 14 x + 24",
+              "note": "Look for a common factor before anything else.",
+              "expr": "2*x**2 + 14*x + 24"
+            },
+            {
+              "tex": "2\\left(x^{2} + 7 x + 12\\right)",
+              "note": "Every number divides by $2$. Pull it out front.",
+              "expr": "(2)*(x**2 + 7*x + 12)"
+            },
+            {
+              "tex": "2\\left(x + 3\\right)\\left(x + 4\\right)",
+              "note": "Two numbers that multiply to $12$ and add to $7$: $3$ and $4$.",
+              "expr": "(2)*(x + 3)*(x + 4)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factor-trinomials-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 3)*(x + 10)",
+          "feedback": "Those add to $13$."
+        },
+        {
+          "value": "(x + 2)*(x + 15)",
+          "feedback": "Those add to $17$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Multiply to $30$, add to $11$.",
+        "$5$ and $6$."
+      ],
+      "explanation": "$(x + 5)(x + 6)$: the rug is $x + 5$ by $x + 6$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 5)*(x + 6)",
+        "tolerance": null,
+        "sympy": "x**2 + 11*x + 30"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A rug has area $x^2 + 11x + 30$ and its sides are both $x$ plus a whole number. Write the area as length times width.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "5"
+          ],
+          "cols": [
+            "x",
+            "6"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "6 x"
+            ],
+            [
+              "5 x",
+              "30"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $30$ in opposite corners.",
+            "The other two boxes must add to $11 x$. Which numbers multiply to $30$ and add to $11$? $6$ and $5$.",
+            "Now read the sides: what multiplies to make each box? $(x + 5)(x + 6)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "5"
+            ],
+            "cols": [
+              "x",
+              "6"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "6*x"
+              ],
+              [
+                "5*x",
+                "30"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "verified": true
+}

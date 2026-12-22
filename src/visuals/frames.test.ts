@@ -26,7 +26,7 @@ describe("visual frames", () => {
 
   it("every picture kind ships", () => {
     expect(new Set(withVisual.map((s) => s.visual.kind))).toEqual(
-      new Set(["numberLine", "signs", "exprSteps", "fractionBars", "percentBar", "algebraSteps", "graph"]),
+      new Set(["numberLine", "signs", "exprSteps", "fractionBars", "percentBar", "algebraSteps", "polyArea", "graph"]),
     );
   });
 

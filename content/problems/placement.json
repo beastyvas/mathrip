@@ -1692,6 +1692,782 @@
         "prompt": "Adult tickets cost $8$ dollars and child tickets $5$ dollars. A group buys $10$ tickets for $71$ dollars. How many adult tickets?"
       },
       "verified": true
+    },
+    {
+      "id": "pl-multiply-divide-powers",
+      "skillId": "multiply-divide-powers",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-multiply-divide-powers",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "12*x**10",
+            "feedback": "The exponents add."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"simplified\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "12*x**7",
+          "tolerance": null,
+          "sympy": "3*x**2*4*x**5"
+        },
+        "type": "expressionInput",
+        "prompt": "Simplify $3x^2 \\cdot 4x^5$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "(3x^{2}) \\cdot (4x^{5})",
+                "note": "Start with the product.",
+                "expr": "3*x**2*4*x**5"
+              },
+              {
+                "tex": "(3 \\cdot 4) \\cdot (x^{2} \\cdot x^{5})",
+                "note": "Order doesn't matter in a product: put the numbers together and the matching letters together.",
+                "expr": "3*x**2*4*x**5"
+              },
+              {
+                "tex": "12 \\cdot (x \\cdot x) \\cdot (x \\cdot x \\cdot x \\cdot x \\cdot x)",
+                "note": "Write each power out and count: that's $7$ copies of $x$.",
+                "expr": "3*x**2*4*x**5"
+              },
+              {
+                "tex": "12x^{7}",
+                "note": "That's the answer.",
+                "expr": "3*x**2*4*x**5"
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-powers-of-powers",
+      "skillId": "powers-of-powers",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-powers-of-powers",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "2*x**12",
+            "feedback": "The $2$ gets the power too."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"simplified\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "16*x**12",
+          "tolerance": null,
+          "sympy": "(2*x**3)**4"
+        },
+        "type": "expressionInput",
+        "prompt": "Simplify $(2x^3)^4$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "(2x^{3})^{4}",
+                "note": "Start with the power.",
+                "expr": "(2*x**3)**4"
+              },
+              {
+                "tex": "(2x^{3}) \\cdot (2x^{3}) \\cdot (2x^{3}) \\cdot (2x^{3})",
+                "note": "The outside power $4$ means $4$ copies multiplied.",
+                "expr": "(2*x**3)**4"
+              },
+              {
+                "tex": "2^{4} \\cdot x^{3 \\cdot 4}",
+                "note": "Multiply the exponents, and raise every factor in the brackets.",
+                "expr": "(2*x**3)**4"
+              },
+              {
+                "tex": "16x^{12}",
+                "note": "That's the answer.",
+                "expr": "(2*x**3)**4"
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-negative-exponents",
+      "skillId": "negative-exponents",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-negative-exponents",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "-16",
+            "feedback": "A negative exponent means divide."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "1/16",
+          "tolerance": null,
+          "sympy": "4**(-2)"
+        },
+        "type": "numericInput",
+        "prompt": "What is $4^{-2}$? Enter a fraction.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "4^{-2}",
+                "note": "Start here.",
+                "expr": "4**(-2)"
+              },
+              {
+                "tex": "\\frac{1}{4^{2}}",
+                "note": "A negative exponent moves that power to the other side of the fraction bar and turns positive.",
+                "expr": "4**(-2)"
+              },
+              {
+                "tex": "\\frac{1}{16}",
+                "note": "Work out the power.",
+                "expr": "4**(-2)"
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-add-subtract-polynomials",
+      "skillId": "add-subtract-polynomials",
+      "difficulty": 4,
+      "step": {
+        "id": "pl-add-subtract-polynomials",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "3*x**2 - 5*x",
+            "feedback": "Both signs flip."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"expanded\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "3*x**2 + 7*x",
+          "tolerance": null,
+          "sympy": "(4*x**2 + x) - (x**2 - 6*x)"
+        },
+        "type": "expressionInput",
+        "prompt": "Subtract: $(4x^2 + x) - (x^2 - 6x)$.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "4 x^{2} + x - \\left(x^{2} - 6 x\\right)",
+                "note": "Start with the expression.",
+                "expr": "4*x**2 + x - (x**2 - 6*x)"
+              },
+              {
+                "tex": "4 x^{2} + x - x^{2} + 6 x",
+                "note": "Distribute: multiply into every term in the brackets. A minus in front flips each sign inside.",
+                "expr": "-x**2 + 4*x**2 + x + 6*x"
+              },
+              {
+                "tex": "3 x^{2} + 7 x",
+                "note": "Combine like terms: add the coefficients of matching terms.",
+                "expr": "3*x**2 + 7*x"
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-multiply-polynomials",
+      "skillId": "multiply-polynomials",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-multiply-polynomials",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "x**2 - 12",
+            "feedback": "The middle terms count too."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"expanded\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "x**2 + 4*x - 12",
+          "tolerance": null,
+          "sympy": "(x + 6)*(x - 2)"
+        },
+        "type": "expressionInput",
+        "prompt": "Expand $(x + 6)(x - 2)$.",
+        "visual": {
+          "kind": "polyArea",
+          "params": {
+            "mode": "multiply",
+            "rows": [
+              "x",
+              "6"
+            ],
+            "cols": [
+              "x",
+              "-2"
+            ],
+            "cells": [
+              [
+                "x^{2}",
+                "- 2 x"
+              ],
+              [
+                "6 x",
+                "-12"
+              ]
+            ],
+            "notes": [
+              "Put one factor down the side and the other along the top.",
+              "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot (-2) = - 2 x$.",
+              "Multiply $6$ by everything on top: $6 \\cdot x = 6 x$, $6 \\cdot (-2) = -12$.",
+              "Add up the boxes: $x^{2} - 2 x + 6 x - 12$ $= x^{2} + 4 x - 12$."
+            ],
+            "sym": {
+              "rows": [
+                "x",
+                "6"
+              ],
+              "cols": [
+                "x",
+                "-2"
+              ],
+              "cells": [
+                [
+                  "x**2",
+                  "-2*x"
+                ],
+                [
+                  "6*x",
+                  "-12"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-special-products",
+      "skillId": "special-products",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-special-products",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "x**2 + 49",
+            "feedback": "The middle terms count too."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"expanded\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "x**2 - 14*x + 49",
+          "tolerance": null,
+          "sympy": "(x - 7)**2"
+        },
+        "type": "expressionInput",
+        "prompt": "Expand $(x - 7)^2$.",
+        "visual": {
+          "kind": "polyArea",
+          "params": {
+            "mode": "multiply",
+            "rows": [
+              "x",
+              "-7"
+            ],
+            "cols": [
+              "x",
+              "-7"
+            ],
+            "cells": [
+              [
+                "x^{2}",
+                "- 7 x"
+              ],
+              [
+                "- 7 x",
+                "49"
+              ]
+            ],
+            "notes": [
+              "Put one factor down the side and the other along the top.",
+              "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot (-7) = - 7 x$.",
+              "Multiply $-7$ by everything on top: $-7 \\cdot x = - 7 x$, $-7 \\cdot (-7) = 49$.",
+              "Add up the boxes: $x^{2} - 7 x - 7 x + 49$ $= x^{2} - 14 x + 49$."
+            ],
+            "sym": {
+              "rows": [
+                "x",
+                "-7"
+              ],
+              "cols": [
+                "x",
+                "-7"
+              ],
+              "cells": [
+                [
+                  "x**2",
+                  "-7*x"
+                ],
+                [
+                  "-7*x",
+                  "49"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-factor-gcf",
+      "skillId": "factor-gcf",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-factor-gcf",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "4*x*(2*x + 12)",
+            "feedback": "Divide the $12$ too."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"factored\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "4*x*(2*x + 3)",
+          "tolerance": null,
+          "sympy": "8*x**2 + 12*x"
+        },
+        "type": "expressionInput",
+        "prompt": "Factor $8x^2 + 12x$ completely.",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "8 x^{2} + 12 x",
+                "note": "Look at what every term shares.",
+                "expr": "8*x**2 + 12*x"
+              },
+              {
+                "tex": "4 x \\cdot 2 x + 4 x \\cdot 3",
+                "note": "The biggest thing that divides $8 x^{2}$ and $12 x$ is $4 x$. Split it off each term.",
+                "expr": "8*x**2 + 12*x"
+              },
+              {
+                "tex": "4 x\\left(2 x + 3\\right)",
+                "note": "Write $4 x$ once in front and keep what's left in the brackets.",
+                "expr": "(4*x)*(2*x + 3)"
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-factor-trinomials",
+      "skillId": "factor-trinomials",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-factor-trinomials",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "(x - 6)*(x + 3)",
+            "feedback": "Check the signs."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"factored\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "(x + 6)*(x - 3)",
+          "tolerance": null,
+          "sympy": "x**2 + 3*x - 18"
+        },
+        "type": "expressionInput",
+        "prompt": "Factor $x^2 + 3x - 18$.",
+        "visual": {
+          "kind": "polyArea",
+          "params": {
+            "mode": "factor",
+            "rows": [
+              "x",
+              "-3"
+            ],
+            "cols": [
+              "x",
+              "6"
+            ],
+            "cells": [
+              [
+                "x^{2}",
+                "6 x"
+              ],
+              [
+                "- 3 x",
+                "-18"
+              ]
+            ],
+            "notes": [
+              "Put $x^{2}$ and $-18$ in opposite corners.",
+              "The other two boxes must add to $3 x$. Which numbers multiply to $-18$ and add to $3$? $6$ and $-3$.",
+              "Now read the sides: what multiplies to make each box? $(x - 3)(x + 6)$."
+            ],
+            "sym": {
+              "rows": [
+                "x",
+                "-3"
+              ],
+              "cols": [
+                "x",
+                "6"
+              ],
+              "cells": [
+                [
+                  "x**2",
+                  "6*x"
+                ],
+                [
+                  "-3*x",
+                  "-18"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-difference-of-squares",
+      "skillId": "difference-of-squares",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-difference-of-squares",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "(3*x - 4)**2",
+            "feedback": "One plus, one minus."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"factored\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "(3*x + 4)*(3*x - 4)",
+          "tolerance": null,
+          "sympy": "9*x**2 - 16"
+        },
+        "type": "expressionInput",
+        "prompt": "Factor $9x^2 - 16$.",
+        "visual": {
+          "kind": "polyArea",
+          "params": {
+            "mode": "factor",
+            "rows": [
+              "3 x",
+              "-4"
+            ],
+            "cols": [
+              "3 x",
+              "4"
+            ],
+            "cells": [
+              [
+                "9 x^{2}",
+                "12 x"
+              ],
+              [
+                "- 12 x",
+                "-16"
+              ]
+            ],
+            "notes": [
+              "Put $9 x^{2}$ and $-16$ in opposite corners.",
+              "The other two boxes must add to $0$. Which numbers multiply to $9 \\cdot (-16) = -144$ and add to $0$? $12$ and $-12$.",
+              "Now read the sides: what multiplies to make each box? $(3 x - 4)(3 x + 4)$."
+            ],
+            "sym": {
+              "rows": [
+                "3*x",
+                "-4"
+              ],
+              "cols": [
+                "3*x",
+                "4"
+              ],
+              "cells": [
+                [
+                  "9*x**2",
+                  "12*x"
+                ],
+                [
+                  "-12*x",
+                  "-16"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-factor-leading-coefficient",
+      "skillId": "factor-leading-coefficient",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-factor-leading-coefficient",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "(2*x + 5)*(x + 1)",
+            "feedback": "Check the middle term."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": {
+          "kind": "form",
+          "params": "{\"form\": \"factored\"}"
+        },
+        "answer": {
+          "kind": "expression",
+          "value": "(2*x + 1)*(x + 5)",
+          "tolerance": null,
+          "sympy": "2*x**2 + 11*x + 5"
+        },
+        "type": "expressionInput",
+        "prompt": "Factor $2x^2 + 11x + 5$.",
+        "visual": {
+          "kind": "polyArea",
+          "params": {
+            "mode": "factor",
+            "rows": [
+              "x",
+              "5"
+            ],
+            "cols": [
+              "2 x",
+              "1"
+            ],
+            "cells": [
+              [
+                "2 x^{2}",
+                "x"
+              ],
+              [
+                "10 x",
+                "5"
+              ]
+            ],
+            "notes": [
+              "Put $2 x^{2}$ and $5$ in opposite corners.",
+              "The other two boxes must add to $11 x$. Which numbers multiply to $2 \\cdot 5 = 10$ and add to $11$? $1$ and $10$.",
+              "Now read the sides: what multiplies to make each box? $(x + 5)(2 x + 1)$."
+            ],
+            "sym": {
+              "rows": [
+                "x",
+                "5"
+              ],
+              "cols": [
+                "2*x",
+                "1"
+              ],
+              "cells": [
+                [
+                  "2*x**2",
+                  "x"
+                ],
+                [
+                  "10*x",
+                  "5"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "pl-solve-by-factoring",
+      "skillId": "solve-by-factoring",
+      "difficulty": 5,
+      "step": {
+        "id": "pl-solve-by-factoring",
+        "choices": null,
+        "commonWrongAnswers": [
+          {
+            "value": "4",
+            "feedback": "Check the signs."
+          },
+          {
+            "value": "-4",
+            "feedback": "That is the negative one."
+          }
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "hints": [],
+        "explanation": "",
+        "widget": null,
+        "answer": {
+          "kind": "number",
+          "value": "7",
+          "tolerance": null,
+          "sympy": "solve(x**2 - 3*x - 28, x)[1]"
+        },
+        "type": "numericInput",
+        "prompt": "Solve $x^2 - 3x - 28 = 0$. What is the positive solution?",
+        "visual": {
+          "kind": "algebraSteps",
+          "params": {
+            "lines": [
+              {
+                "tex": "x^{2} - 3 x - 28 = 0",
+                "note": "Start with the equation.",
+                "solves": [
+                  "x**2 - 3*x - 28"
+                ]
+              },
+              {
+                "tex": "\\left(x - 7\\right) \\left(x + 4\\right) = 0",
+                "note": "Factor.",
+                "solves": [
+                  "(x - 7)*(x + 4)"
+                ]
+              },
+              {
+                "tex": "x - 7 = 0 \\quad\\text{or}\\quad x + 4 = 0",
+                "note": "A product is $0$ only when one of its factors is $0$.",
+                "solves": [
+                  "x - 7",
+                  "x + 4"
+                ]
+              },
+              {
+                "tex": "x = 7 \\quad\\text{or}\\quad x = -4",
+                "note": "Solve each little equation. The question asks for the larger one.",
+                "solves": [
+                  "x - 7",
+                  "x + 4"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "verified": true
     }
   ]
 }

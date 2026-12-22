@@ -55,6 +55,32 @@ describe("required forms", () => {
     expect(hasForm("2x+6", "simplified", "2*x + 6")).toBe(true);
     expect(hasForm("2x+3+3", "simplified", "2*x + 6")).toBe(false);
   });
+
+  it("asks for full factoring, combined terms and positive exponents", () => {
+    const tri = "(x + 2)*(x + 3)";
+    expect(hasForm("(x+3)(x+2)", "factored", tri)).toBe(true);
+    expect(hasForm("x(x+5)+6", "factored", tri)).toBe(false);
+    expect(hasForm("(x+4)^{2}", "factored", "(x + 4)**2")).toBe(true);
+    expect(hasForm("(x+4)(x+4)", "factored", "(x + 4)**2")).toBe(true);
+    // Common factors have to come all the way out.
+    expect(hasForm("3x(2x+3)", "factored", "3*x*(2*x + 3)")).toBe(true);
+    expect(hasForm("3(2x^{2}+3x)", "factored", "3*x*(2*x + 3)")).toBe(false);
+    expect(hasForm("x(6x+9)", "factored", "3*x*(2*x + 3)")).toBe(false);
+    expect(hasForm("-3x(-2x-3)", "factored", "3*x*(2*x + 3)")).toBe(true);
+    expect(hasForm("x^{2}(x-7)", "factored", "x**2*(x - 7)")).toBe(true);
+    expect(hasForm("x(x^{2}-7x)", "factored", "x**2*(x - 7)")).toBe(false);
+    // Expanded also means combined.
+    expect(hasForm("x^{2}+5x+6", "expanded", "x**2 + 5*x + 6")).toBe(true);
+    expect(hasForm("x^{2}+3x+2x+6", "expanded", "x**2 + 5*x + 6")).toBe(false);
+    expect(hasForm("(x+2)(x+3)", "expanded", "x**2 + 5*x + 6")).toBe(false);
+    expect(hasForm("(x+3)^{2}", "expanded", "x**2 + 6*x + 9")).toBe(false);
+    expect(hasForm("(3x^{2}+2x)-(x^{2}-x)", "expanded", "2*x**2 + 3*x")).toBe(false);
+    // Powers: not the question typed back in, and no negative exponents.
+    expect(hasForm("x^{7}", "simplified", "x**7")).toBe(true);
+    expect(hasForm("x^{3}x^{4}", "simplified", "x**7")).toBe(false);
+    expect(hasForm("\\frac{1}{x^{3}}", "positive", "1/x**3")).toBe(true);
+    expect(hasForm("x^{-3}", "positive", "1/x**3")).toBe(false);
+  });
 });
 
 describe("expressionGrader", () => {

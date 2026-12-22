@@ -14,6 +14,9 @@ import { sounds } from "../lib/sound";
 import { keypadFor, StepView } from "../steps/StepView";
 import { Shell } from "./LessonPlayer";
 
+/** The test covers what has a lesson; planned skills would only pad the count. */
+const testedSkills = () => ContentStore.orderedSkills().filter((s) => ContentStore.hasLesson(s.id));
+
 type Phase = "intro" | "run" | "results";
 
 /**
@@ -22,7 +25,7 @@ type Phase = "intro" | "run" | "results";
  * always fine and makes the result more accurate than a guess.
  */
 export function PlacementTest({ onExit, onDone }: { onExit: () => void; onDone: () => void }) {
-  const ordered = useMemo(() => ContentStore.orderedSkills(), []);
+  const ordered = useMemo(() => testedSkills(), []);
   const [items, setItems] = useState<Map<string, Problem> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>("intro");
@@ -128,7 +131,7 @@ function Intro({ ready, onStart, onExit }: { ready: boolean; onStart: () => void
         <Logo size={56} />
         <h1 className="mt-6 font-round text-[30px] font-bold leading-tight">Find your level</h1>
         <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
-          About 5 to 12 questions, from integers up to systems of equations. Each answer tells the test which skills to check next, so
+          About 5 to 20 questions, from integers up to factoring. Each answer tells the test which skills to check next, so
           questions jump around in difficulty.
         </p>
         <ul className="mt-5 space-y-2 text-[16px]">
@@ -150,7 +153,7 @@ function Intro({ ready, onStart, onExit }: { ready: boolean; onStart: () => void
 }
 
 function Results({ state, onDone }: { state: PlacementState; onDone: () => void }) {
-  const ordered = ContentStore.orderedSkills();
+  const ordered = testedSkills();
   const r = placementResult(state, ordered);
   const known = new Set(r.known);
   const start = r.startAt ? ContentStore.skill(r.startAt) : undefined;
@@ -177,7 +180,7 @@ function Results({ state, onDone }: { state: PlacementState; onDone: () => void 
           )}
 
           <ul className="mt-6 space-y-3">
-            {ContentStore.course.units.map((u, i) => {
+            {ContentStore.course.units.filter((u) => u.skills.some((id) => ContentStore.hasLesson(id))).map((u, i) => {
               const k = u.skills.filter((id) => known.has(id)).length;
               return (
                 <motion.li

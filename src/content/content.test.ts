@@ -25,10 +25,10 @@ describe("bundled content", () => {
     }
   });
 
-  it("placement items cover every skill, are verified, and grade their own keys as correct", () => {
+  it("placement items cover every skill with a lesson, are verified, and grade their own keys as correct", () => {
     const course = CourseSchema.parse(JSON.parse(readFileSync(join(dir, "course.json"), "utf8")));
     const pool = ProblemPoolSchema.parse(JSON.parse(readFileSync(join(dir, "problems/placement.json"), "utf8")));
-    expect(new Set(pool.problems.map((p) => p.skillId))).toEqual(new Set(course.skills.map((s) => s.id)));
+    expect(new Set(pool.problems.map((p) => p.skillId))).toEqual(new Set(course.skills.filter((s) => s.hasLesson).map((s) => s.id)));
     for (const p of pool.problems) {
       expect(p.verified, p.id).toBe(true);
       expect(SUPPORTED_TYPES).toContain(p.step.type);
@@ -78,7 +78,7 @@ function expectKeyAccepted(step: Step) {
 
 /** Good enough for keys like "(12 - 3*x)/2" and "-2*x/3 + 2": the math field's LaTeX parser reads these. */
 function sympyToLatex(s: string): string {
-  return s.replace(/\*\*/g, "^").replace(/\*/g, "\\cdot ");
+  return s.replace(/\*\*(\d+)/g, "^{$1}").replace(/\*\*/g, "^").replace(/\*/g, "\\cdot ");
 }
 
 function keyResponse(step: Step): unknown {

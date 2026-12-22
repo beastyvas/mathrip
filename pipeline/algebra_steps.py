@@ -121,6 +121,10 @@ def rewrite_lines(expr: str) -> list[dict]:
 
 def check_lines(lines: list[dict], answer: str) -> list[str]:
     """Every line must keep the answer: same solution for equations, same value for expressions."""
+    if lines and "solves" in lines[0]:
+        from poly_steps import check_solves  # local import: poly_steps imports this module
+
+        return check_solves(lines, answer)
     errs = []
     key = parse_expr(answer)
     for i, ln in enumerate(lines):

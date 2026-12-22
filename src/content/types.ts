@@ -72,6 +72,16 @@ export const VisualSchema = z.discriminatedUnion("kind", [
     ]),
   }),
   z.object({
+    kind: z.literal("polyArea"),
+    params: z.object({
+      mode: z.enum(["multiply", "factor"]),
+      rows: z.array(z.string()),
+      cols: z.array(z.string()),
+      cells: z.array(z.array(z.string())),
+      notes: z.array(z.string()),
+    }),
+  }),
+  z.object({
     kind: z.literal("graph"),
     params: z.object({
       axes: z.tuple([z.string(), z.string()]),
@@ -127,11 +137,11 @@ export const SkillSchema = z.object({
   hasReview: z.boolean().optional(),
 });
 
-export const UnitSchema = z.object({ id: z.string(), title: z.string(), skills: z.array(z.string()) });
+export const UnitSchema = z.object({ id: z.string(), course: z.string(), title: z.string(), skills: z.array(z.string()) });
 
+/** The whole map: every course, with units in one learning order across courses. */
 export const CourseSchema = z.object({
-  id: z.string(),
-  title: z.string(),
+  courses: z.array(z.object({ id: z.string(), title: z.string() })),
   units: z.array(UnitSchema),
   skills: z.array(SkillSchema),
 });

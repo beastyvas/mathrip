@@ -3,11 +3,10 @@ import type { Course } from "../content/types";
 import { skillsInClosedUnits, unitGates } from "./gating";
 
 const course: Course = {
-  id: "c",
-  title: "C",
+  courses: [{ id: "c", title: "C" }],
   units: [
-    { id: "u1", title: "U1", skills: ["a", "b"] },
-    { id: "u2", title: "U2", skills: ["c", "d"] },
+    { id: "u1", course: "c", title: "U1", skills: ["a", "b"] },
+    { id: "u2", course: "c", title: "U2", skills: ["c", "d"] },
   ],
   skills: [
     { id: "a", name: "a", prerequisites: [], hasLesson: true },

@@ -21,6 +21,8 @@ export function VisualFigure({ visual, frame, question = false }: { visual: Visu
       return <ExprSteps p={visual.params} frame={frame} />;
     case "algebraSteps":
       return <AlgebraSteps p={visual.params} frame={frame} />;
+    case "polyArea":
+      return <PolyArea p={visual.params} frame={frame} compact={question} />;
     case "fractionBars":
       return <FractionBars p={visual.params} frame={frame} />;
     case "percentBar":
@@ -232,6 +234,55 @@ function AlgebraSteps({ p, frame }: { p: Kind<"algebraSteps">; frame: number }) 
           <MathText text={`$${l.tex}$`} inline />
         </motion.div>
       ))}
+    </div>
+  );
+}
+
+// ---------- the box for multiplying and factoring ----------
+
+/**
+ * Multiplying: sides first, then one row of boxes per frame, then all of them together.
+ * Factoring runs it backwards: two corners, then the middle boxes, then the sides.
+ */
+function PolyArea({ p, frame, compact }: { p: Kind<"polyArea">; frame: number; compact: boolean }) {
+  const factor = p.mode === "factor";
+  const adding = !factor && frame > p.rows.length;
+  const sides = !factor || frame >= 2;
+  const side = (tex: string, key: string, tone: string) => (
+    <div key={key} className={`grid place-items-center text-[18px] ${tone}`}>
+      {sides ? <MathText text={`$${tex}$`} inline /> : <span className="font-round font-bold text-ink-soft">?</span>}
+    </div>
+  );
+  return (
+    <div
+      className="mx-auto grid max-w-[300px] gap-1.5"
+      style={{ gridTemplateColumns: `44px repeat(${p.cols.length}, minmax(0, 1fr))`, gridTemplateRows: compact ? `24px repeat(${p.rows.length}, 38px)` : `28px repeat(${p.rows.length}, 48px)` }}
+      role="img"
+      aria-label={factor ? "Factoring box" : "Multiplication box"}
+      data-testid="poly-area"
+    >
+      <div />
+      {p.cols.map((c, j) => side(c, `c${j}`, "text-accent"))}
+      {p.rows.map((r, i) => [
+        side(r, `r${i}`, "text-good"),
+        ...p.cols.map((_, j) => {
+          const middle = i !== j;
+          const shown = factor ? !middle || frame >= 1 : frame > i;
+          const hot = factor ? (frame === 1 ? middle : false) : adding || frame === i + 1;
+          return (
+            <div
+              key={`${i}-${j}`}
+              className={`grid place-items-center rounded-xl text-[18px] ring-1 transition-colors ${hot ? "bg-accent/15 ring-accent/50" : "bg-paper ring-grid"}`}
+            >
+              {shown && (
+                <motion.span initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}>
+                  <MathText text={`$${p.cells[i]?.[j] ?? ""}$`} inline />
+                </motion.span>
+              )}
+            </div>
+          );
+        }),
+      ])}
     </div>
   );
 }

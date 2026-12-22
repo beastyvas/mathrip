@@ -34,3 +34,15 @@ describe("parseBlocks", () => {
     expect(parseBlocks("one\ntwo")).toEqual([{ t: "p", v: [{ t: "text", v: "one two" }] }]);
   });
 });
+
+describe("emphasis around math", () => {
+  it("bold can hold math", () => {
+    expect(parseInline("The **$y$-intercept** is $b$.")).toEqual([
+      { t: "text", v: "The " },
+      { t: "bold", v: [{ t: "math", v: "y" }, { t: "text", v: "-intercept" }] },
+      { t: "text", v: " is " },
+      { t: "math", v: "b" },
+      { t: "text", v: "." },
+    ]);
+  });
+});

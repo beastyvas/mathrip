@@ -13,11 +13,29 @@ export function Learn({ onOpenLesson, onOpenUnitReview }: { onOpenLesson: (skill
   const { statuses, next: current, gates } = useCourseProgress();
   const { course } = ContentStore;
   const [ahead, setAhead] = useState<string | null>(null);
+  // Opens on the course you're in; past every lesson, that's the last one with lessons.
+  const [picked, setPicked] = useState<string | null>(null);
+  const lastShipped = course.units.filter((u) => u.skills.some((id) => ContentStore.hasLesson(id))).at(-1)?.course;
+  const courseId = picked ?? (current ? ContentStore.courseOf(current.id) : lastShipped);
 
   return (
     <div className="scroll-area h-full px-5 pb-8">
-      <h1 className="pt-4 font-round text-[32px] font-bold leading-tight">{course.title}</h1>
-      {course.units.map((unit, u) => {
+      <h1 className="pt-4 font-round text-[32px] font-bold leading-tight">{course.courses.find((c) => c.id === courseId)?.title}</h1>
+      <div className="mt-3 flex rounded-2xl bg-sheet p-1 ring-1 ring-grid" role="group" aria-label="Course">
+        {course.courses.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            aria-pressed={c.id === courseId}
+            data-testid={`course-${c.id}`}
+            onClick={() => setPicked(c.id)}
+            className={`min-h-[44px] flex-1 rounded-xl px-1 font-round text-[15px] font-semibold ${c.id === courseId ? "bg-accent text-accent-ink" : "text-ink-soft"}`}
+          >
+            {c.title}
+          </button>
+        ))}
+      </div>
+      {course.units.filter((unit) => unit.course === courseId).map((unit, u) => {
         const height = unit.skills.length * ROW;
         const pts = unit.skills.map((_, i) => ({ x: X[(i + u * 2) % X.length]!, y: i * ROW + ROW / 2 }));
         return (

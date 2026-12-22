@@ -5,6 +5,7 @@ import { heatmap } from "../lib/streak";
 import { useSettings } from "../lib/settings";
 import { useLive } from "../lib/useLive";
 import { useCourseProgress } from "../lib/useProgress";
+import { ContentStore } from "../content/store";
 import { db } from "../db/db";
 import { localDay } from "../lib/dates";
 
@@ -29,6 +30,9 @@ export function Home({
   const goal = useSettings().dailyGoal;
   const solved = today?.problemsSolved ?? 0;
   const shipped = ordered.filter((s) => s.hasLesson).length;
+  // The tile counts the course you're in, so a new course doesn't make the old one look unfinished.
+  const courseId = next && ContentStore.courseOf(next.id);
+  const inCourse = ordered.filter((s) => s.hasLesson && (!courseId || ContentStore.courseOf(s.id) === courseId));
 
   return (
     <div className="scroll-area h-full px-5 pb-8">
@@ -165,7 +169,7 @@ export function Home({
         <div className="rounded-3xl bg-sheet p-5 ring-1 ring-grid">
           <dt className="text-[15px] text-ink-soft">Lessons done</dt>
           <dd className="mt-1 font-round text-[28px] font-bold tabular-nums">
-            {done.size}/{shipped}
+            {inCourse.filter((s) => done.has(s.id)).length}/{inCourse.length}
           </dd>
         </div>
       </dl>

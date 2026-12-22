@@ -101,6 +101,8 @@ export function frames(v: Visual): string[] {
     }
     case "algebraSteps":
       return v.params.lines.map((l) => l.note);
+    case "polyArea":
+      return v.params.notes;
     case "graph":
       return v.params.frames.map((f) => f.note);
     case "fractionBars": {
@@ -173,6 +175,7 @@ export function finalValue(v: Visual): number | null {
       return percentAnswer(v.params);
     case "exprSteps":
     case "algebraSteps":
+    case "polyArea":
     case "graph":
       return null;
   }

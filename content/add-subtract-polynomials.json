@@ -1,0 +1,441 @@
+{
+  "skillId": "add-subtract-polynomials",
+  "title": "Sort the pile",
+  "objective": "Add and subtract polynomials by combining terms with the same power.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "add-subtract-polynomials-s01",
+      "choices": [
+        {
+          "text": "$4$ squares, $6$ strips, $7$ cubes",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$17$ squares",
+          "isCorrect": false,
+          "feedback": "Different shapes don't merge into one kind."
+        },
+        {
+          "text": "$4$ squares, $6$ strips, $10$ cubes",
+          "isCorrect": false,
+          "feedback": "Add the cubes: $5 + 2$."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Count each shape on its own.",
+        "$3 + 1$, $2 + 4$, $5 + 2$."
+      ],
+      "explanation": "Same shapes go together: $4$ squares, $6$ strips, $7$ cubes.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "You have $3$ big square tiles, $2$ strips and $5$ small cubes. A friend adds $1$ big square, $4$ strips and $2$ cubes. What's in the pile?"
+    },
+    {
+      "id": "add-subtract-polynomials-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "That pile is a **polynomial**: call a square $x^2$, a strip $x$ and a cube $1$.\n\n$$\\begin{aligned}&(3x^2 + 2x + 5) + (x^2 + 4x + 2) \\\\ &= 4x^2 + 6x + 7\\end{aligned}$$\n\nOnly **like terms** combine: same letter, **same power**. The exponents don't change, you're just counting tiles."
+    },
+    {
+      "id": "add-subtract-polynomials-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "7*x**4 + 4*x**2",
+          "feedback": "Adding counts tiles. The exponents stay the same."
+        },
+        {
+          "value": "7*x**2 + 3*x",
+          "feedback": "The lone $x$ is $1x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x^2$ terms: $2 + 5$.",
+        "$x$ terms: $3 + 1$."
+      ],
+      "explanation": "$7x^2 + 4x$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "7*x**2 + 4*x",
+        "tolerance": null,
+        "sympy": "(2*x**2 + 3*x) + (5*x**2 + x)"
+      },
+      "type": "expressionInput",
+      "prompt": "Add: $(2x^2 + 3x) + (5x^2 + x)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2 x^{2} + 3 x + 5 x^{2} + x",
+              "note": "Start with the expression.",
+              "expr": "2*x**2 + 5*x**2 + x + 3*x"
+            },
+            {
+              "tex": "7 x^{2} + 4 x",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "7*x**2 + 4*x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-subtract-polynomials-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4*x**2 - 5*x - 2",
+          "feedback": "$-4x + x = -3x$."
+        },
+        {
+          "value": "4*x**2 - 3*x + 14",
+          "feedback": "$6 - 8 = -2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Go power by power: $x^2$, then $x$, then plain numbers.",
+        "$-4 + 1$ and $6 - 8$."
+      ],
+      "explanation": "$4x^2$, then $-4x + x = -3x$, then $6 - 8 = -2$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "4*x**2 - 3*x - 2",
+        "tolerance": null,
+        "sympy": "(x**2 - 4*x + 6) + (3*x**2 + x - 8)"
+      },
+      "type": "expressionInput",
+      "prompt": "Add: $(x^2 - 4x + 6) + (3x^2 + x - 8)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} - 4 x + 6 + 3 x^{2} + x - 8",
+              "note": "Start with the expression.",
+              "expr": "x**2 + 3*x**2 - 4*x + x - 1*8 + 6"
+            },
+            {
+              "tex": "4 x^{2} - 3 x - 2",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "4*x**2 - 3*x - 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-subtract-polynomials-s05",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "They're different shapes: squares and strips don't combine."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right: $x^2$ and $x$ are not like terms, so it's already done."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Test $x = 1$: is $3 + 2 = 5$? Now test $x = 2$.",
+        "At $x = 2$: $12 + 4 = 16$, but $5 \\cdot 8 = 40$."
+      ],
+      "explanation": "Different powers can't be combined. $3x^2 + 2x$ is as simple as it gets.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $3x^2 + 2x = 5x^3$."
+    },
+    {
+      "id": "add-subtract-polynomials-s06",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "**Subtracting** takes away the whole bracket, so the minus hits **every** term inside:\n\n$$\\begin{aligned}&(5x^2 + 3x) - (2x^2 - 4x) \\\\ &= 5x^2 + 3x - 2x^2 + 4x\\end{aligned}$$\n\nSee how $-4x$ became $+4x$? Flip every sign, then combine."
+    },
+    {
+      "id": "add-subtract-polynomials-s07",
+      "choices": [
+        {
+          "text": "$-x^2 + 6x - 1$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$-x^2 - 6x + 1$",
+          "isCorrect": false,
+          "feedback": "Every sign flips, not only the first."
+        },
+        {
+          "text": "$x^2 + 6x - 1$",
+          "isCorrect": false,
+          "feedback": "The first term flips too."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Flip each sign.",
+        "$-6x$ becomes $+6x$."
+      ],
+      "explanation": "All three signs flip: $-x^2 + 6x - 1$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which one is $-(x^2 - 6x + 1)$?"
+    },
+    {
+      "id": "add-subtract-polynomials-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x**2 - x",
+          "feedback": "Minus a minus is plus: $3x + 4x$."
+        },
+        {
+          "value": "7*x**2 + 7*x",
+          "feedback": "$5x^2 - 2x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Flip the signs in the second bracket.",
+        "$5x^2 - 2x^2$ and $3x + 4x$."
+      ],
+      "explanation": "$5x^2 + 3x - 2x^2 + 4x = 3x^2 + 7x$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "3*x**2 + 7*x",
+        "tolerance": null,
+        "sympy": "(5*x**2 + 3*x) - (2*x**2 - 4*x)"
+      },
+      "type": "expressionInput",
+      "prompt": "Subtract: $(5x^2 + 3x) - (2x^2 - 4x)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5 x^{2} + 3 x - \\left(2 x^{2} - 4 x\\right)",
+              "note": "Start with the expression.",
+              "expr": "5*x**2 + 3*x - (2*x**2 - 4*x)"
+            },
+            {
+              "tex": "5 x^{2} + 3 x - 2 x^{2} + 4 x",
+              "note": "Distribute: multiply into every term in the brackets. A minus in front flips each sign inside.",
+              "expr": "-2*x**2 + 5*x**2 + 3*x + 4*x"
+            },
+            {
+              "tex": "3 x^{2} + 7 x",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "3*x**2 + 7*x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-subtract-polynomials-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-3*x**2 + x - 8",
+          "feedback": "$2x - (-x) = 2x + x$."
+        },
+        {
+          "value": "-3*x**2 + 3*x + 2",
+          "feedback": "$-3 - 5 = -8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "After flipping: $x^2 + 2x - 3 - 4x^2 + x - 5$.",
+        "Combine each power."
+      ],
+      "explanation": "$x^2 - 4x^2 = -3x^2$, $2x + x = 3x$, $-3 - 5 = -8$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "-3*x**2 + 3*x - 8",
+        "tolerance": null,
+        "sympy": "(x**2 + 2*x - 3) - (4*x**2 - x + 5)"
+      },
+      "type": "expressionInput",
+      "prompt": "Subtract: $(x^2 + 2x - 3) - (4x^2 - x + 5)$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{2} + 2 x - 3 - \\left(4 x^{2} - x + 5\\right)",
+              "note": "Start with the expression.",
+              "expr": "x**2 + 2*x - (4*x**2 - x + 5) - 1*3"
+            },
+            {
+              "tex": "x^{2} + 2 x - 3 - 4 x^{2} + x - 5",
+              "note": "Distribute: multiply into every term in the brackets. A minus in front flips each sign inside.",
+              "expr": "-4*x**2 + x**2 + x + 2*x - 5 - 3"
+            },
+            {
+              "tex": "- 3 x^{2} + 3 x - 8",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "-3*x**2 + 3*x - 8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-subtract-polynomials-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4*x**2 + 25*x + 30",
+          "feedback": "The $30$ is spent, so it's taken away."
+        },
+        {
+          "value": "8*x**2 + 55*x + 30",
+          "feedback": "Profit is earned minus spent."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Profit = earned $-$ spent.",
+        "Take away all three spending terms."
+      ],
+      "explanation": "$6x^2 - 2x^2 = 4x^2$, $40x - 15x = 25x$, and $-30$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "4*x**2 + 25*x - 30",
+        "tolerance": null,
+        "sympy": "(6*x**2 + 40*x) - (2*x**2 + 15*x + 30)"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A shop earns $6x^2 + 40x$ dollars and spends $2x^2 + 15x + 30$ dollars. Write the profit.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "6 x^{2} + 40 x - \\left(2 x^{2} + 15 x + 30\\right)",
+              "note": "Start with the expression.",
+              "expr": "6*x**2 + 40*x - (2*x**2 + 15*x + 30)"
+            },
+            {
+              "tex": "6 x^{2} + 40 x - 2 x^{2} - 15 x - 30",
+              "note": "Distribute: multiply into every term in the brackets. A minus in front flips each sign inside.",
+              "expr": "-2*x**2 + 6*x**2 - 15*x + 40*x - 30"
+            },
+            {
+              "tex": "4 x^{2} + 25 x - 30",
+              "note": "Combine like terms: add the coefficients of matching terms.",
+              "expr": "4*x**2 + 25*x - 30"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "verified": true
+}

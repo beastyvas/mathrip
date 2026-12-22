@@ -1,0 +1,567 @@
+{
+  "skillId": "difference-of-squares",
+  "title": "No middle, no problem",
+  "objective": "Factor differences of squares and perfect square trinomials on sight.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "difference-of-squares-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "49",
+          "feedback": "That's $(10 - 3)^2$. Only the small corner is missing."
+        },
+        {
+          "value": "94",
+          "feedback": "The corner is $3 \\cdot 3 = 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$10^2 - 3^2$.",
+        "$100 - 9$."
+      ],
+      "explanation": "$100 - 9 = 91$. And look: $(10 + 3)(10 - 3) = 13 \\cdot 7 = 91$ as well.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "91",
+        "tolerance": null,
+        "sympy": "10**2 - 3**2"
+      },
+      "type": "numericInput",
+      "prompt": "A $10$ by $10$ sheet of card has a $3$ by $3$ corner cut off. What area is left?"
+    },
+    {
+      "id": "difference-of-squares-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Slice that L-shape and rearrange it, and you always get a rectangle:\n\n$$a^2 - b^2 = (a + b)(a - b)$$\n\nWhen you see **square minus square** and no middle term, write one bracket with $+$ and one with $-$."
+    },
+    {
+      "id": "difference-of-squares-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x - 5)**2",
+          "feedback": "That has a middle term: $x^2 - 10x + 25$."
+        },
+        {
+          "value": "(x + 5)**2",
+          "feedback": "One plus, one minus."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$25 = 5^2$.",
+        "One bracket with $+5$, one with $-5$."
+      ],
+      "explanation": "$x^2 - 5^2 = (x + 5)(x - 5)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 5)*(x - 5)",
+        "tolerance": null,
+        "sympy": "x**2 - 25"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 - 25$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "-5"
+          ],
+          "cols": [
+            "x",
+            "5"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "5 x"
+            ],
+            [
+              "- 5 x",
+              "-25"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $-25$ in opposite corners.",
+            "The other two boxes must add to $0$. Which numbers multiply to $-25$ and add to $0$? $5$ and $-5$.",
+            "Now read the sides: what multiplies to make each box? $(x - 5)(x + 5)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-5"
+            ],
+            "cols": [
+              "x",
+              "5"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "5*x"
+              ],
+              [
+                "-5*x",
+                "-25"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "difference-of-squares-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x - 9)**2",
+          "feedback": "One plus, one minus."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "What squared is $81$?",
+        "$9$."
+      ],
+      "explanation": "$81 = 9^2$, so $(x + 9)(x - 9)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x + 9)*(x - 9)",
+        "tolerance": null,
+        "sympy": "x**2 - 81"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 - 81$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "-9"
+          ],
+          "cols": [
+            "x",
+            "9"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "9 x"
+            ],
+            [
+              "- 9 x",
+              "-81"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $-81$ in opposite corners.",
+            "The other two boxes must add to $0$. Which numbers multiply to $-81$ and add to $0$? $9$ and $-9$.",
+            "Now read the sides: what multiplies to make each box? $(x - 9)(x + 9)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-9"
+            ],
+            "cols": [
+              "x",
+              "9"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "9*x"
+              ],
+              [
+                "-9*x",
+                "-81"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "difference-of-squares-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(4*x + 3)*(4*x - 3)",
+          "feedback": "$(4x)^2$ would be $16x^2$. What squared is $4x^2$?"
+        },
+        {
+          "value": "(2*x - 3)**2",
+          "feedback": "One plus, one minus."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$4x^2 = (2x)^2$ and $9 = 3^2$.",
+        "$(2x + 3)(2x - 3)$."
+      ],
+      "explanation": "$(2x)^2 - 3^2 = (2x + 3)(2x - 3)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(2*x + 3)*(2*x - 3)",
+        "tolerance": null,
+        "sympy": "4*x**2 - 9"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $4x^2 - 9$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "2 x",
+            "-3"
+          ],
+          "cols": [
+            "2 x",
+            "3"
+          ],
+          "cells": [
+            [
+              "4 x^{2}",
+              "6 x"
+            ],
+            [
+              "- 6 x",
+              "-9"
+            ]
+          ],
+          "notes": [
+            "Put $4 x^{2}$ and $-9$ in opposite corners.",
+            "The other two boxes must add to $0$. Which numbers multiply to $4 \\cdot (-9) = -36$ and add to $0$? $6$ and $-6$.",
+            "Now read the sides: what multiplies to make each box? $(2 x - 3)(2 x + 3)$."
+          ],
+          "sym": {
+            "rows": [
+              "2*x",
+              "-3"
+            ],
+            "cols": [
+              "2*x",
+              "3"
+            ],
+            "cells": [
+              [
+                "4*x**2",
+                "6*x"
+              ],
+              [
+                "-6*x",
+                "-9"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "difference-of-squares-s06",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "Expand it: $(x + 4)(x + 4) = x^2 + 8x + 16$."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right. A **sum** of squares doesn't factor like this."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Expand the right side.",
+        "There's a middle term: $8x$."
+      ],
+      "explanation": "Only a difference works. $x^2 + 16$ can't be factored with real numbers.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $x^2 + 16 = (x + 4)(x + 4)$."
+    },
+    {
+      "id": "difference-of-squares-s07",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The other pattern to spot is a **perfect square**: the first and last are squares, and the middle is **double** the product.\n\n$$x^2 + 10x + 25 = (x + 5)^2$$\n\nbecause $2 \\cdot 5 = 10$."
+    },
+    {
+      "id": "difference-of-squares-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 6)**2",
+          "feedback": "The middle is negative."
+        },
+        {
+          "value": "(x + 6)*(x - 6)",
+          "feedback": "That has no middle term."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$36 = 6^2$, and $12 = 2 \\cdot 6$.",
+        "The middle is minus."
+      ],
+      "explanation": "$(x - 6)(x - 6) = (x - 6)^2$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "(x - 6)**2",
+        "tolerance": null,
+        "sympy": "x**2 - 12*x + 36"
+      },
+      "type": "expressionInput",
+      "prompt": "Factor $x^2 - 12x + 36$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "factor",
+          "rows": [
+            "x",
+            "-6"
+          ],
+          "cols": [
+            "x",
+            "-6"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "- 6 x"
+            ],
+            [
+              "- 6 x",
+              "36"
+            ]
+          ],
+          "notes": [
+            "Put $x^{2}$ and $36$ in opposite corners.",
+            "The other two boxes must add to $- 12 x$. Which numbers multiply to $36$ and add to $-12$? $-6$ and $-6$.",
+            "Now read the sides: what multiplies to make each box? $(x - 6)(x - 6)$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-6"
+            ],
+            "cols": [
+              "x",
+              "-6"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "-6*x"
+              ],
+              [
+                "-6*x",
+                "36"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "difference-of-squares-s09",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "All matched.",
+        "incorrect": "Some pairs are off."
+      },
+      "hints": [
+        "No middle term: difference of squares.",
+        "Middle of $14 = 2 \\cdot 7$: perfect square."
+      ],
+      "explanation": "All end in $49$, but the middle term decides.",
+      "widget": {
+        "kind": "matchPairs",
+        "params": "{\"left\": [\"$x^2 - 49$\", \"$x^2 + 14x + 49$\", \"$x^2 - 14x + 49$\", \"$x^2 + 50x + 49$\"], \"right\": [\"$(x + 1)(x + 49)$\", \"$(x + 7)(x - 7)$\", \"$(x - 7)^2$\", \"$(x + 7)^2$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "1,3,2,0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "matchPairs",
+      "prompt": "Match each one to its factored form."
+    },
+    {
+      "id": "difference-of-squares-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "(x + 2)*(x - 2)",
+          "feedback": "Keep the $3$ out front."
+        },
+        {
+          "value": "3*(x - 2)**2",
+          "feedback": "One plus, one minus."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Pull out $3$: $3(x^2 - 4)$.",
+        "$x^2 - 4$ is a difference of squares."
+      ],
+      "explanation": "$3(x^2 - 4) = 3(x + 2)(x - 2)$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"factored\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "3*(x + 2)*(x - 2)",
+        "tolerance": null,
+        "sympy": "3*x**2 - 12"
+      },
+      "type": "expressionInput",
+      "prompt": "Common factor first. Factor $3x^2 - 12$ completely.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "3 x^{2} - 12",
+              "note": "Look for a common factor before anything else.",
+              "expr": "3*x**2 - 12"
+            },
+            {
+              "tex": "3\\left(x^{2} - 4\\right)",
+              "note": "Every number divides by $3$. Pull it out front.",
+              "expr": "(3)*(x**2 - 4)"
+            },
+            {
+              "tex": "3\\left(x - 2\\right)\\left(x + 2\\right)",
+              "note": "Two numbers that multiply to $-4$ and add to $0$: $-2$ and $2$.",
+              "expr": "(3)*(x - 2)*(x + 2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "difference-of-squares-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "16",
+          "feedback": "That's $(52 - 48)^2$."
+        },
+        {
+          "value": "100",
+          "feedback": "Multiply by the difference too: $100 \\cdot 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(52 + 48)(52 - 48)$.",
+        "$100 \\cdot 4$."
+      ],
+      "explanation": "$100 \\cdot 4 = 400$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "400",
+        "tolerance": null,
+        "sympy": "(52 + 48)*(52 - 48)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Work out $52^2 - 48^2$ without squaring anything big."
+    }
+  ],
+  "verified": true
+}

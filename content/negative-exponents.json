@@ -1,0 +1,482 @@
+{
+  "skillId": "negative-exponents",
+  "title": "Below zero",
+  "objective": "Read zero and negative exponents as dividing, and rewrite them as fractions.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "negative-exponents-s01",
+      "choices": [
+        {
+          "text": "$1$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$0$",
+          "isCorrect": false,
+          "feedback": "Follow the pattern: $8, 4, 2, \\ldots$ and divide by $2$ again."
+        },
+        {
+          "text": "$-2$",
+          "isCorrect": false,
+          "feedback": "Dividing $2$ by $2$ doesn't go negative."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$8 \\to 4 \\to 2 \\to ?$",
+        "Divide $2$ by $2$."
+      ],
+      "explanation": "$2 \\div 2 = 1$, so $2^0 = 1$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Look at the pattern: $2^3 = 8$, $2^2 = 4$, $2^1 = 2$. Each step down divides by $2$. What should $2^0$ be?"
+    },
+    {
+      "id": "negative-exponents-s02",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-2",
+          "feedback": "The exponent went negative, not the number. Divide $1$ by $2$."
+        },
+        {
+          "value": "-1",
+          "feedback": "Divide $1$ by $2$."
+        },
+        {
+          "value": "0",
+          "feedback": "Half of $1$ isn't $0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2^0 = 1$. The next step divides by $2$ again.",
+        "$1 \\div 2$."
+      ],
+      "explanation": "$1 \\div 2 = \\frac{1}{2}$. The numbers get smaller, but never negative.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "1/2",
+        "tolerance": null,
+        "sympy": "2**(-1)"
+      },
+      "type": "numericInput",
+      "prompt": "Keep going one more step. What is $2^{-1}$?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2^{-1}",
+              "note": "Start here.",
+              "expr": "2**(-1)"
+            },
+            {
+              "tex": "\\frac{1}{2}",
+              "note": "A negative exponent moves that power to the other side of the fraction bar and turns positive.",
+              "expr": "2**(-1)"
+            },
+            {
+              "tex": "\\frac{1}{2}",
+              "note": "Work out the power.",
+              "expr": "2**(-1)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-exponents-s03",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Two rules, straight from the pattern:\n\n$$x^0 = 1 \\qquad x^{-n} = \\frac{1}{x^n}$$\n\n(for any $x$ except $0$). A **negative exponent means divide**. It says which side of the fraction bar the copies are on, not that the answer is negative."
+    },
+    {
+      "id": "negative-exponents-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-25",
+          "feedback": "A negative exponent flips it: $\\frac{1}{5^2}$."
+        },
+        {
+          "value": "1/10",
+          "feedback": "$5^2 = 25$, not $10$."
+        },
+        {
+          "value": "-10",
+          "feedback": "It isn't $5 \\cdot (-2)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Flip it: $\\frac{1}{5^2}$.",
+        "$5^2 = 25$."
+      ],
+      "explanation": "$5^{-2} = \\frac{1}{5^2} = \\frac{1}{25}$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "1/25",
+        "tolerance": null,
+        "sympy": "5**(-2)"
+      },
+      "type": "numericInput",
+      "prompt": "What is $5^{-2}$? Enter a fraction.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "5^{-2}",
+              "note": "Start here.",
+              "expr": "5**(-2)"
+            },
+            {
+              "tex": "\\frac{1}{5^{2}}",
+              "note": "A negative exponent moves that power to the other side of the fraction bar and turns positive.",
+              "expr": "5**(-2)"
+            },
+            {
+              "tex": "\\frac{1}{25}",
+              "note": "Work out the power.",
+              "expr": "5**(-2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-exponents-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3",
+          "feedback": "$7^0$ is $1$, not $0$."
+        },
+        {
+          "value": "10",
+          "feedback": "$7^0$ is $1$, not $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Anything except $0$ to the power $0$ is the same number.",
+        "$1 + 3$."
+      ],
+      "explanation": "$7^0 = 1$, so $1 + 3 = 4$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "4",
+        "tolerance": null,
+        "sympy": "7**0 + 3"
+      },
+      "type": "numericInput",
+      "prompt": "What is $7^0 + 3$?"
+    },
+    {
+      "id": "negative-exponents-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-x**3",
+          "feedback": "The minus tells you to flip it, not to make it negative."
+        },
+        {
+          "value": "x**3",
+          "feedback": "Flip it: the $x$'s go on the bottom."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$x^{-n} = \\frac{1}{x^n}$.",
+        "Three $x$'s on the bottom."
+      ],
+      "explanation": "$x^{-3} = \\frac{1}{x^3}$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"positive\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "1/x**3",
+        "tolerance": null,
+        "sympy": "x**(-3)"
+      },
+      "type": "expressionInput",
+      "prompt": "Write $x^{-3}$ with a positive exponent.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{-3}",
+              "note": "Start here.",
+              "expr": "x**(-3)"
+            },
+            {
+              "tex": "\\frac{1}{x^{3}}",
+              "note": "A negative exponent moves that power to the other side of the fraction bar and turns positive.",
+              "expr": "x**(-3)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-exponents-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1/(4*x**2)",
+          "feedback": "Only the $x$ has the exponent. The $4$ stays on top."
+        },
+        {
+          "value": "-4*x**2",
+          "feedback": "The exponent is negative, not the $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "The $-2$ belongs to the $x$ only.",
+        "The $4$ stays put; $x^2$ goes to the bottom."
+      ],
+      "explanation": "$4 \\cdot \\frac{1}{x^2} = \\frac{4}{x^2}$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"positive\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "4/x**2",
+        "tolerance": null,
+        "sympy": "4*x**(-2)"
+      },
+      "type": "expressionInput",
+      "prompt": "Write $4x^{-2}$ with a positive exponent.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "4x^{-2}",
+              "note": "Start here.",
+              "expr": "4*x**(-2)"
+            },
+            {
+              "tex": "\\frac{4}{x^{2}}",
+              "note": "A negative exponent moves that power to the other side of the fraction bar and turns positive.",
+              "expr": "4*x**(-2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-exponents-s08",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The add and subtract rules still work with negatives:\n\n$$\\frac{x^2}{x^5} = x^{2-5} = x^{-3} = \\frac{1}{x^3}$$\n\nThat makes sense: five on the bottom, two cancel, **three are left on the bottom**."
+    },
+    {
+      "id": "negative-exponents-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**7",
+          "feedback": "$5 + (-2)$, not $5 + 2$."
+        },
+        {
+          "value": "x**(-10)",
+          "feedback": "Same base: add the exponents."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Same base: add.",
+        "$5 + (-2)$."
+      ],
+      "explanation": "$5 + (-2) = 3$, so $x^3$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**3",
+        "tolerance": null,
+        "sympy": "x**5*x**(-2)"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $x^5 \\cdot x^{-2}$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "x^{5} \\cdot x^{-2}",
+              "note": "Start with the product.",
+              "expr": "x**5*x**(-2)"
+            },
+            {
+              "tex": "x^{5 + (-2)}",
+              "note": "Same base: add the exponents.",
+              "expr": "x**5*x**(-2)"
+            },
+            {
+              "tex": "x^{3}",
+              "note": "That's the answer.",
+              "expr": "x**5*x**(-2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-exponents-s10",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "All matched.",
+        "incorrect": "Some pairs are off."
+      },
+      "hints": [
+        "Negative exponents flip.",
+        "$3^2 = 9$ and $2^3 = 8$."
+      ],
+      "explanation": "$\\frac{1}{9}$, $1$, $\\frac{1}{8}$ and $\\frac{1}{10}$.",
+      "widget": {
+        "kind": "matchPairs",
+        "params": "{\"left\": [\"$3^{-2}$\", \"$3^0$\", \"$2^{-3}$\", \"$10^{-1}$\"], \"right\": [\"$1/10$\", \"$1/9$\", \"$1$\", \"$1/8$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "1,2,3,0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "matchPairs",
+      "prompt": "Match each to its value."
+    },
+    {
+      "id": "negative-exponents-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "1/8",
+          "feedback": "Four halvings: $2 \\cdot 2 \\cdot 2 \\cdot 2$."
+        },
+        {
+          "value": "-16",
+          "feedback": "It's a small positive piece, not a negative."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2^{-4} = \\frac{1}{2^4}$.",
+        "$2^4 = 16$."
+      ],
+      "explanation": "$\\frac{1}{2^4} = \\frac{1}{16}$ of the starting volume.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "1/16",
+        "tolerance": null,
+        "sympy": "2**(-4)"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** A phone's sound volume is cut in half each time you tap. After $4$ taps it's at $2^{-4}$ of where it started. What fraction is that?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "2^{-4}",
+              "note": "Start here.",
+              "expr": "2**(-4)"
+            },
+            {
+              "tex": "\\frac{1}{2^{4}}",
+              "note": "A negative exponent moves that power to the other side of the fraction bar and turns positive.",
+              "expr": "2**(-4)"
+            },
+            {
+              "tex": "\\frac{1}{16}",
+              "note": "Work out the power.",
+              "expr": "2**(-4)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "verified": true
+}

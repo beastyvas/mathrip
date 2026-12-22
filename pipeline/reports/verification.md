@@ -1,6 +1,8 @@
 # Verification report
 
-Lessons: 30/30 verified.
+Lessons: 41/41 verified.
+
+## PASS add-subtract-polynomials (10 steps, 8 gradable, 95 math strings)
 
 ## PASS combine-like-terms (11 steps, 10 gradable, 111 math strings)
 
@@ -10,9 +12,17 @@ Lessons: 30/30 verified.
 
 ## PASS decimals-percents (11 steps, 9 gradable, 97 math strings)
 
+## PASS difference-of-squares (11 steps, 9 gradable, 136 math strings)
+
 ## PASS distributive-property (12 steps, 10 gradable, 107 math strings)
 
 ## PASS evaluate-expressions (10 steps, 9 gradable, 113 math strings)
+
+## PASS factor-gcf (11 steps, 9 gradable, 134 math strings)
+
+## PASS factor-leading-coefficient (10 steps, 8 gradable, 157 math strings)
+
+## PASS factor-trinomials (11 steps, 9 gradable, 206 math strings)
 
 ## PASS fractions-operations (12 steps, 9 gradable, 76 math strings)
 
@@ -30,6 +40,12 @@ Lessons: 30/30 verified.
 
 ## PASS multi-step-equations (8 steps, 7 gradable, 105 math strings)
 
+## PASS multiply-divide-powers (11 steps, 9 gradable, 118 math strings)
+
+## PASS multiply-polynomials (11 steps, 9 gradable, 204 math strings)
+
+## PASS negative-exponents (11 steps, 9 gradable, 108 math strings)
+
 ## PASS one-step-add-subtract (10 steps, 9 gradable, 121 math strings)
 
 ## PASS one-step-multiply-divide (10 steps, 9 gradable, 116 math strings)
@@ -40,13 +56,19 @@ Lessons: 30/30 verified.
 
 ## PASS point-slope-form (8 steps, 7 gradable, 128 math strings)
 
+## PASS powers-of-powers (11 steps, 9 gradable, 131 math strings)
+
 ## PASS simplify-expressions (10 steps, 9 gradable, 102 math strings)
 
 ## PASS slope-intercept-form (9 steps, 8 gradable, 134 math strings)
 
 ## PASS slope (8 steps, 7 gradable, 87 math strings)
 
+## PASS solve-by-factoring (11 steps, 9 gradable, 159 math strings)
+
 ## PASS solve-linear-inequalities (9 steps, 8 gradable, 111 math strings)
+
+## PASS special-products (10 steps, 8 gradable, 159 math strings)
 
 ## PASS systems-applications (8 steps, 7 gradable, 102 math strings)
 
@@ -62,4 +84,4 @@ Lessons: 30/30 verified.
 
 ## PASS variables-expressions (10 steps, 8 gradable, 122 math strings)
 
-## Problems: 510/510 pass
+## Problems: 697/697 pass

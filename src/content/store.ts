@@ -26,6 +26,10 @@ export const ContentStore = {
   orderedSkills(): Skill[] {
     return course.units.flatMap((u) => u.skills.map((id) => skillById.get(id)).filter((s): s is Skill => !!s));
   },
+  /** The course a skill belongs to. */
+  courseOf(skillId: string): string | undefined {
+    return course.units.find((u) => u.skills.includes(skillId))?.course;
+  },
   hasLesson(skillId: string): boolean {
     return !!skillById.get(skillId)?.hasLesson && !!loaderFor(skillId);
   },

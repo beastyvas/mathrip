@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { openAt } from "./open";
 
 type Step = { id: string; type: string; answer: { value: string }; widget: { params: string } | null };
 
@@ -7,29 +8,6 @@ function stepOf(skill: string, type: string): Step & { params: Record<string, un
   const lesson = JSON.parse(readFileSync(`content/${skill}.json`, "utf8")) as { steps: Step[] };
   const s = lesson.steps.find((x) => x.type === type)!;
   return { ...s, params: JSON.parse(s.widget!.params) as Record<string, unknown> };
-}
-
-/** Open a lesson straight at one step (the ?step= deep link). */
-async function openAt(page: Page, skill: string, stepId: string) {
-  await page.goto(`/?step=${stepId}`);
-  await page.getByTestId("tab-learn").click();
-  await page.getByTestId(`tile-${skill}`).click();
-  const skip = page.getByTestId("skip-ahead-start");
-  const view = page.locator(`[data-step-id="${stepId}"]`);
-  await expect(skip.or(view)).toBeVisible();
-  if (await skip.isVisible()) await skip.click();
-  await expect(view).toBeVisible();
-  // Wait for the step's slide-in to finish so positions are final.
-  let last = "";
-  await expect
-    .poll(async () => {
-      const b = await view.boundingBox();
-      const now = JSON.stringify(b);
-      const settled = now === last;
-      last = now;
-      return settled;
-    })
-    .toBe(true);
 }
 
 async function check(page: Page, correct: boolean) {

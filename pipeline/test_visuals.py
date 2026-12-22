@@ -47,6 +47,24 @@ def main() -> None:
     p = g["visual"]["params"]
     assert p["ask"]["what"] == "x" and p["points"][-1] == {"x": "2", "y": "3", "label": "(2, 3)"}, p
     assert p["question"] is False and check(g) == []
+
+    # The box: factoring lands on the key, and a wrong key fails.
+    f = {"id": "t", "type": "expressionInput", "answer": {"kind": "expression", "value": "(x + 2)*(x + 3)", "sympy": "x**2 + 5*x + 6"}}
+    f["visual"] = derive(f, "factor-trinomials")
+    assert f["visual"]["kind"] == "polyArea" and f["visual"]["params"]["cells"] == [["x^{2}", "3 x"], ["2 x", "6"]], f["visual"]
+    assert check(f) == []
+    f["answer"]["value"] = "(x + 1)*(x + 6)"
+    assert check(f), "a wrong factoring must fail the box check"
+
+    # Powers written out, and a quadratic with two solutions.
+    e = {"id": "t", "type": "expressionInput", "answer": {"kind": "expression", "value": "x**4", "sympy": "x**7/x**3"}}
+    e["visual"] = derive(e, "multiply-divide-powers")
+    assert "\\cancel{x}" in e["visual"]["params"]["lines"][1]["tex"] and check(e) == [], e["visual"]
+    q = step("solve(Eq(x**2 + 3*x, 18), x)[1]", "3")
+    q["visual"] = derive(q, "solve-by-factoring")
+    assert check(q) == [] and "x = -6" in q["visual"]["params"]["lines"][-1]["tex"], q["visual"]
+    q["answer"]["value"] = "6"
+    assert check(q), "a number that isn't a solution must fail"
     print("visuals: ok")
 
 

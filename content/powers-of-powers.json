@@ -1,0 +1,545 @@
+{
+  "skillId": "powers-of-powers",
+  "title": "Copies of copies",
+  "objective": "Raise a power to another power by multiplying the exponents.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "powers-of-powers-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "7",
+          "feedback": "Each of the $4$ trays has $3$. That's $3 + 3 + 3 + 3$."
+        },
+        {
+          "value": "81",
+          "feedback": "Count the $x$'s: $4$ groups of $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Each tray has $3$ of them.",
+        "$4$ trays of $3$."
+      ],
+      "explanation": "$4$ groups of $3$ is $12$, so $(x^3)^4 = x^{12}$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "12",
+        "tolerance": null,
+        "sympy": "3*4"
+      },
+      "type": "numericInput",
+      "prompt": "One tray holds $x \\cdot x \\cdot x$, which is $x^3$. You multiply $4$ whole trays together: $(x^3)^4$. How many $x$'s is that?"
+    },
+    {
+      "id": "powers-of-powers-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "A **power of a power** is groups of copies, so the exponents **multiply**:\n\n$$(x^3)^4 = x^{3 \\cdot 4} = x^{12}$$\n\nCompare: $x^3 \\cdot x^4$ is $3$ copies and then $4$ more, so those **add**."
+    },
+    {
+      "id": "powers-of-powers-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**5",
+          "feedback": "That's $x^2 \\cdot x^3$. Here it's $3$ groups of $2$."
+        },
+        {
+          "value": "x**8",
+          "feedback": "Multiply: $2 \\cdot 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(x^2)^3 = x^2 \\cdot x^2 \\cdot x^2$.",
+        "$3$ groups of $2$."
+      ],
+      "explanation": "$x^2 \\cdot x^2 \\cdot x^2 = x^6$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**6",
+        "tolerance": null,
+        "sympy": "(x**2)**3"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $(x^2)^3$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "(x^{2})^{3}",
+              "note": "Start with the power.",
+              "expr": "(x**2)**3"
+            },
+            {
+              "tex": "(x^{2}) \\cdot (x^{2}) \\cdot (x^{2})",
+              "note": "The outside power $3$ means $3$ copies multiplied.",
+              "expr": "(x**2)**3"
+            },
+            {
+              "tex": "x^{2 \\cdot 3}",
+              "note": "Multiply the exponents.",
+              "expr": "(x**2)**3"
+            },
+            {
+              "tex": "x^{6}",
+              "note": "That's the answer.",
+              "expr": "(x**2)**3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "powers-of-powers-s04",
+      "choices": [
+        {
+          "text": "$(x^2)^5$",
+          "isCorrect": true,
+          "feedback": ""
+        },
+        {
+          "text": "$x^2 \\cdot x^5$",
+          "isCorrect": false,
+          "feedback": "That adds: $x^7$."
+        },
+        {
+          "text": "$(x^5)^5$",
+          "isCorrect": false,
+          "feedback": "That's $x^{25}$."
+        },
+        {
+          "text": "$x^5 + x^5$",
+          "isCorrect": false,
+          "feedback": "That's $2x^5$: two of the same thing added."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Yes!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Brackets with a power outside: multiply.",
+        "$2 \\cdot 5 = ?$"
+      ],
+      "explanation": "$(x^2)^5 = x^{2 \\cdot 5} = x^{10}$.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "0",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "multipleChoice",
+      "prompt": "Which one equals $x^{10}$?"
+    },
+    {
+      "id": "powers-of-powers-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "18",
+          "feedback": "The $2$ outside squares **both** numbers: $3^2 \\cdot 2^2 = 9 \\cdot 4$."
+        },
+        {
+          "value": "12",
+          "feedback": "$(3 \\cdot 2)^2$ means $6 \\cdot 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Inside first: $3 \\cdot 2 = 6$.",
+        "$6 \\cdot 6$."
+      ],
+      "explanation": "$6^2 = 36$. And $3^2 \\cdot 2^2 = 9 \\cdot 4 = 36$ too: the power reaches every factor.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "36",
+        "tolerance": null,
+        "sympy": "(3*2)**2"
+      },
+      "type": "numericInput",
+      "prompt": "What does $(3 \\cdot 2)^2$ equal?",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "(6)^{2}",
+              "note": "Start with the power.",
+              "expr": "(3*2)**2"
+            },
+            {
+              "tex": "(6) \\cdot (6)",
+              "note": "The outside power $2$ means $2$ copies multiplied.",
+              "expr": "(3*2)**2"
+            },
+            {
+              "tex": "6^{2}",
+              "note": "Multiply the exponents.",
+              "expr": "(3*2)**2"
+            },
+            {
+              "tex": "36",
+              "note": "That's the answer.",
+              "expr": "(3*2)**2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "powers-of-powers-s06",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "The outside power hits **everything multiplied** inside the brackets, numbers included:\n\n$$(2x^4)^3 = 2^3 \\cdot (x^4)^3 = 8x^{12}$$\n\nForgetting the number is the classic slip."
+    },
+    {
+      "id": "powers-of-powers-s07",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x**2",
+          "feedback": "The $3$ is inside the brackets, so it gets squared too."
+        },
+        {
+          "value": "6*x**2",
+          "feedback": "$3^2$ is $3 \\cdot 3$, not $3 \\cdot 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(3x)(3x)$.",
+        "$3 \\cdot 3$ and $x \\cdot x$."
+      ],
+      "explanation": "$(3x)(3x) = 9x^2$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "9*x**2",
+        "tolerance": null,
+        "sympy": "(3*x)**2"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $(3x)^2$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "(3x)^{2}",
+              "note": "Start with the power.",
+              "expr": "(3*x)**2"
+            },
+            {
+              "tex": "(3x) \\cdot (3x)",
+              "note": "The outside power $2$ means $2$ copies multiplied.",
+              "expr": "(3*x)**2"
+            },
+            {
+              "tex": "3^{2} \\cdot x^{1 \\cdot 2}",
+              "note": "Multiply the exponents, and raise every factor in the brackets.",
+              "expr": "(3*x)**2"
+            },
+            {
+              "tex": "9x^{2}",
+              "note": "That's the answer.",
+              "expr": "(3*x)**2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "powers-of-powers-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2*x**12",
+          "feedback": "Cube the $2$ as well."
+        },
+        {
+          "value": "6*x**12",
+          "feedback": "$2^3 = 2 \\cdot 2 \\cdot 2 = 8$."
+        },
+        {
+          "value": "8*x**7",
+          "feedback": "Power of a power: multiply $4 \\cdot 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$2^3 = ?$",
+        "$(x^4)^3 = x^{4 \\cdot 3}$."
+      ],
+      "explanation": "$2^3 = 8$ and $x^{12}$, so $8x^{12}$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "8*x**12",
+        "tolerance": null,
+        "sympy": "(2*x**4)**3"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $(2x^4)^3$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "(2x^{4})^{3}",
+              "note": "Start with the power.",
+              "expr": "(2*x**4)**3"
+            },
+            {
+              "tex": "(2x^{4}) \\cdot (2x^{4}) \\cdot (2x^{4})",
+              "note": "The outside power $3$ means $3$ copies multiplied.",
+              "expr": "(2*x**4)**3"
+            },
+            {
+              "tex": "2^{3} \\cdot x^{4 \\cdot 3}",
+              "note": "Multiply the exponents, and raise every factor in the brackets.",
+              "expr": "(2*x**4)**3"
+            },
+            {
+              "tex": "8x^{12}",
+              "note": "That's the answer.",
+              "expr": "(2*x**4)**3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "powers-of-powers-s09",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "-25*x**6",
+          "feedback": "$(-5)(-5)$ is positive."
+        },
+        {
+          "value": "25*x**5",
+          "feedback": "$(x^3)^2$: multiply the exponents."
+        },
+        {
+          "value": "-10*x**6",
+          "feedback": "$(-5)^2$ is $(-5)(-5)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(-5)(-5) = ?$",
+        "$(x^3)^2 = x^{3 \\cdot 2}$."
+      ],
+      "explanation": "$(-5)^2 = 25$ and $(x^3)^2 = x^6$, so $25x^6$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "25*x**6",
+        "tolerance": null,
+        "sympy": "(-5*x**3)**2"
+      },
+      "type": "expressionInput",
+      "prompt": "Simplify $(-5x^3)^2$.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "(-5x^{3})^{2}",
+              "note": "Start with the power.",
+              "expr": "(-5*x**3)**2"
+            },
+            {
+              "tex": "(-5x^{3}) \\cdot (-5x^{3})",
+              "note": "The outside power $2$ means $2$ copies multiplied.",
+              "expr": "(-5*x**3)**2"
+            },
+            {
+              "tex": "(-5)^{2} \\cdot x^{3 \\cdot 2}",
+              "note": "Multiply the exponents, and raise every factor in the brackets.",
+              "expr": "(-5*x**3)**2"
+            },
+            {
+              "tex": "25x^{6}",
+              "note": "That's the answer.",
+              "expr": "(-5*x**3)**2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "powers-of-powers-s10",
+      "choices": [
+        {
+          "text": "True",
+          "isCorrect": false,
+          "feedback": "Try $x = 1$: $(1 + 3)^2 = 16$, but $1 + 9 = 10$."
+        },
+        {
+          "text": "False",
+          "isCorrect": true,
+          "feedback": "Right. The power rule is for things **multiplied**, not added."
+        }
+      ],
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "Right.",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Test $x = 1$ on both sides.",
+        "$4^2 = 16$, and $1 + 9 = 10$."
+      ],
+      "explanation": "A power only splits across multiplication. For a sum you have to multiply $(x+3)(x+3)$ out, which is coming in the next unit.",
+      "widget": null,
+      "answer": {
+        "kind": "choiceIndex",
+        "value": "1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "trueFalse",
+      "prompt": "True or false: $(x + 3)^2 = x^2 + 9$."
+    },
+    {
+      "id": "powers-of-powers-s11",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "4*x**4",
+          "feedback": "Square the $4$ too."
+        },
+        {
+          "value": "8*x**4",
+          "feedback": "$4^2 = 16$."
+        },
+        {
+          "value": "16*x**2",
+          "feedback": "$(x^2)^2 = x^4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Area is side squared: $(4x^2)^2$.",
+        "$4^2$ and $(x^2)^2$."
+      ],
+      "explanation": "$(4x^2)^2 = 16x^4$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"simplified\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "16*x**4",
+        "tolerance": null,
+        "sympy": "(4*x**2)**2"
+      },
+      "type": "expressionInput",
+      "prompt": "**Transfer.** A square photo has side $4x^2$. Write its area.",
+      "visual": {
+        "kind": "algebraSteps",
+        "params": {
+          "lines": [
+            {
+              "tex": "(4x^{2})^{2}",
+              "note": "Start with the power.",
+              "expr": "(4*x**2)**2"
+            },
+            {
+              "tex": "(4x^{2}) \\cdot (4x^{2})",
+              "note": "The outside power $2$ means $2$ copies multiplied.",
+              "expr": "(4*x**2)**2"
+            },
+            {
+              "tex": "4^{2} \\cdot x^{2 \\cdot 2}",
+              "note": "Multiply the exponents, and raise every factor in the brackets.",
+              "expr": "(4*x**2)**2"
+            },
+            {
+              "tex": "16x^{4}",
+              "note": "That's the answer.",
+              "expr": "(4*x**2)**2"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "verified": true
+}

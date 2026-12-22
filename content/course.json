@@ -1,9 +1,18 @@
 {
-  "id": "algebra-foundations",
-  "title": "Algebra Foundations",
+  "courses": [
+    {
+      "id": "algebra-foundations",
+      "title": "Algebra Foundations"
+    },
+    {
+      "id": "algebra-2",
+      "title": "Algebra 2"
+    }
+  ],
   "units": [
     {
       "id": "u1-numbers",
+      "course": "algebra-foundations",
       "title": "Numbers and Operations",
       "skills": [
         "integers-add-subtract",
@@ -15,6 +24,7 @@
     },
     {
       "id": "u2-expressions",
+      "course": "algebra-foundations",
       "title": "Expressions",
       "skills": [
         "variables-expressions",
@@ -26,6 +36,7 @@
     },
     {
       "id": "u3-equations",
+      "course": "algebra-foundations",
       "title": "Linear Equations",
       "skills": [
         "one-step-add-subtract",
@@ -38,6 +49,7 @@
     },
     {
       "id": "u4-inequalities",
+      "course": "algebra-foundations",
       "title": "Inequalities",
       "skills": [
         "inequality-notation",
@@ -47,6 +59,7 @@
     },
     {
       "id": "u5-graphing",
+      "course": "algebra-foundations",
       "title": "Graphing Lines",
       "skills": [
         "coordinate-plane",
@@ -60,12 +73,99 @@
     },
     {
       "id": "u6-systems",
+      "course": "algebra-foundations",
       "title": "Systems of Equations",
       "skills": [
         "systems-by-graphing",
         "systems-by-substitution",
         "systems-by-elimination",
         "systems-applications"
+      ]
+    },
+    {
+      "id": "a2-exponents",
+      "course": "algebra-2",
+      "title": "Exponents",
+      "skills": [
+        "multiply-divide-powers",
+        "powers-of-powers",
+        "negative-exponents"
+      ]
+    },
+    {
+      "id": "a2-polynomials",
+      "course": "algebra-2",
+      "title": "Polynomials",
+      "skills": [
+        "add-subtract-polynomials",
+        "multiply-polynomials",
+        "special-products"
+      ]
+    },
+    {
+      "id": "a2-factoring",
+      "course": "algebra-2",
+      "title": "Factoring",
+      "skills": [
+        "factor-gcf",
+        "factor-trinomials",
+        "difference-of-squares",
+        "factor-leading-coefficient",
+        "solve-by-factoring"
+      ]
+    },
+    {
+      "id": "a2-functions",
+      "course": "algebra-2",
+      "title": "Functions",
+      "skills": [
+        "function-notation",
+        "domain-range",
+        "function-shifts",
+        "inverse-functions"
+      ]
+    },
+    {
+      "id": "a2-quadratics",
+      "course": "algebra-2",
+      "title": "Quadratics",
+      "skills": [
+        "parabolas",
+        "vertex-form",
+        "solve-by-square-roots",
+        "completing-the-square",
+        "quadratic-formula"
+      ]
+    },
+    {
+      "id": "a2-radicals",
+      "course": "algebra-2",
+      "title": "Radicals",
+      "skills": [
+        "simplify-radicals",
+        "rational-exponents",
+        "radical-equations"
+      ]
+    },
+    {
+      "id": "a2-rational",
+      "course": "algebra-2",
+      "title": "Rational Expressions",
+      "skills": [
+        "simplify-rational-expressions",
+        "multiply-divide-rational",
+        "rational-equations"
+      ]
+    },
+    {
+      "id": "a2-exponentials",
+      "course": "algebra-2",
+      "title": "Exponentials and Logs",
+      "skills": [
+        "exponential-growth",
+        "logarithms",
+        "log-rules",
+        "exponential-equations"
       ]
     }
   ],
@@ -374,6 +474,324 @@
       "ccss": "8.EE.C.8c",
       "hasLesson": true,
       "hasReview": true
+    },
+    {
+      "id": "multiply-divide-powers",
+      "name": "Multiplying and dividing powers",
+      "prerequisites": [
+        "variables-expressions",
+        "order-of-operations"
+      ],
+      "ccss": "8.EE.A.1",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "powers-of-powers",
+      "name": "Powers of powers",
+      "prerequisites": [
+        "multiply-divide-powers"
+      ],
+      "ccss": "8.EE.A.1",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "negative-exponents",
+      "name": "Zero and negative exponents",
+      "prerequisites": [
+        "multiply-divide-powers",
+        "fractions-operations"
+      ],
+      "ccss": "8.EE.A.1",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "add-subtract-polynomials",
+      "name": "Adding and subtracting polynomials",
+      "prerequisites": [
+        "simplify-expressions"
+      ],
+      "ccss": "A-APR.A.1",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "multiply-polynomials",
+      "name": "Multiplying polynomials",
+      "prerequisites": [
+        "add-subtract-polynomials",
+        "multiply-divide-powers"
+      ],
+      "ccss": "A-APR.A.1",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "special-products",
+      "name": "Perfect squares and conjugates",
+      "prerequisites": [
+        "multiply-polynomials"
+      ],
+      "ccss": "A-SSE.A.2",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "factor-gcf",
+      "name": "Factoring out the greatest common factor",
+      "prerequisites": [
+        "multiply-polynomials"
+      ],
+      "ccss": "A-SSE.A.2",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "factor-trinomials",
+      "name": "Factoring trinomials",
+      "prerequisites": [
+        "factor-gcf"
+      ],
+      "ccss": "A-SSE.B.3a",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "difference-of-squares",
+      "name": "Difference of squares",
+      "prerequisites": [
+        "factor-trinomials",
+        "special-products"
+      ],
+      "ccss": "A-SSE.A.2",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "factor-leading-coefficient",
+      "name": "Factoring with a leading coefficient",
+      "prerequisites": [
+        "factor-trinomials"
+      ],
+      "ccss": "A-SSE.B.3a",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "solve-by-factoring",
+      "name": "Solving equations by factoring",
+      "prerequisites": [
+        "factor-trinomials",
+        "two-step-equations"
+      ],
+      "ccss": "A-REI.B.4b",
+      "hasLesson": true,
+      "hasReview": true
+    },
+    {
+      "id": "function-notation",
+      "name": "Function notation",
+      "prerequisites": [
+        "evaluate-expressions",
+        "slope-intercept-form"
+      ],
+      "ccss": "F-IF.A.2",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "domain-range",
+      "name": "Domain and range",
+      "prerequisites": [
+        "function-notation",
+        "inequality-notation"
+      ],
+      "ccss": "F-IF.A.1",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "function-shifts",
+      "name": "Shifting and stretching graphs",
+      "prerequisites": [
+        "function-notation"
+      ],
+      "ccss": "F-BF.B.3",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "inverse-functions",
+      "name": "Inverse functions",
+      "prerequisites": [
+        "function-notation",
+        "literal-equations"
+      ],
+      "ccss": "F-BF.B.4",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "parabolas",
+      "name": "Graphing parabolas",
+      "prerequisites": [
+        "solve-by-factoring",
+        "function-notation"
+      ],
+      "ccss": "F-IF.C.7a",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "vertex-form",
+      "name": "Vertex form",
+      "prerequisites": [
+        "parabolas",
+        "function-shifts"
+      ],
+      "ccss": "F-IF.C.8a",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "solve-by-square-roots",
+      "name": "Solving with square roots",
+      "prerequisites": [
+        "solve-by-factoring"
+      ],
+      "ccss": "A-REI.B.4b",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "completing-the-square",
+      "name": "Completing the square",
+      "prerequisites": [
+        "solve-by-square-roots",
+        "special-products"
+      ],
+      "ccss": "A-REI.B.4a",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "quadratic-formula",
+      "name": "The quadratic formula",
+      "prerequisites": [
+        "completing-the-square"
+      ],
+      "ccss": "A-REI.B.4b",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "simplify-radicals",
+      "name": "Simplifying radicals",
+      "prerequisites": [
+        "powers-of-powers"
+      ],
+      "ccss": "N-RN.A.2",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "rational-exponents",
+      "name": "Fraction exponents",
+      "prerequisites": [
+        "simplify-radicals",
+        "negative-exponents"
+      ],
+      "ccss": "N-RN.A.1",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "radical-equations",
+      "name": "Radical equations",
+      "prerequisites": [
+        "simplify-radicals",
+        "solve-by-factoring"
+      ],
+      "ccss": "A-REI.A.2",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "simplify-rational-expressions",
+      "name": "Simplifying rational expressions",
+      "prerequisites": [
+        "factor-trinomials",
+        "difference-of-squares"
+      ],
+      "ccss": "A-APR.D.6",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "multiply-divide-rational",
+      "name": "Multiplying and dividing rational expressions",
+      "prerequisites": [
+        "simplify-rational-expressions"
+      ],
+      "ccss": "A-APR.D.7",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "rational-equations",
+      "name": "Rational equations",
+      "prerequisites": [
+        "multiply-divide-rational",
+        "solve-by-factoring"
+      ],
+      "ccss": "A-REI.A.2",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "exponential-growth",
+      "name": "Exponential growth and decay",
+      "prerequisites": [
+        "negative-exponents",
+        "function-notation"
+      ],
+      "ccss": "F-LE.A.1",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "logarithms",
+      "name": "Logarithms",
+      "prerequisites": [
+        "exponential-growth",
+        "inverse-functions"
+      ],
+      "ccss": "F-LE.A.4",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "log-rules",
+      "name": "Rules of logarithms",
+      "prerequisites": [
+        "logarithms",
+        "powers-of-powers"
+      ],
+      "ccss": "F-BF.B.5",
+      "hasLesson": false,
+      "hasReview": false
+    },
+    {
+      "id": "exponential-equations",
+      "name": "Exponential equations",
+      "prerequisites": [
+        "log-rules"
+      ],
+      "ccss": "F-LE.A.4",
+      "hasLesson": false,
+      "hasReview": false
     }
   ]
 }

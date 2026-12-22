@@ -1,0 +1,634 @@
+{
+  "skillId": "special-products",
+  "title": "Two shortcuts",
+  "objective": "Spot the patterns in squares and in sum-times-difference products.",
+  "source": {
+    "title": "Original lesson (Axiom)",
+    "url": "",
+    "license": "Original",
+    "adapted": false
+  },
+  "steps": [
+    {
+      "id": "special-products-s01",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 9",
+          "feedback": "There are four boxes. The two middle ones are both $3x$."
+        },
+        {
+          "value": "x**2 + 3*x + 9",
+          "feedback": "There are two middle boxes, $3x$ and $3x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Fill the box: $x^2$, $3x$, $3x$, $9$.",
+        "$3x + 3x$."
+      ],
+      "explanation": "$x^2 + 3x + 3x + 9 = x^2 + 6x + 9$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 + 6*x + 9",
+        "tolerance": null,
+        "sympy": "(x + 3)**2"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(x + 3)^2$. It means $(x + 3)(x + 3)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "3"
+          ],
+          "cols": [
+            "x",
+            "3"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "3 x"
+            ],
+            [
+              "3 x",
+              "9"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot 3 = 3 x$.",
+            "Multiply $3$ by everything on top: $3 \\cdot x = 3 x$, $3 \\cdot 3 = 9$.",
+            "Add up the boxes: $x^{2} + 3 x + 3 x + 9$ $= x^{2} + 6 x + 9$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "3"
+            ],
+            "cols": [
+              "x",
+              "3"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "3*x"
+              ],
+              [
+                "3*x",
+                "9"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "special-products-s02",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "In a **perfect square** the two middle boxes are always the same, so you get **double**:\n\n$$(a + b)^2 = a^2 + 2ab + b^2$$\n\nSquare the first, double the product, square the last."
+    },
+    {
+      "id": "special-products-s03",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 25",
+          "feedback": "The middle is missing: double $5x$."
+        },
+        {
+          "value": "x**2 + 5*x + 25",
+          "feedback": "Double it: $2 \\cdot 5x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "First squared, last squared.",
+        "Middle: $2 \\cdot x \\cdot 5$."
+      ],
+      "explanation": "$x^2 + 2 \\cdot 5x + 25 = x^2 + 10x + 25$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 + 10*x + 25",
+        "tolerance": null,
+        "sympy": "(x + 5)**2"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(x + 5)^2$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "5"
+          ],
+          "cols": [
+            "x",
+            "5"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "5 x"
+            ],
+            [
+              "5 x",
+              "25"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot 5 = 5 x$.",
+            "Multiply $5$ by everything on top: $5 \\cdot x = 5 x$, $5 \\cdot 5 = 25$.",
+            "Add up the boxes: $x^{2} + 5 x + 5 x + 25$ $= x^{2} + 10 x + 25$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "5"
+            ],
+            "cols": [
+              "x",
+              "5"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "5*x"
+              ],
+              [
+                "5*x",
+                "25"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "special-products-s04",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 - 8*x - 16",
+          "feedback": "$(-4)(-4)$ is positive."
+        },
+        {
+          "value": "x**2 - 16",
+          "feedback": "Don't lose the middle: $-4x - 4x$."
+        },
+        {
+          "value": "x**2 + 8*x + 16",
+          "feedback": "The middle keeps the minus."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Middle: $-4x$ twice.",
+        "$(-4)^2 = 16$."
+      ],
+      "explanation": "$x^2 - 8x + 16$. The last term of a square is always positive.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 - 8*x + 16",
+        "tolerance": null,
+        "sympy": "(x - 4)**2"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(x - 4)^2$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "-4"
+          ],
+          "cols": [
+            "x",
+            "-4"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "- 4 x"
+            ],
+            [
+              "- 4 x",
+              "16"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot (-4) = - 4 x$.",
+            "Multiply $-4$ by everything on top: $-4 \\cdot x = - 4 x$, $-4 \\cdot (-4) = 16$.",
+            "Add up the boxes: $x^{2} - 4 x - 4 x + 16$ $= x^{2} - 8 x + 16$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "-4"
+            ],
+            "cols": [
+              "x",
+              "-4"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "-4*x"
+              ],
+              [
+                "-4*x",
+                "16"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "special-products-s05",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "3*x**2 + 12*x + 4",
+          "feedback": "$(3x)^2 = 9x^2$."
+        },
+        {
+          "value": "9*x**2 + 6*x + 4",
+          "feedback": "Double the middle: $2 \\cdot 3x \\cdot 2$."
+        },
+        {
+          "value": "9*x**2 + 4",
+          "feedback": "The middle boxes are $6x$ and $6x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(3x)^2 = 9x^2$.",
+        "$2 \\cdot 3x \\cdot 2 = 12x$."
+      ],
+      "explanation": "$9x^2 + 12x + 4$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "9*x**2 + 12*x + 4",
+        "tolerance": null,
+        "sympy": "(3*x + 2)**2"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(3x + 2)^2$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "3 x",
+            "2"
+          ],
+          "cols": [
+            "3 x",
+            "2"
+          ],
+          "cells": [
+            [
+              "9 x^{2}",
+              "6 x"
+            ],
+            [
+              "6 x",
+              "4"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $3 x$ by everything on top: $3 x \\cdot 3 x = 9 x^{2}$, $3 x \\cdot 2 = 6 x$.",
+            "Multiply $2$ by everything on top: $2 \\cdot 3 x = 6 x$, $2 \\cdot 2 = 4$.",
+            "Add up the boxes: $9 x^{2} + 6 x + 6 x + 4$ $= 9 x^{2} + 12 x + 4$."
+          ],
+          "sym": {
+            "rows": [
+              "3*x",
+              "2"
+            ],
+            "cols": [
+              "3*x",
+              "2"
+            ],
+            "cells": [
+              [
+                "9*x**2",
+                "6*x"
+              ],
+              [
+                "6*x",
+                "4"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "special-products-s06",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "x**2 + 36",
+          "feedback": "$6 \\cdot (-6)$ is negative."
+        },
+        {
+          "value": "x**2 - 12*x - 36",
+          "feedback": "The middle boxes are $-6x$ and $+6x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "Middle boxes: $-6x$ and $+6x$.",
+        "What do they add to?"
+      ],
+      "explanation": "$x^2 - 6x + 6x - 36$. The middle cancels, leaving $x^2 - 36$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "x**2 - 36",
+        "tolerance": null,
+        "sympy": "(x + 6)*(x - 6)"
+      },
+      "type": "expressionInput",
+      "prompt": "Now something different. Expand $(x + 6)(x - 6)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "x",
+            "6"
+          ],
+          "cols": [
+            "x",
+            "-6"
+          ],
+          "cells": [
+            [
+              "x^{2}",
+              "- 6 x"
+            ],
+            [
+              "6 x",
+              "-36"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $x$ by everything on top: $x \\cdot x = x^{2}$, $x \\cdot (-6) = - 6 x$.",
+            "Multiply $6$ by everything on top: $6 \\cdot x = 6 x$, $6 \\cdot (-6) = -36$.",
+            "Add up the boxes: $x^{2} - 6 x + 6 x - 36$ $= x^{2} - 36$."
+          ],
+          "sym": {
+            "rows": [
+              "x",
+              "6"
+            ],
+            "cols": [
+              "x",
+              "-6"
+            ],
+            "cells": [
+              [
+                "x**2",
+                "-6*x"
+              ],
+              [
+                "6*x",
+                "-36"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "special-products-s07",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "",
+        "incorrect": ""
+      },
+      "hints": [],
+      "explanation": "",
+      "widget": null,
+      "answer": {
+        "kind": "none",
+        "value": "",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "explainer",
+      "prompt": "Same two things, once with **plus** and once with **minus**: the middle always cancels.\n\n$$(a + b)(a - b) = a^2 - b^2$$\n\nThat's called a **difference of squares**. It comes back when you factor."
+    },
+    {
+      "id": "special-products-s08",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "2*x**2 - 25",
+          "feedback": "$(2x)^2 = 4x^2$."
+        },
+        {
+          "value": "4*x**2 + 25",
+          "feedback": "$-5 \\cdot 5 = -25$."
+        },
+        {
+          "value": "4*x**2 - 20*x - 25",
+          "feedback": "The middle boxes cancel here."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$(2x)^2$ minus $5^2$.",
+        "$(2x)^2 = 4x^2$."
+      ],
+      "explanation": "$(2x)^2 - 5^2 = 4x^2 - 25$.",
+      "widget": {
+        "kind": "form",
+        "params": "{\"form\": \"expanded\"}"
+      },
+      "answer": {
+        "kind": "expression",
+        "value": "4*x**2 - 25",
+        "tolerance": null,
+        "sympy": "(2*x - 5)*(2*x + 5)"
+      },
+      "type": "expressionInput",
+      "prompt": "Expand $(2x - 5)(2x + 5)$.",
+      "visual": {
+        "kind": "polyArea",
+        "params": {
+          "mode": "multiply",
+          "rows": [
+            "2 x",
+            "-5"
+          ],
+          "cols": [
+            "2 x",
+            "5"
+          ],
+          "cells": [
+            [
+              "4 x^{2}",
+              "10 x"
+            ],
+            [
+              "- 10 x",
+              "-25"
+            ]
+          ],
+          "notes": [
+            "Put one factor down the side and the other along the top.",
+            "Multiply $2 x$ by everything on top: $2 x \\cdot 2 x = 4 x^{2}$, $2 x \\cdot 5 = 10 x$.",
+            "Multiply $-5$ by everything on top: $-5 \\cdot 2 x = - 10 x$, $-5 \\cdot 5 = -25$.",
+            "Add up the boxes: $4 x^{2} + 10 x - 10 x - 25$ $= 4 x^{2} - 25$."
+          ],
+          "sym": {
+            "rows": [
+              "2*x",
+              "-5"
+            ],
+            "cols": [
+              "2*x",
+              "5"
+            ],
+            "cells": [
+              [
+                "4*x**2",
+                "10*x"
+              ],
+              [
+                "-10*x",
+                "-25"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "special-products-s09",
+      "choices": null,
+      "commonWrongAnswers": null,
+      "feedback": {
+        "correct": "All matched.",
+        "incorrect": "Some pairs are off."
+      },
+      "hints": [
+        "Squares have a doubled middle.",
+        "Plus times minus has no middle."
+      ],
+      "explanation": "The square of a sum, the square of a difference, a difference of squares, and an ordinary product.",
+      "widget": {
+        "kind": "matchPairs",
+        "params": "{\"left\": [\"$(x + 4)^2$\", \"$(x - 4)^2$\", \"$(x + 4)(x - 4)$\", \"$(x + 2)(x + 8)$\"], \"right\": [\"$x^2 - 16$\", \"$x^2 + 10x + 16$\", \"$x^2 + 8x + 16$\", \"$x^2 - 8x + 16$\"]}"
+      },
+      "answer": {
+        "kind": "sequence",
+        "value": "2,3,0,1",
+        "tolerance": null,
+        "sympy": null
+      },
+      "type": "matchPairs",
+      "prompt": "Match each product to what it expands to."
+    },
+    {
+      "id": "special-products-s10",
+      "choices": null,
+      "commonWrongAnswers": [
+        {
+          "value": "401",
+          "feedback": "It's $20^2$ minus $1^2$."
+        },
+        {
+          "value": "400",
+          "feedback": "Take away $1^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Correct!",
+        "incorrect": "Not quite."
+      },
+      "hints": [
+        "$20^2 - 1^2$.",
+        "$400 - 1$."
+      ],
+      "explanation": "$20^2 - 1^2 = 400 - 1 = 399$.",
+      "widget": null,
+      "answer": {
+        "kind": "number",
+        "value": "399",
+        "tolerance": null,
+        "sympy": "20**2 - 1**2"
+      },
+      "type": "numericInput",
+      "prompt": "**Transfer.** Use the pattern to do $21 \\cdot 19$ in your head: it's $(20 + 1)(20 - 1)$."
+    }
+  ],
+  "verified": true
+}
